@@ -56,3 +56,33 @@ Unscored custom imports default to 60. Explicit scores win. Scores above
 50 get priority in solver branching, with average fill score breaking ties.
 This is a preference, not a requirement to include every theme word.
 Keep the grid minimum at 30 for ordinary crossings.
+
+## Movies, songs and recording artists
+
+The 2006–2026 snapshot in `tools/charts.csv` combines the first 100 rows of
+each [Box Office Mojo domestic calendar year](https://www.boxofficemojo.com/year/2025/)
+and [Billboard Year-End Hot 100](https://en.wikipedia.org/wiki/Billboard_Year-End_Hot_100_singles_of_2025)
+as listed on Wikipedia. Replace 2025 in those links with any chart year.
+2026 is a snapshot and should be refreshed after the calendar year closes.
+Artists come from song credits, including featured performers, so they
+share the song's rank. This is not an independent artist chart.
+The scraper uses linked names where available and can miss unlinked guests.
+
+Run from the repository root. Preview and apply use the saved CSV offline.
+Only refreshing needs Beautiful Soup and network access.
+
+```sh
+python -m pip install beautifulsoup4
+python tools/pop.py --refresh 2026 > preview.txt
+python tools/pop.py --apply
+```
+
+Refresh replaces the specified years after checking for 100 ranks on each
+chart. Apply appends only new keys, preserving all existing editorial scores.
+Repeated years add two points each and additional hits within a year add
+one, up to four extra points. Best ranks 1–10, 11–40 and 41–100 start at
+45, 40 and 35. This estimates chart prominence, not current recognition.
+Three- and four-letter additions get 25. The highest score wins across
+categories. Grid keys must be 3–21 letters. Skip ambiguous numbers and
+symbols except for explicit spelling rules. Check the preview for odd
+credits, sensitive titles and unusual spellings before importing.

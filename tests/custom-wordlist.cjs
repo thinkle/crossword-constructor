@@ -138,3 +138,9 @@ for (const word of ["ADJ", "ACR", "ESSO"]) assert(grid.scores[word] < 30, word);
 for (const word of ["ACE", "CAT", "REUP", "YOYO"]) assert(grid.scores[word] >= 30, word);
 for (const word of ["TOTHEHILT", "PEANUTBUTTER"]) assert(grid.scores[word] >= 45, word);
 console.log("Bundled score calibration tests passed");
+
+for (const entry of ["KNIVESOUT", "ROLLINGINTHEDEEP", "CHAPPELLROAN", "BADBUNNY"]) {
+  assert(grid.scores[entry] >= 35 && grid.scores[entry] < 50, entry);
+}
+assert(grid.findMatches("KNIVESOU?", 30).includes("KNIVESOUT"));
+console.log("Pop culture fill tests passed");
