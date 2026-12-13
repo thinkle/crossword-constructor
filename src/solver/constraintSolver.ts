@@ -126,7 +126,13 @@ export function solveForConstraint(
     let possibleLetters = [
       ...possibleLettersBySquares[mostConstrained].values(),
     ];
-    possibleLetters.sort((a, b) => scoreLetter(b) - scoreLetter(a));
+    // A theme candidate should not disappear into the mean of its crossings.
+    const ranks = new Map(possibleLetters.map(l => [l, scoreLetter(l)]));
+    possibleLetters.sort((a, b) => {
+      const left = ranks.get(a);
+      const right = ranks.get(b);
+      return right.priority - left.priority || right.average - left.average;
+    });
     function scoreLetter(l) {
       let words = byIndex[mostConstrained].map((indices) =>
         findMatches(
@@ -141,12 +147,14 @@ export function solveForConstraint(
       for (let wordSet of words) {
         allWords = [...wordSet, ...allWords];
       }
+      let priority = 50;
       let tot = 0;
       for (let word of allWords) {
-        tot += scores[word] || 0;
+        const score = scores[word] || 0;
+        priority = Math.max(priority, score);
+        tot += score;
       }
-      let aveScore = tot / allWords.length;
-      return aveScore;
+      return { priority, average: tot / allWords.length };
     }
 
     for (let letter of possibleLetters) {

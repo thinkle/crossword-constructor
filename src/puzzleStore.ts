@@ -1,7 +1,7 @@
 import { writable, get, derived } from "svelte/store";
 import type { Writable, Readable } from "svelte/store";
 import { tick } from "svelte";
-import { getGridHints, findMatches, scores } from "./findMatches";
+import { getGridHints, findMatches } from "./findMatches";
 import { getPossible } from "./solver";
 export interface Word {
   word: string;
@@ -337,26 +337,18 @@ export function makePuzzleStore(
     return result;
   }
 
-  // Redo the cutoff
-  let lastCutoff = get(scoreCutoff);
+  // Lowering the minimum can restore candidates missing from the cache.
+  let previousCutoff = get(scoreCutoff);
   scoreCutoff.subscribe(($scoreCutoff) => {
-    // filter existing words...
-    if ($scoreCutoff < lastCutoff) {
-      matches.update(($matches) => {
-        for (let key in $matches) {
-          $matches[key] = $matches[key].filter((w) => scores[w] > $scoreCutoff);
-        }
-        return $matches;
-      });
-    } else {
-      // if we include more words, we just have to redo the search
-      matches.update(($matches) => {
-        for (let key in $matches) {
-          $matches[key] = findMatches(key, $scoreCutoff);
-        }
-        return $matches;
-      });
-    }
+    if ($scoreCutoff === previousCutoff) return;
+    previousCutoff = $scoreCutoff;
+    if (autoUpdate) updateMatches();
+    matches.update(($matches) => {
+      for (const pattern of Object.keys($matches)) {
+        $matches[pattern] = findMatches(pattern, $scoreCutoff);
+      }
+      return $matches;
+    });
   });
 
   let circles: Writable<boolean[]> = writable([]);

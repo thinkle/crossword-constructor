@@ -1,14 +1,14 @@
 import { writable, get } from "svelte/store";
 import type { Writable } from "svelte/store";
-import { customListName, applyCustomWordList, normalizeWord, parseWordList } from "./wordlist";
+import { defaultImportScore, customListName, applyCustomWordList, normalizeWord, parseWordList } from "./wordlist";
 import type { ScoredWord } from "./wordlist";
 
 export const scoredList: Writable<ScoredWord[]> = writable([]);
-export const nextWord: Writable<ScoredWord> = writable(["", 50]);
+export const nextWord: Writable<ScoredWord> = writable(["", defaultImportScore]);
 
 export function loadList() {
   scoredList.set(parseWordList(localStorage.getItem(customListName) || ""));
-  nextWord.set(["", 50]);
+  nextWord.set(["", defaultImportScore]);
   activate();
 }
 
@@ -34,7 +34,7 @@ export function addNextWord() {
   const [word, score] = get(nextWord);
   if (!normalizeWord(word) || !Number.isFinite(score)) return;
   addWords([[word, score]]);
-  nextWord.set(["", 50]);
+  nextWord.set(["", defaultImportScore]);
 }
 
 export function getListAsString() {

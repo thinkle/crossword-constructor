@@ -17,7 +17,7 @@ export function findMatches(word: string, cutoff: number | null) {
   }
   matches.sort((a, b) => scores[b] - scores[a]);
   if (cutoff !== null) {
-    matches = matches.filter((a) => scores[a] > cutoff);
+    matches = matches.filter((a) => scores[a] >= cutoff);
   }
   return matches;
 }
@@ -35,7 +35,7 @@ export function getGridHints(
     worker = new Worker("/build/worker.js");
   }
   worker.onmessage = (event) => {
-    working = false;
+    working = event.data.status !== "complete";
     onMatch(event.data);
   };
   working = true;
@@ -44,7 +44,9 @@ export function getGridHints(
     mode: "match",
     acrosses,
     downs,
-    dictionary: words.filter((w) => scores[w] >= scoreCutoff),
+    dictionary: words
+      .filter((w) => scores[w] >= scoreCutoff)
+      .sort((a, b) => scores[b] - scores[a]),
     scores,
     filters: $filters,
   });

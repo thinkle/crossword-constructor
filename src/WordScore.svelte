@@ -30,7 +30,7 @@
 {:else}
   <button class="min" on:click={() => { setScore(word); editMode = true; }}>
     {#if isWord}
-      <span class={`score score-${Math.round(currentScore / 10)}`}
+      <span class={`score score-${Math.min(5, Math.round(currentScore / 10))}`}
         >{currentScore}</span
       >
     {:else}

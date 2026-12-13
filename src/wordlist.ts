@@ -1,5 +1,6 @@
 import scoredFile from "./crossword_wordlist.txt";
 
+export const defaultImportScore = 60;
 export const customListName = "customListName";
 export type ScoredWord = [string, number];
 export const scores: { [word: string]: number } = Object.create(null);

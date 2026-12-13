@@ -444,7 +444,7 @@
           }}>Cancel</button
         >{/if}
       Min word:
-      <input bind:value={$scoreCutoff} type="number" min="0" max="50" />
+      <input bind:value={$scoreCutoff} type="number" min="0" />
     {/if}
     <Saver bind:title bind:author />
     {#if compressed}

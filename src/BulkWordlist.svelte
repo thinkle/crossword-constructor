@@ -1,12 +1,12 @@
 <script lang="ts">
   import { scoredList } from "./customWordlistStore";
-  import { scores, parseWordList } from "./wordlist";
+  import { defaultImportScore, scores, parseWordList } from "./wordlist";
   import type { ScoredWord } from "./wordlist";
   import { createEventDispatcher } from "svelte";
 
   const dispatch = createEventDispatcher();
   export let text = "";
-  let score = 50;
+  let score = defaultImportScore;
   let newScoredList: ScoredWord[] = [];
 
   $: newScoredList = parseWordList(text, score);
@@ -26,7 +26,7 @@
   }
 </script>
 
-<p>One word per line. Optionally use WORD;SCORE to override the default.</p>
+<p>One word or phrase per line. Scores above 50 give theme entries priority. Optionally use WORD;SCORE to override the default.</p>
 Default score: <input type="number" bind:value={score} />
 <button on:click={sortList}>Sort</button>
 <div>
