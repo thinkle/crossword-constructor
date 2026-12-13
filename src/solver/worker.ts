@@ -1,6 +1,7 @@
 import { solveForConstraint } from "./constraintSolver";
 import { clearWordMatchCache } from "./matcher";
 import {getPossibleWords} from './hinter';
+import { wordValue } from "./fillScore";
 
 // The active search, stepped in short slices so pause/resume messages
 // can be handled between them.
@@ -30,7 +31,7 @@ function step() {
 }
 
 onmessage = function (event) {
-  let { mode, acrosses, downs, letters, dictionary, scores, filters } = event.data;
+  let { mode, acrosses, downs, letters, dictionary, scores, scoring, filters } = event.data;
   if (mode == "pause") {
     paused = true;
     return;
@@ -51,10 +52,14 @@ onmessage = function (event) {
     const open = words.filter(indices =>
       indices.some(i => !letters[i] || letters[i] === "?"));
     const seen = new Set<string>();
+    // Rank letters and total fills by adjusted value, so theme entries pull
+    // the search toward them and penalized fill is tried last.
+    const values: { [word: string]: number } = Object.create(null);
+    for (const word of dictionary) values[word] = wordValue(scores[word], scoring);
     let nodes = 0;
     let nextUpdate = 0;
     paused = false;
-    search = solveForConstraint(words, letters, dictionary, scores, null, filters, grid => {
+    search = solveForConstraint(words, letters, dictionary, values, null, filters, grid => {
       const id = JSON.stringify(grid);
       if (seen.has(id)) return false;
       const used = new Set<string>();
@@ -63,7 +68,7 @@ onmessage = function (event) {
         const answer = indices.map(i => grid[i]).join("");
         if (used.has(answer)) return false;
         used.add(answer);
-        score += scores[answer];
+        score += values[answer];
       }
       seen.add(id);
       postMessage({ status: "solution", letters: grid, score });
@@ -76,7 +81,7 @@ onmessage = function (event) {
       nextUpdate = now + 150;
       // Once a solution is available, keep reporting activity without moving the preview.
       postMessage({ status: "progress", nodes, letters: seen.size ? undefined : grid });
-    });
+    }, scoring.softFloor);
     schedule();
   } else {
     const possible = getPossibleWords(letters, acrosses, downs, dictionary, filters);

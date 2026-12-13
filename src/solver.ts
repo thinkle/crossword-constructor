@@ -10,6 +10,7 @@ import { get } from "svelte/store";
 import type { PuzzleContext } from "./puzzleStore";
 import {filters} from './filters';
 import {words,scores} from './wordlist'
+import { fillScoring } from './fillScoring';
 export function getPossible(possible: {
   across: Set<string>;
   down: Set<string>;
@@ -29,7 +30,10 @@ export function getPossible(possible: {
 
 export function solvePuzzle(ps: PuzzleContext, receive: (data: any) => void) {
   const worker = new Worker("/build/worker.js");
-  const cutoff = get(ps.scoreCutoff);
+  const softFloor = get(ps.scoreCutoff);
+  const { themeBonus, hardFloor, penalty } = get(fillScoring);
+  // Words between the hard and soft floors are allowed, at a cost.
+  const cutoff = Math.min(hardFloor, softFloor);
   worker.onmessage = event => receive(event.data);
   worker.onerror = () => receive({ status: "error" });
   worker.postMessage({
@@ -39,6 +43,7 @@ export function solvePuzzle(ps: PuzzleContext, receive: (data: any) => void) {
     letters: get(ps.letters),
     dictionary: words.filter(w => scores[w] >= cutoff),
     scores,
+    scoring: { themeBonus, softFloor, hardFloor: cutoff, penalty },
     filters: get(filters),
   });
   return {
