@@ -1,21 +1,24 @@
-<script type="ts">
+<script lang="ts">
   export let word: string = "";
   import { words, scores } from "./findMatches";
   import { addWord } from "./customWordlistStore";
   let isWord = words.find((w) => w == word);
   let editMode = false;
-  let newScore = scores[word] === undefined ? 50 : scores[word];
+  let currentScore = scores[word];
+  let newScore = currentScore === undefined ? 50 : currentScore;
   $: setScore(word);
 
   function setScore(word) {
-    newScore = scores[word] === undefined ? 50 : scores[word];
+    currentScore = scores[word];
+    newScore = currentScore === undefined ? 50 : currentScore;
     isWord = words.find((w) => w == word);
   }
 
   function saveScore() {
     addWord(word, newScore);
     isWord = words.find((w) => w == word);
-    newScore = scores[word];
+    currentScore = scores[word];
+    newScore = currentScore === undefined ? 50 : currentScore;
     editMode = false;
   }
 </script>
@@ -25,10 +28,10 @@
   <button class="min" on:click={() => (editMode = false)}>&times;</button>
   <button class="min" on:click={saveScore}>Set</button>
 {:else}
-  <button class="min" on:click={() => (editMode = true)}>
+  <button class="min" on:click={() => { setScore(word); editMode = true; }}>
     {#if isWord}
-      <span class={`score score-${Math.round(newScore / 10)}`}
-        >{newScore}</span
+      <span class={`score score-${Math.round(currentScore / 10)}`}
+        >{currentScore}</span
       >
     {:else}
       <span class="score score-0">Not on list</span>
