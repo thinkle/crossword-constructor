@@ -10,26 +10,29 @@ onmessage = function (event) {
       ...acrosses.map((w) => w.indices),
       ...downs.map((w) => w.indices),
     ];
-    let key = letters;
-    // Our word is a list of indices. Our key is the "grid" of solutions.
-    let solution = solveForConstraint(words, letters, dictionary, scores, null, filters);
-    postMessage({
-      status: "complete",
-      letters: solution,
+    // Fixed answers are constant across solutions and can be off-list.
+    const open = words.filter(indices =>
+      indices.some(i => !letters[i] || letters[i] === "?"));
+    const seen = new Set<string>();
+    const limit = 100;
+    solveForConstraint(words, letters, dictionary, scores, null, filters, grid => {
+      const id = JSON.stringify(grid);
+      if (seen.has(id)) return false;
+      const used = new Set<string>();
+      let score = 0;
+      for (const indices of open) {
+        const answer = indices.map(i => grid[i]).join("");
+        if (used.has(answer)) return false;
+        used.add(answer);
+        score += scores[answer];
+      }
+      seen.add(id);
+      postMessage({ status: "solution", letters: grid, score });
+      return seen.size >= limit;
     });
+    postMessage({ status: "complete", limited: seen.size >= limit });
   } else {
-      let possible = getPossibleWords(
-        letters,
-        acrosses,
-        downs,
-        dictionary,
-        filters
-      )
-      postMessage({
-        status : 'complete',
-        ...possible
-      })
-    }
-    
+    const possible = getPossibleWords(letters, acrosses, downs, dictionary, filters);
+    postMessage({ status: "complete", ...possible });
   }
 };

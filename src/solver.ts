@@ -6,7 +6,7 @@
 // 3. Sort word list by fewest words, try words in order, until we get a solution...
 // Remember state to plug back in old state...
 import { get } from "svelte/store";
-import { makePuzzleStore } from "./puzzleStore";
+
 import type { PuzzleContext } from "./puzzleStore";
 import {filters} from './filters';
 import {words,scores} from './wordlist'
@@ -27,34 +27,25 @@ export function getPossible(possible: {
 }
 
 
-let worker
-
-export function cancelSolve () {
-  if (worker) {
-    worker.terminate();
-  }
-}
-export function solvePuzzle(ps: PuzzleContext) {
-  cancelSolve();
-  console.log("Solve!", ps);  
-  worker = new Worker("/build/worker.js");
-  let cutoff = get(ps.scoreCutoff)
-  worker.postMessage({ 
-    mode : 'solve',
-    acrosses : get(ps.acrosses),
-    downs : get(ps.downs),
+export function solvePuzzle(ps: PuzzleContext, receive: (data: any) => void) {
+  const worker = new Worker("/build/worker.js");
+  const cutoff = get(ps.scoreCutoff);
+  worker.onmessage = event => receive(event.data);
+  worker.onerror = () => receive({ status: "error" });
+  worker.postMessage({
+    mode: "solve",
+    acrosses: get(ps.acrosses),
+    downs: get(ps.downs),
     letters: get(ps.letters),
-    dictionary : words.filter((w)=>scores[w]>=cutoff),
+    dictionary: words.filter(w => scores[w] >= cutoff),
     scores,
-    filters : get(filters),
-   });
-  worker.onmessage = (ev) => {    
-    if (!ev.data.letters) {      
-      ps.autofill.set([]);
-    } else {      
-      ps.autofill.set(ev.data.letters);
-    }
-  };  
+    filters: get(filters),
+  });
+  return () => {
+    worker.onmessage = null;
+    worker.onerror = null;
+    worker.terminate();
+  };
 }
 
 function fillWhereOneOption(ps: PuzzleContext) {

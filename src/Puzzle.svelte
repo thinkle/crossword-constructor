@@ -6,7 +6,7 @@
   import { writable } from "svelte/store";
   import { makePuzzleStore } from "./puzzleStore";
   import type { PuzzleContext } from "./puzzleStore";
-  import { solvePuzzle, cancelSolve } from "./solver";
+  import Solutions from "./Solutions.svelte";
   import type { Word } from "./puzzleStore";
   import WordLists from "./WordLists.svelte";
   import DownloadButton from "./DownloadButton.svelte";
@@ -436,13 +436,7 @@
       <input type="checkbox" bind:checked={mirrorMode} />Mirror mode
       <input type="checkbox" bind:checked={leftRightSymmetryMode} />Left/Right
       <button on:click={p.updateMatches}>Update</button>
-      <button on:click={() => solvePuzzle(p)}>Solve</button>
-      {#if $autofill.length}<button
-          on:click={() => {
-            cancelSolve();
-            $autofill = [];
-          }}>Cancel</button
-        >{/if}
+      <Solutions puzzle={p} />
       Min word:
       <input bind:value={$scoreCutoff} type="number" min="0" />
     {/if}
@@ -535,7 +529,9 @@
                     item={p.idx(rn, cn)}
                     bind:value={$letters[p.idx(rn, cn)]}
                   />
-                  {#if $letters[p.idx(rn, cn)] == "?" && $possibleLetters[p.idx(rn, cn)]?.across}
+                  {#if $letters[p.idx(rn, cn)] == "?" && $autofill[p.idx(rn, cn)]}
+                    <span class="autofill">{$autofill[p.idx(rn, cn)]}</span>
+                  {:else if $letters[p.idx(rn, cn)] == "?" && $possibleLetters[p.idx(rn, cn)]?.across}
                     <span class="possible">
                       {#each [...$possibleLetters[p.idx(rn, cn)].across].filter( (l) => $possibleLetters[p.idx(rn, cn)].down?.has(l) ) as letter}
                         {letter}
@@ -543,11 +539,6 @@
                         <span class="warning">No match </span>
                       {/each}
                     </span>
-                    {#if $autofill[p.idx(rn, cn)] && $autofill[p.idx(rn, cn)] != "?"}
-                      <span class="autofill">
-                        {$autofill[p.idx(rn, cn)]}
-                      </span>
-                    {/if}
                   {/if}
                 {/if}
               </div>

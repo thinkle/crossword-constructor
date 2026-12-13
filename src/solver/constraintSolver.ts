@@ -16,13 +16,10 @@ export function solveForConstraint(
   byIndex?: {
     [key: number]: number[][];
   },
-  filters: RegExp[] = []
+  filters: RegExp[] = [],
+  // Return true to stop searching, false to backtrack for another fill.
+  onSolution: (grid: string[]) => boolean = () => true
 ) {
-  postMessage({
-    status: "solving",
-    letters,
-  });
-  
   let complete: Word[] = [];
   let needResolution: Word[] = [];
   if (!byIndex) {
@@ -41,14 +38,14 @@ export function solveForConstraint(
   }
   if (needResolution.length == 0) {
     // we are done if we've resolved every word!
-    return letters;
+    return onSolution(letters) ? letters : null;
   } else {
     // Otherwise, we've got some work to do :)
     needResolution.map((w) => {
       w.matches = findMatches(
         w.word,
         dictionary,
-        complete.map((w) => w.word, filters)
+        complete.map((w) => w.word), filters
       );
     }); // got all possible matches...
     let possibleLettersBySquares: {
@@ -110,7 +107,7 @@ export function solveForConstraint(
           // fail fast!
           return null; // failure
         } else if (
-          !mostConstrained ||
+          mostConstrained === undefined ||
           possibleLetters.size < possibleLettersBySquares[mostConstrained].size
         ) {
           mostConstrained = square;
@@ -119,7 +116,7 @@ export function solveForConstraint(
     }
     if (forcedToFill) {
       // recurse now with autofilled stuff...
-      return solveForConstraint(words, letters, dictionary, scores, byIndex);
+      return solveForConstraint(words, letters, dictionary, scores, byIndex, filters, onSolution);
     }
     // if we made it here, we have no squares w/ only one possibility and no impossible squares, so let's
     // try some things...
@@ -140,7 +137,7 @@ export function solveForConstraint(
             .map((i) => (i == mostConstrained && l) || letters[i])
             .join(""),
           dictionary,
-          complete.map((c) => c.word)
+          complete.map((c) => c.word), filters
         )
       );
       let allWords = [];
@@ -165,13 +162,12 @@ export function solveForConstraint(
         letters.slice(),
         dictionary,
         scores,
-        byIndex
+        byIndex, filters, onSolution
       );
       if (result) {
         return result;
       }
     }
-    console.log("Out of options for", mostConstrained, "fail");
     return null;
   }
 }
