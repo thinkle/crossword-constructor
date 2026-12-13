@@ -14,13 +14,15 @@
   let nodes = 0;
   let live = true;
   let status = "";
-  let cancel: (() => void) | null = null;
+  let run: ReturnType<typeof solvePuzzle> | null = null;
+  let paused = false;
   $: totals = [...groups.keys()].sort((a, b) => b - a);
   $: tied = groups.get(selected) || [];
 
   function stop(message = "Stopped") {
-    if (cancel) cancel();
-    cancel = null;
+    if (run) run.cancel();
+    run = null;
+    paused = false;
     status = message;
     if (selected === null) $autofill = [];
   }
@@ -46,7 +48,7 @@
   function search() {
     reset();
     status = "Searching…";
-    cancel = solvePuzzle(puzzle, result => {
+    run = solvePuzzle(puzzle, result => {
       if (result.status === "progress") {
         nodes = result.nodes;
         if (live && !count && result.letters) $autofill = result.letters;
@@ -60,9 +62,15 @@
       } else if (result.status === "error") {
         stop("Search failed");
       } else {
-        stop(result.limited ? "Limit reached" : count ? "Complete" : "No solution");
+        stop(count ? "Complete" : "No solution");
       }
     });
+  }
+
+  function togglePause() {
+    paused = !paused;
+    if (paused) run.pause(); else run.resume();
+    status = paused ? "Paused" : "Searching…";
   }
 
   function preview(score: number | null, position = 0) {
@@ -83,16 +91,19 @@
 {:else}
   <div class="solutions">
     <span>{status} · {count} {count === 1 ? "solution" : "solutions"}</span>
-    {#if cancel && nodes}
+    {#if run && nodes}
       <small>{nodes.toLocaleString()} positions tried</small>
     {/if}
-    {#if cancel && !count}
+    {#if run && !count}
       <label><input type="checkbox" bind:checked={live}
         on:change={event => { if (!event.currentTarget.checked) $autofill = []; }} />
         Live preview
       </label>
     {/if}
-    {#if cancel}<button on:click={() => stop()}>Stop</button>{/if}
+    {#if run}
+      <button on:click={togglePause}>{paused ? "Resume" : "Pause"}</button>
+      <button on:click={() => stop()}>Stop</button>
+    {/if}
     {#if count}
       <label title="Sum of scores for newly filled across and down answers">
         Fill score

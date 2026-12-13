@@ -1,10 +1,47 @@
 import { solveForConstraint } from "./constraintSolver";
 import { clearWordMatchCache } from "./matcher";
 import {getPossibleWords} from './hinter';
+
+// The active search, stepped in short slices so pause/resume messages
+// can be handled between them.
+let search: Generator<void, string[] | null, void> | null = null;
+let paused = false;
+let scheduled = false;
+const SLICE_MS = 50;
+
+function schedule() {
+  if (scheduled || paused || !search) return;
+  scheduled = true;
+  setTimeout(step, 0);
+}
+
+function step() {
+  scheduled = false;
+  if (paused || !search) return;
+  const until = Date.now() + SLICE_MS;
+  while (Date.now() < until) {
+    if (search.next().done) {
+      search = null;
+      postMessage({ status: "complete" });
+      return;
+    }
+  }
+  schedule();
+}
+
 onmessage = function (event) {
+  let { mode, acrosses, downs, letters, dictionary, scores, filters } = event.data;
+  if (mode == "pause") {
+    paused = true;
+    return;
+  }
+  if (mode == "resume") {
+    paused = false;
+    schedule();
+    return;
+  }
   // Each request can carry a different dictionary, cutoff, or filters.
   clearWordMatchCache();
-  let { mode, acrosses, downs, letters, dictionary, scores, filters } = event.data;
   if (mode == "solve") {
     let words = [
       ...acrosses.map((w) => w.indices),
@@ -14,10 +51,10 @@ onmessage = function (event) {
     const open = words.filter(indices =>
       indices.some(i => !letters[i] || letters[i] === "?"));
     const seen = new Set<string>();
-    const limit = 100;
     let nodes = 0;
     let nextUpdate = 0;
-    solveForConstraint(words, letters, dictionary, scores, null, filters, grid => {
+    paused = false;
+    search = solveForConstraint(words, letters, dictionary, scores, null, filters, grid => {
       const id = JSON.stringify(grid);
       if (seen.has(id)) return false;
       const used = new Set<string>();
@@ -30,7 +67,8 @@ onmessage = function (event) {
       }
       seen.add(id);
       postMessage({ status: "solution", letters: grid, score });
-      return seen.size >= limit;
+      // Keep searching until the space is exhausted or the user stops.
+      return false;
     }, grid => {
       nodes++;
       const now = Date.now();
@@ -39,7 +77,7 @@ onmessage = function (event) {
       // Once a solution is available, keep reporting activity without moving the preview.
       postMessage({ status: "progress", nodes, letters: seen.size ? undefined : grid });
     });
-    postMessage({ status: "complete", limited: seen.size >= limit });
+    schedule();
   } else {
     const possible = getPossibleWords(letters, acrosses, downs, dictionary, filters);
     postMessage({ status: "complete", ...possible });

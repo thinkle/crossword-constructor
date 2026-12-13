@@ -41,10 +41,14 @@ export function solvePuzzle(ps: PuzzleContext, receive: (data: any) => void) {
     scores,
     filters: get(filters),
   });
-  return () => {
-    worker.onmessage = null;
-    worker.onerror = null;
-    worker.terminate();
+  return {
+    pause: () => worker.postMessage({ mode: "pause" }),
+    resume: () => worker.postMessage({ mode: "resume" }),
+    cancel: () => {
+      worker.onmessage = null;
+      worker.onerror = null;
+      worker.terminate();
+    },
   };
 }
 
