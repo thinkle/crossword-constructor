@@ -2,12 +2,12 @@
   import { scores } from "./wordlist";
   import type { ScoredWord } from "./wordlist";
   import {
-    loadList,
+    removeWord,
     addNextWord,
     addWords,
     scoredList,
     nextWord,
-    activate,
+    saveFailed,
     saveList,
   } from "./customWordlistStore";
   import BulkWordlist from "./BulkWordlist.svelte";
@@ -23,11 +23,12 @@
 
 <div class="head">
   <h4>Custom Words</h4>
-  <button on:click={activate}>Use</button>
-  <button on:click={loadList}>Revert</button>
-  <button on:click={saveList}>Save</button>
+  {#if $saveFailed}
+    <span role="alert">Changes could not be saved in this browser.</span>
+    <button on:click={saveList}>Retry save</button>
+  {/if}
 </div>
-<p>Added words are available to the solver immediately. Use applies manual edits; Save keeps the list across reloads. Revert restores the saved list.</p>
+<p>Added words, removals and completed edits save automatically in this browser.</p>
 <h4>Bulk Add</h4>
 <button
   on:click={() => {
@@ -62,20 +63,14 @@
   </div>
     {#each $scoredList.slice((pageOffset-1)*pageSize,pageOffset*pageSize) as item, i}
       <li>
-        <label>Word: <input bind:value={item[0]} /></label>
+        <label>Word: <input bind:value={item[0]} on:change={saveList} /></label>
         <label
-          >Score: <input bind:value={item[1]} type="number" min="0" />
+          >Score: <input bind:value={item[1]} on:change={saveList} type="number" min="0" />
           {#if scores[item[0]] !== undefined}
             (Current: {scores[item[0]]})
           {/if}
         </label>
-        <button
-          on:click={() =>
-            ($scoredList = [
-              ...$scoredList.slice(0, (pageOffset - 1) * pageSize + i),
-              ...$scoredList.slice((pageOffset - 1) * pageSize + i + 1),
-            ])}>-</button
-        >
+        <button on:click={() => removeWord((pageOffset - 1) * pageSize + i)}>-</button>
       </li>
     {/each}
   {/if}

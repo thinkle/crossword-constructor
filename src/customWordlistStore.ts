@@ -3,6 +3,7 @@ import type { Writable } from "svelte/store";
 import { defaultImportScore, customListName, applyCustomWordList, normalizeWord, parseWordList } from "./wordlist";
 import type { ScoredWord } from "./wordlist";
 
+export const saveFailed = writable(false);
 export const scoredList: Writable<ScoredWord[]> = writable([]);
 export const nextWord: Writable<ScoredWord> = writable(["", defaultImportScore]);
 
@@ -21,13 +22,12 @@ export function addWords(entries: ScoredWord[]) {
     }
     return Array.from(merged);
   });
-  activate();
+  saveList();
 }
 
 export function addWord(word: string, score: number) {
   if (!normalizeWord(word) || !Number.isFinite(score)) return;
   addWords([[word, score]]);
-  saveList();
 }
 
 export function addNextWord() {
@@ -37,13 +37,23 @@ export function addNextWord() {
   nextWord.set(["", defaultImportScore]);
 }
 
+export function removeWord(index: number) {
+  scoredList.update(entries => entries.filter((_, i) => i !== index));
+  saveList();
+}
+
 export function getListAsString() {
   return get(scoredList).map(entry => entry.join(";")).join("\n");
 }
 
 export function saveList() {
   activate();
-  localStorage.setItem(customListName, getListAsString());
+  try {
+    localStorage.setItem(customListName, getListAsString());
+    saveFailed.set(false);
+  } catch {
+    saveFailed.set(true);
+  }
 }
 
 export function activate() {
