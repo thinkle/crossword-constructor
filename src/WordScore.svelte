@@ -4,16 +4,18 @@
   import { addWord } from "./customWordlistStore";
   let isWord = words.find((w) => w == word);
   let editMode = false;
-  let newScore = scores[word];
+  let newScore = scores[word] === undefined ? 50 : scores[word];
   $: setScore(word);
 
   function setScore(word) {
-    newScore = scores[word];
+    newScore = scores[word] === undefined ? 50 : scores[word];
+    isWord = words.find((w) => w == word);
   }
 
   function saveScore() {
     addWord(word, newScore);
-    scores[word] = newScore; // react!
+    isWord = words.find((w) => w == word);
+    newScore = scores[word];
     editMode = false;
   }
 </script>
@@ -25,8 +27,8 @@
 {:else}
   <button class="min" on:click={() => (editMode = true)}>
     {#if isWord}
-      <span class={`score score-${Math.round(scores[word] / 10)}`}
-        >{scores[word]}</span
+      <span class={`score score-${Math.round(newScore / 10)}`}
+        >{newScore}</span
       >
     {:else}
       <span class="score score-0">Not on list</span>
