@@ -128,3 +128,13 @@ for (const entry of ["BASKETBALLHOOP", "CAMERAOPERATOR", "CHESSCLUB", "COOLJAZZ"
 }
 assert(grid.findMatches("TOUCHACH?RD", 30).includes("TOUCHACHORD"));
 console.log("Expanded dictionary tests passed");
+
+grid.applyCustomWordList([]);
+for (const word of grid.words) {
+  assert(grid.scores[word] <= 50, word);
+  if (word.length <= 4) assert(grid.scores[word] < 50, word);
+}
+for (const word of ["ADJ", "ACR", "ESSO"]) assert(grid.scores[word] < 30, word);
+for (const word of ["ACE", "CAT", "REUP", "YOYO"]) assert(grid.scores[word] >= 30, word);
+for (const word of ["TOTHEHILT", "PEANUTBUTTER"]) assert(grid.scores[word] >= 45, word);
+console.log("Bundled score calibration tests passed");

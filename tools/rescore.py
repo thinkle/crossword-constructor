@@ -1,4 +1,5 @@
-"""Offline review only. Run from the repo root. See tools/README.md."""
+"""Offline score calibration. Run from the repo root. See tools/README.md."""
+import argparse
 import csv
 import re
 import sys
@@ -26,40 +27,73 @@ def lexicon():
     return words, phrases, names
 
 
+# Editorial choices take precedence over frequency estimates.
+STANDOUTS = set("BABYPROOFING STARANISE ISNTSHELOVELY INOVERHISHEAD INSIDEBASEBALL PICKSIX".split())
+
+
+# Short phrases, names and abbreviations that frequency misses.
+FAMILIAR = set("REUP OHOH YOYO IMAC SNL CALC TREX ASIS NOGO IFSO EWOK DORA ELON YWCA EKES ESL SIMP".split())
+
+
 def suggest(raw, old, lex):
     words, phrases, names = lex
     entry = key(raw)
-    # Preserve explicit boundaries before the app strips punctuation.
-    if len(entry) >= 7 and len(raw.split()) >= 2:
-        return max(old, 45), 'spaced phrase', raw
+    size = len(entry)
+    if entry in STANDOUTS or old > 50:
+        return old, 'editorial', ''
+    if entry in FAMILIAR and old in (25, 50):
+        return 35, 'editorial', ''
+    if entry == 'TOTHEHILT':
+        return 45, 'editorial', ''
+    if size <= 4:
+        if old < 50:
+            return old, 'existing short score', ''
+        z = zipf_frequency(entry.lower(), 'en')
+        if entry in words or (wn.synsets(entry.lower()) and entry not in names):
+            return (40 if z >= 4.5 else 35 if z >= 3 else 30), 'short word', z
+        if entry in names or z >= 3.5:
+            return (35 if z >= 4 else 30), 'name or familiar short fill', z
+        return 25, 'unrecognized short fill', z
+
+    spaced = len(raw.split()) >= 2
+    if size >= 7 and (spaced or entry in phrases and entry not in words and entry not in names):
+        text = raw if spaced else phrases[entry]
+        # Avoid giving obscure technical terms an automatic 45.
+        minimum = min(zipf_frequency(t, 'en') for t in re.split(r'[- ]+', text))
+        target = 45 if minimum >= 3.5 else 38 if minimum >= 3 else 32 if minimum >= 2.5 else 25
+        return (target if old == 50 else max(old, target)), 'phrase', text
     if entry in words:
         z = zipf_frequency(entry.lower(), 'en')
-        if len(entry) <= 4 and old == 50 and z >= 4:
-            return (40 if z >= 4.5 else 35), 'common short word', z
-        if len(entry) >= 5 and z >= 3.5 and old < 35:
-            return (40 if z >= 4 else 35), 'familiar word', z
-        return old, 'word', z
-    if len(entry) >= 7 and entry in phrases and entry not in names:
-        return max(old, 45), 'WordNet phrase', phrases[entry]
-    if len(entry) in (3, 4) and old == 50 and entry not in names:
-        z = zipf_frequency(entry.lower(), 'en')
-        if z < 2.5 and not wn.synsets(entry.lower()):
-            return 25, 'review rare short fill', z
+        target = 40 if z >= 4 else 35 if z >= 3.5 else 30
+        if old == 50:
+            return target, 'word', z
+        if z >= 3.5 and old < 35:
+            return target, 'familiar word', z
+    if old == 50:
+        return (40 if size >= 8 else 35), 'other former maximum', ''
     return old, '', ''
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--apply', action='store_true')
+    args = parser.parse_args()
     lex = lexicon()
-    entries = {}
-    for line in Path('src/crossword_wordlist.txt').read_text().splitlines():
-        raw, score = line.split(';')
-        entries[key(raw)] = raw, int(score)
+    path = Path('src/crossword_wordlist.txt')
+    lines = path.read_bytes().decode().splitlines(keepends=True)
+    changes = {}
     out = csv.writer(sys.stdout, delimiter='\t', lineterminator='\n')
     out.writerow(['entry', 'old', 'suggested', 'reason', 'evidence', 'bulk_import'])
-    for entry, (raw, old) in entries.items():
+    for i, line in enumerate(lines):
+        raw, score = line.split(';')
+        old = int(score)
         new, reason, evidence = suggest(raw, old, lex)
         if new != old:
+            entry = key(raw)
             out.writerow([entry, old, new, reason, evidence, f'{entry};{new}'])
+            changes[i] = raw + ';' + score.replace(str(old), str(new))
+    if args.apply:
+        path.write_bytes(''.join(changes.get(i, line) for i, line in enumerate(lines)).encode())
 
 
 if __name__ == '__main__':

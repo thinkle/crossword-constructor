@@ -8,25 +8,31 @@ python -m nltk.downloader wordnet
 python tools/rescore.py > review.tsv
 ```
 
-The report compares the bundled scores with suggestions. It never edits the
-dictionary or reads browser data. Filter by reason, review the evidence,
-and paste only approved cells from the last column into the bulk word list.
-Check existing personal scores before importing.
+The default run produces a TSV report. To rewrite the bundled dictionary
+and save an audit of changed rows, run the following from a clean checkout.
 
-* Explicitly spaced entries and lowercase WordNet compounds of seven or more
-  letters get a suggested minimum of 45. Matching uses the same A–Z key as
-  the grid. A match can still be technical, ambiguous or an awkward fragment.
-* For lowercase WordNet words, wordfreq's English Zipf frequency measures
-  familiarity. Common short 50s move to 35–40. Familiar longer words below
-  35 move to 35–40. Neither rule estimates how fun a clue will be.
-* Rare short 50s without WordNet recognition are flagged for review at 25.
-  Check names, slang and abbreviations carefully. A missing entry proves little.
-* Add missing titles and idioms as spaced lines with explicit scores. This
-  tool only reviews existing entries. It never invents phrases by splitting
-  strings or estimates phrase frequency from individual words.
+```sh
+python tools/rescore.py --apply > changes.tsv
+git diff --stat
+node tests/custom-wordlist.cjs
+```
 
-WordNet and wordfreq are offline tooling dependencies only. The browser
-continues to use the bundled scores and personal overrides.
+The pass preserves line order, including duplicate normalized keys (last
+wins in the app). Browser overrides are separate. To reproduce the initial
+pass, use the dictionary from commit 7011fe4 as input.
+
+* Six editorial favorites retain 50. Other former 50s are reassessed.
+  Short entries use English Zipf frequency, WordNet membership, names and
+  inflections. Unrecognized low-frequency short fill drops to 25. A small
+  set of familiar exceptions is kept above the grid cutoff.
+* Longer familiar words below 35 can rise to 35 or 40. Longer former
+  maximums without lexical evidence receive 35 or 40 based on length.
+* For spaced entries and WordNet compounds of seven or more grid letters,
+  the least frequent component suggests a score of 25, 32, 38 or 45.
+  Existing scores below 50 can only rise under this phrase rule. Component
+  frequency is a heuristic and can underrate idioms or overrate jargon.
+
+WordNet and wordfreq are offline tools only.
 
 ## Hunt for missing entries
 
