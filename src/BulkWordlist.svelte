@@ -1,51 +1,33 @@
 <script lang="ts">
-    import {
-    scoredList,    
-  } from "./customWordlistStore";    
-
-  import { words, scores, customListName, importWordList } from "./wordlist";
-  
+  import { scoredList } from "./customWordlistStore";
+  import { scores, parseWordList } from "./wordlist";
+  import type { ScoredWord } from "./wordlist";
   import { createEventDispatcher } from "svelte";
+
   const dispatch = createEventDispatcher();
   export let text = "";
   let score = 50;
+  let newScoredList: ScoredWord[] = [];
 
-  function processWords(text) {
-    let words = text.split("\n");
-    words = words.map((w) => w.toUpperCase().replace(/[^A-Z0-9]/g, ""));
-    words = words.map((w) => [w, score]);
-    return words;
-  }
-
-  let newScoredList = [];
-  $: newScoredList = processWords(text);
+  $: newScoredList = parseWordList(text, score);
   $: dispatch("change", { list: newScoredList, text });
 
   function sortList() {
-    let lines = text.split("\n");
-    lines.sort(
-      (a, b) =>
-        b.replace(/[^A-Za-z]/g, "").length - a.replace(/[^A-Za-z]/g, "").length
-    );
-    text = lines.join("\n");
+    text = text.split("\n").sort((a, b) =>
+      b.split(";")[0].replace(/[^A-Za-z]/g, "").length -
+      a.split(";")[0].replace(/[^A-Za-z]/g, "").length
+    ).join("\n");
   }
 
-  function getCurrentStatus (word) {
-    debugger;
-    for (let w of $scoredList) {
-      if (w[0]==word) {
-        return w[1];
-      }
-    }
-    if (scores[word]) {
-      return scores[word];
-    } else {
-      return 'New!';
-    }
+  function getCurrentStatus(word: string, custom: ScoredWord[]) {
+    const existing = custom.find(w => w[0] === word);
+    if (existing) return existing[1];
+    return scores[word] === undefined ? "New!" : scores[word];
   }
 </script>
 
-Score for words below: <input type="number" bind:value={score} />
+<p>One word per line. Optionally use WORD;SCORE to override the default.</p>
+Default score: <input type="number" bind:value={score} />
 <button on:click={sortList}>Sort</button>
 <div>
   <textarea bind:value={text} />
@@ -53,7 +35,7 @@ Score for words below: <input type="number" bind:value={score} />
     {#each newScoredList as item}
       {#if item[0]}
         <li>{item[0]} ({item[0].length})
-        [{getCurrentStatus(item[0])}]
+        [{getCurrentStatus(item[0], $scoredList)}]
         </li>
       {/if}
     {/each}

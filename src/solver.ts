@@ -41,7 +41,7 @@ export function solvePuzzle(ps: PuzzleContext) {
   let cutoff = get(ps.scoreCutoff)
   worker.postMessage({ 
     mode : 'solve',
-    acrosses : get(ps.acrosses);
+    acrosses : get(ps.acrosses),
     downs : get(ps.downs),
     letters: get(ps.letters),
     dictionary : words.filter((w)=>scores[w]>=cutoff),
