@@ -18,7 +18,8 @@ export function solveForConstraint(
   },
   filters: RegExp[] = [],
   // Return true to stop searching, false to backtrack for another fill.
-  onSolution: (grid: string[]) => boolean = () => true
+  onSolution: (grid: string[]) => boolean = () => true,
+  onProgress?: (grid: string[]) => void
 ) {
   let complete: Word[] = [];
   let needResolution: Word[] = [];
@@ -40,7 +41,7 @@ export function solveForConstraint(
     // we are done if we've resolved every word!
     return onSolution(letters) ? letters : null;
   } else {
-    // Otherwise, we've got some work to do :)
+    onProgress?.(letters);
     needResolution.map((w) => {
       w.matches = findMatches(
         w.word,
@@ -116,7 +117,7 @@ export function solveForConstraint(
     }
     if (forcedToFill) {
       // recurse now with autofilled stuff...
-      return solveForConstraint(words, letters, dictionary, scores, byIndex, filters, onSolution);
+      return solveForConstraint(words, letters, dictionary, scores, byIndex, filters, onSolution, onProgress);
     }
     // if we made it here, we have no squares w/ only one possibility and no impossible squares, so let's
     // try some things...
@@ -162,7 +163,7 @@ export function solveForConstraint(
         letters.slice(),
         dictionary,
         scores,
-        byIndex, filters, onSolution
+        byIndex, filters, onSolution, onProgress
       );
       if (result) {
         return result;

@@ -3,7 +3,8 @@ const assert = require("node:assert/strict");
 const vm = require("node:vm");
 const fs = require("node:fs");
 const messages = [];
-const worker = { onmessage: null, postMessage: data => messages.push(structuredClone(data)) };
+let clock = 0;
+const worker = { Date: { now: () => clock += 200 }, onmessage: null, postMessage: data => messages.push(structuredClone(data)) };
 vm.runInNewContext(fs.readFileSync("public/build/worker.js", "utf8"), worker);
 
 function search(letters, across, down, scores, filters = []) {
@@ -14,6 +15,17 @@ function search(letters, across, down, scores, filters = []) {
   }});
   const done = messages.pop();
   assert.equal(done.status, "complete");
+  const progress = messages.filter(m => m.status === "progress");
+  if (letters.includes("?")) {
+    assert.equal(progress[0].nodes, 1);
+    assert.equal(progress[0].letters.join(""), letters);
+  }
+  if (letters === "?A?ADAN") {
+    assert(progress.some(m => m.letters && m.letters.includes("?") && m.letters.join("") !== letters));
+    const first = messages.findIndex(m => m.status === "solution");
+    assert(messages.slice(first).every(m => m.status !== "progress" || !m.letters));
+  }
+  for (const update of progress) messages.splice(messages.indexOf(update), 1);
   assert(messages.every(m => m.status === "solution"));
   assert.equal(new Set(messages.map(m => m.letters.join(""))).size, messages.length);
   return done;

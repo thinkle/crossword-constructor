@@ -529,7 +529,7 @@
                     item={p.idx(rn, cn)}
                     bind:value={$letters[p.idx(rn, cn)]}
                   />
-                  {#if $letters[p.idx(rn, cn)] == "?" && $autofill[p.idx(rn, cn)]}
+                  {#if $letters[p.idx(rn, cn)] == "?" && $autofill[p.idx(rn, cn)] && $autofill[p.idx(rn, cn)] !== "?"}
                     <span class="autofill">{$autofill[p.idx(rn, cn)]}</span>
                   {:else if $letters[p.idx(rn, cn)] == "?" && $possibleLetters[p.idx(rn, cn)]?.across}
                     <span class="possible">

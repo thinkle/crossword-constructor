@@ -11,6 +11,8 @@
   let selected: number | null = null;
   let index = 0;
   let count = 0;
+  let nodes = 0;
+  let live = true;
   let status = "";
   let cancel: (() => void) | null = null;
   $: totals = [...groups.keys()].sort((a, b) => b - a);
@@ -20,6 +22,7 @@
     if (cancel) cancel();
     cancel = null;
     status = message;
+    if (selected === null) $autofill = [];
   }
 
   function reset() {
@@ -27,6 +30,7 @@
     groups = new Map();
     selected = null;
     count = 0;
+    nodes = 0;
     $autofill = [];
   }
 
@@ -43,12 +47,16 @@
     reset();
     status = "Searching…";
     cancel = solvePuzzle(puzzle, result => {
-      if (result.status === "solution") {
+      if (result.status === "progress") {
+        nodes = result.nodes;
+        if (live && !count && result.letters) $autofill = result.letters;
+      } else if (result.status === "solution") {
         const group = groups.get(result.score) || [];
         group.push(result.letters);
         groups.set(result.score, group);
         groups = groups;
         count++;
+        if (live && count === 1) preview(result.score);
       } else if (result.status === "error") {
         stop("Search failed");
       } else {
@@ -74,15 +82,24 @@
   <button on:click={search} disabled={!$letters.includes("?")}>Solve</button>
 {:else}
   <div class="solutions">
-    <span>{status} · {count} found</span>
+    <span>{status} · {count} {count === 1 ? "solution" : "solutions"}</span>
+    {#if cancel && nodes}
+      <small>{nodes.toLocaleString()} positions tried</small>
+    {/if}
+    {#if cancel && !count}
+      <label><input type="checkbox" bind:checked={live}
+        on:change={event => { if (!event.currentTarget.checked) $autofill = []; }} />
+        Live preview
+      </label>
+    {/if}
     {#if cancel}<button on:click={() => stop()}>Stop</button>{/if}
     {#if count}
       <label title="Sum of scores for newly filled across and down answers">
         Fill score
-        <select value={selected} on:change={event => preview(event.currentTarget.value === "" ? null : Number(event.currentTarget.value))}>
+        <select value={selected ?? ""} on:change={event => preview(event.currentTarget.value === "" ? null : Number(event.currentTarget.value))}>
           <option value="">Original grid</option>
           {#each totals as score (score)}
-            <option value={score}>{score} pts · {groups.get(score).length} fills</option>
+            <option value={score}>{score} pts · {groups.get(score).length} {groups.get(score).length === 1 ? "solution" : "solutions"}</option>
           {/each}
         </select>
       </label>
