@@ -1,7 +1,9 @@
 import { solveForConstraint } from "./constraintSolver";
-import { findMatches } from "./matcher";
+import { clearWordMatchCache } from "./matcher";
 import {getPossibleWords} from './hinter';
 onmessage = function (event) {
+  // Each request can carry a different dictionary, cutoff, or filters.
+  clearWordMatchCache();
   let { mode, acrosses, downs, letters, dictionary, scores, filters } = event.data;
   if (mode == "solve") {
     let words = [
