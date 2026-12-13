@@ -8,7 +8,9 @@ type Word = {
   matches?: string[];
 };
 
-export function solveForConstraint(
+// A generator that yields at every search node, so callers can run it in
+// slices and pause or resume between them.
+export function* solveForConstraint(
   words: WordIndices[],
   letters: string[],
   dictionary: string[],
@@ -20,7 +22,7 @@ export function solveForConstraint(
   // Return true to stop searching, false to backtrack for another fill.
   onSolution: (grid: string[]) => boolean = () => true,
   onProgress?: (grid: string[]) => void
-) {
+): Generator<void, string[] | null, void> {
   let complete: Word[] = [];
   let needResolution: Word[] = [];
   if (!byIndex) {
@@ -42,6 +44,7 @@ export function solveForConstraint(
     return onSolution(letters) ? letters : null;
   } else {
     onProgress?.(letters);
+    yield;
     needResolution.map((w) => {
       w.matches = findMatches(
         w.word,
@@ -117,7 +120,7 @@ export function solveForConstraint(
     }
     if (forcedToFill) {
       // recurse now with autofilled stuff...
-      return solveForConstraint(words, letters, dictionary, scores, byIndex, filters, onSolution, onProgress);
+      return yield* solveForConstraint(words, letters, dictionary, scores, byIndex, filters, onSolution, onProgress);
     }
     // if we made it here, we have no squares w/ only one possibility and no impossible squares, so let's
     // try some things...
@@ -158,7 +161,7 @@ export function solveForConstraint(
     for (let letter of possibleLetters) {
       // now for each letter... let's try one...
       letters[mostConstrained] = letter;
-      let result = solveForConstraint(
+      let result = yield* solveForConstraint(
         words,
         letters.slice(),
         dictionary,
