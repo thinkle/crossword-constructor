@@ -4,6 +4,7 @@
   import { solvePuzzle } from "./solver";
   import { filters } from "./filters";
   import { scoredList } from "./customWordlistStore";
+  import { fillScoring } from "./fillScoring";
 
   export let puzzle: PuzzleContext;
   const { letters, autofill, x, y, scoreCutoff } = puzzle;
@@ -37,7 +38,7 @@
   }
 
   // Never apply results from an earlier board or dictionary.
-  const subscriptions = [letters, x, y, scoreCutoff, filters, scoredList].map(
+  const subscriptions = [letters, x, y, scoreCutoff, filters, scoredList, fillScoring].map(
     store => store.subscribe(() => { if (status) reset(); })
   );
   onDestroy(() => {
@@ -105,7 +106,7 @@
       <button on:click={() => stop()}>Stop</button>
     {/if}
     {#if count}
-      <label title="Sum of scores for newly filled across and down answers">
+      <label title="Sum over newly filled answers of each word's score, plus the theme bonus for theme entries, minus the penalty for words below Min word">
         Fill score
         <select value={selected ?? ""} on:change={event => preview(event.currentTarget.value === "" ? null : Number(event.currentTarget.value))}>
           <option value="">Original grid</option>

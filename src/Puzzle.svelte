@@ -7,6 +7,7 @@
   import { makePuzzleStore } from "./puzzleStore";
   import type { PuzzleContext } from "./puzzleStore";
   import Solutions from "./Solutions.svelte";
+  import { fillScoring } from "./fillScoring";
   import type { Word } from "./puzzleStore";
   import WordLists from "./WordLists.svelte";
   import DownloadButton from "./DownloadButton.svelte";
@@ -437,8 +438,18 @@
       <input type="checkbox" bind:checked={leftRightSymmetryMode} />Left/Right
       <button on:click={p.updateMatches}>Update</button>
       <Solutions puzzle={p} />
-      Min word:
-      <input bind:value={$scoreCutoff} type="number" min="0" />
+      <span title="Words scoring at least this are good fill and are shown as hints">
+        Min word:
+        <input class="score-setting" bind:value={$scoreCutoff} type="number" min="0" />
+      </span>
+      <span title="The solver may use words down to this score, losing points for each point below Min word">
+        Allow down to
+        <input class="score-setting" bind:value={$fillScoring.hardFloor} type="number" min="0" />
+        at −<input class="score-setting" bind:value={$fillScoring.penalty} type="number" min="0" step="0.5" />/pt
+      </span>
+      <span title="Extra points for each theme entry (scored above 50) in a fill">
+        Theme bonus +<input class="score-setting" bind:value={$fillScoring.themeBonus} type="number" min="0" />
+      </span>
     {/if}
     <Saver bind:title bind:author />
     {#if compressed}
@@ -558,6 +569,9 @@
 {/if}
 
 <style>
+  .score-setting {
+    width: 4em;
+  }
   .grid {
     font-size: var(--size);
   }

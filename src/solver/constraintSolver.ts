@@ -1,5 +1,6 @@
 // Simple constraint solver
 import { findMatches } from "./matcher";
+import { THEME_SCORE } from "./fillScore";
 
 type WordIndices = number[] & { word?: Word };
 type Word = {
@@ -21,7 +22,9 @@ export function* solveForConstraint(
   filters: RegExp[] = [],
   // Return true to stop searching, false to backtrack for another fill.
   onSolution: (grid: string[]) => boolean = () => true,
-  onProgress?: (grid: string[]) => void
+  onProgress?: (grid: string[]) => void,
+  // Words valued below this are penalized fill: try letters that need them last.
+  cleanValue = -Infinity
 ): Generator<void, string[] | null, void> {
   let complete: Word[] = [];
   let needResolution: Word[] = [];
@@ -120,7 +123,7 @@ export function* solveForConstraint(
     }
     if (forcedToFill) {
       // recurse now with autofilled stuff...
-      return yield* solveForConstraint(words, letters, dictionary, scores, byIndex, filters, onSolution, onProgress);
+      return yield* solveForConstraint(words, letters, dictionary, scores, byIndex, filters, onSolution, onProgress, cleanValue);
     }
     // if we made it here, we have no squares w/ only one possibility and no impossible squares, so let's
     // try some things...
@@ -132,7 +135,9 @@ export function* solveForConstraint(
     possibleLetters.sort((a, b) => {
       const left = ranks.get(a);
       const right = ranks.get(b);
-      return right.priority - left.priority || right.average - left.average;
+      return right.priority - left.priority
+        || Number(right.clean) - Number(left.clean)
+        || right.average - left.average;
     });
     function scoreLetter(l) {
       let words = byIndex[mostConstrained].map((indices) =>
@@ -145,17 +150,21 @@ export function* solveForConstraint(
         )
       );
       let allWords = [];
+      // Clean if every crossing can still be filled without penalized words.
+      let clean = true;
       for (let wordSet of words) {
         allWords = [...wordSet, ...allWords];
+        if (!wordSet.some(word => (scores[word] || 0) >= cleanValue)) clean = false;
       }
-      let priority = 50;
+      // Only theme entries raise priority; everything else is ranked by average value.
+      let priority = THEME_SCORE;
       let tot = 0;
       for (let word of allWords) {
         const score = scores[word] || 0;
         priority = Math.max(priority, score);
         tot += score;
       }
-      return { priority, average: tot / allWords.length };
+      return { priority, clean, average: tot / allWords.length };
     }
 
     for (let letter of possibleLetters) {
@@ -166,7 +175,7 @@ export function* solveForConstraint(
         letters.slice(),
         dictionary,
         scores,
-        byIndex, filters, onSolution, onProgress
+        byIndex, filters, onSolution, onProgress, cleanValue
       );
       if (result) {
         return result;
