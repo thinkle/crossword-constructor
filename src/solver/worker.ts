@@ -53,12 +53,16 @@ onmessage = function (event) {
       ...downs.map((w) => w.indices),
     ];
     // Fixed answers are constant across solutions and can be off-list.
-    const open = words.filter(indices =>
+    const open = words.map(indices =>
       indices.some(i => !letters[i] || letters[i] === "?"));
     // Each branch fixes a different letter in the same square, so
     // separate leaves cannot produce the same grid.
     const limit = 100;
     const best: { id: number; letters: string[]; score: number }[] = [];
+    // Slot order matches the puzzle stores (Across, then Down).
+    // Only send counts added since the last report.
+    const changes = words.map(() => new Map<string, { count: number; best: number }>());
+    let consensus: string[];
     let count = 0;
     let changed = false;
     let preview: string[] | undefined;
@@ -73,23 +77,39 @@ onmessage = function (event) {
       if (!finished && !paused && now < nextUpdate) return;
       nextUpdate = now + 200;
       postMessage({
-        status: finished ? "complete" : "progress", nodes, count,
+        status: finished ? "complete" : "progress", nodes, count, changes, consensus,
         letters: count ? undefined : preview,
         fills: changed ? best : undefined
       });
+      for (const slot of changes) slot.clear();
       changed = false;
     };
     paused = false;
     search = solveForConstraint(words, letters, dictionary, values, null, filters, grid => {
       const used = new Set<string>();
       let score = 0;
-      for (const indices of open) {
+      const answers: string[] = [];
+      for (const [i, indices] of words.entries()) {
         const answer = indices.map(i => grid[i]).join("");
+        answers.push(answer);
+        if (!open[i]) continue;
         if (used.has(answer)) return false;
         used.add(answer);
         score += values[answer];
       }
       count++;
+      if (!consensus) consensus = grid.slice();
+      else for (let i = 0; i < grid.length; i++) {
+        if (consensus[i] !== grid[i]) consensus[i] = "";
+      }
+      answers.forEach((answer, i) => {
+        const slot = changes[i];
+        const stat = slot.get(answer);
+        if (stat) {
+          stat.count++;
+          stat.best = Math.max(stat.best, score);
+        } else slot.set(answer, {count: 1, best: score});
+      });
       if (best.length < limit || score > best[limit - 1].score) {
         // Keep the earliest fills when scores tie.
         let position = best.length;

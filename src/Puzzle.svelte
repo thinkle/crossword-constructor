@@ -96,6 +96,7 @@
     }
   }
 
+  let consensus: string[] = [];
   let locallySetCell = -1;
   $: if ($currentCell && $currentCell.index != locallySetCell) {
     moveRight($currentCell.index, 0);
@@ -437,7 +438,7 @@
       <input type="checkbox" bind:checked={mirrorMode} />Mirror mode
       <input type="checkbox" bind:checked={leftRightSymmetryMode} />Left/Right
       <button on:click={p.updateMatches}>Update</button>
-      <Solutions puzzle={p} />
+      <Solutions puzzle={p} bind:consensus />
       <span title="Words scoring at least this are good fill and are shown as hints">
         Min word:
         <input class="score-setting" bind:value={$scoreCutoff} type="number" min="0" />
@@ -531,6 +532,7 @@
                     class:solid={$letters[p.idx(rn, cn)] == "."}
                     class:active={activeWord?.indices?.indexOf(p.idx(rn, cn)) >
                       -1}
+                    class:agreed={consensus[p.idx(rn, cn)] && $letters[p.idx(rn, cn)] === "?"}
                     class:missing={$letters[p.idx(rn, cn)] == "?"}
                     class:short={getAcrossWord(p.idx(rn, cn), $acrosses)
                       ?.indices?.length < 3 ||
@@ -734,6 +736,7 @@
   .author {
     font-style: italic;
   }
+  input.square.agreed { box-shadow: inset 0 -4px #16835c; }
   .autofill {
     font-weight: bold;
     font-size: var(--size);

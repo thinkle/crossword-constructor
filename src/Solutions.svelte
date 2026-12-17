@@ -6,8 +6,26 @@
   import { scoredList } from "./customWordlistStore";
   import { fillScoring } from "./fillScoring";
 
+  import AnswerStats from "./AnswerStats.svelte";
+  import { tick } from "svelte";
+  export let consensus: string[] = [];
   export let puzzle: PuzzleContext;
-  const { letters, autofill, x, y, scoreCutoff } = puzzle;
+  const { letters, autofill, x, y, scoreCutoff, acrosses, downs, currentCell, numbers } = puzzle;
+  let stats: Map<string, {count: number; best: number}>[] = [];
+  let expanded = false;
+  $: cell = $currentCell?.index;
+  $: slots = [...$acrosses, ...$downs];
+  $: crossing = slots.map((word, i) => ({word, i})).filter(({word}) => word.indices.includes(cell));
+
+  async function constrain(indices: number[], answer: string) {
+    const next = $letters.slice();
+    indices.forEach((idx, i) => next[idx] = answer[i]);
+    reset();
+    $letters = next;
+    await tick();
+    if ($letters.includes("?")) search();
+  }
+
   type Fill = { id: number; letters: string[]; score: number };
   let groups = new Map<number, Fill[]>();
   let retained = 0;
@@ -36,13 +54,15 @@
     groups = new Map();
     pinned = false;
     selected = null;
+    stats = [];
+    consensus = [];
     count = 0;
     nodes = 0;
     $autofill = [];
   }
 
   // Never apply results from an earlier board or dictionary.
-  const subscriptions = [letters, x, y, scoreCutoff, filters, scoredList, fillScoring].map(
+  const subscriptions = [letters, x, y, scoreCutoff, acrosses, downs, currentCell, numbers, filters, scoredList, fillScoring].map(
     store => store.subscribe(() => { if (status) reset(); })
   );
   onDestroy(() => {
@@ -59,6 +79,18 @@
         return;
       }
       nodes = result.nodes;
+      consensus = result.consensus || [];
+      result.changes.forEach((changes, i) => {
+        if (!stats[i]) stats[i] = new Map();
+        for (const [answer, delta] of changes) {
+          const previous = stats[i].get(answer);
+          if (previous) {
+            previous.count += delta.count;
+            previous.best = Math.max(previous.best, delta.best);
+          } else stats[i].set(answer, delta);
+        }
+      });
+      stats = stats;
       const first = !count;
       count = result.count;
       if (live && !count && result.letters) $autofill = result.letters;
@@ -146,12 +178,35 @@
         <button on:click={apply}>Apply fill</button>
       {/if}
     {/if}
+    {#if count}
+      <button aria-expanded={expanded} on:click={() => expanded = !expanded}>
+        {expanded ? "Hide answers" : "Explore answers"}
+      </button>
+    {/if}
     <button on:click={reset}>Close</button>
+    {#if expanded && count}
+      <section>
+        <small>All {count.toLocaleString()} fills found so far · Green squares agree in every fill.</small>
+        {#if crossing.length}
+          <div class="crossings">
+            {#each crossing as {word, i}, n (i)}
+              <AnswerStats {word} number={$numbers[word.indices[0]]} entries={stats[i]}
+                offset={n === 0 ? word.indices.indexOf(cell) : -1} {constrain} />
+            {/each}
+          </div>
+        {:else}
+          Select a white square to inspect its answers.
+        {/if}
+      </section>
+    {/if}
   </div>
 {/if}
 
 <style>
+  section { flex-basis: 100%; max-height: 32vh; overflow: auto; }
+  .crossings { display: flex; flex-wrap: wrap; gap: 1em; }
   .solutions {
+    max-width: 100%;
     display: flex;
     align-items: center;
     gap: .4em;

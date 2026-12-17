@@ -29,8 +29,19 @@ function search(letters, across, down, scores, filters = []) {
   while (pending) tick();
   const done = messages.at(-1);
   assert.equal(done.status, "complete");
+  done.stats = [...across, ...down].map(() => new Map());
   let fills = [];
   for (const update of messages) {
+    update.changes.forEach((changes, i) => {
+      for (const [answer, delta] of changes) {
+        const prev = done.stats[i].get(answer) || {count: 0, best: -Infinity};
+        done.stats[i].set(answer, {
+          count: prev.count + delta.count, best: Math.max(prev.best, delta.best)
+        });
+      }
+      const total = [...done.stats[i].values()].reduce((sum, stat) => sum + stat.count, 0);
+      assert.equal(total, update.count);
+    });
     if (update.count) assert(!update.letters);
     if (update.fills) fills = update.fills;
     assert.equal(fills.length, Math.min(update.count, 100));
@@ -42,7 +53,9 @@ function search(letters, across, down, scores, filters = []) {
 }
 
 const scores = {BAD:45, BAT:45, CAD:40, CAT:40, CAR:45, TAN:30, RAN:50};
-search("?A?ADAN", [[0,1,2]], [[0,3,4],[2,5,6]], scores);
+const crossed = search("?A?ADAN", [[0,1,2]], [[0,3,4],[2,5,6]], scores);
+assert.deepEqual(crossed.stats[1].get("BAD"), {count: 1, best: 120});
+assert.deepEqual(crossed.stats[2].get("RAN"), {count: 1, best: 135});
 assert.deepEqual(messages.map(m => m.score).sort((a,b) => a-b), [110,120,135]);
 const tied = {CAT:40, BAT:40, RAT:40, HAT:40};
 search("?AT.SUN", [[0,1,2],[4,5,6]], [], tied);
@@ -60,6 +73,11 @@ assert.equal(search("??T", [[0,1,2]], [], many).count, 120);
 assert.equal(messages.length, 100);
 const large = search("??T.??T", [[0,1,2],[4,5,6]], [], many);
 assert.equal(large.count, 120 * 119);
+assert.deepEqual(large.consensus, ["", "", "T", ".", "", "", "T"]);
+for (const slot of large.stats) {
+  assert.equal(slot.size, 120);
+  for (const stat of slot.values()) assert.deepEqual(stat, {count: 119, best: 70});
+}
 assert(large.updates < 50);
 assert.equal(messages.at(-1).id, 100);
 const ranked = Object.fromEntries(Object.keys(many).map((word,i) => [word, 30 + i % 21]));
