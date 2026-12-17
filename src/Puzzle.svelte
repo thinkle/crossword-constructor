@@ -532,6 +532,9 @@
                     class:solid={$letters[p.idx(rn, cn)] == "."}
                     class:active={activeWord?.indices?.indexOf(p.idx(rn, cn)) >
                       -1}
+                    title={consensus[p.idx(rn, cn)] && $letters[p.idx(rn, cn)] === "?"
+                      ? "Every solution found so far uses " + consensus[p.idx(rn, cn)] + " here."
+                      : undefined}
                     class:agreed={consensus[p.idx(rn, cn)] && $letters[p.idx(rn, cn)] === "?"}
                     class:missing={$letters[p.idx(rn, cn)] == "?"}
                     class:short={getAcrossWord(p.idx(rn, cn), $acrosses)

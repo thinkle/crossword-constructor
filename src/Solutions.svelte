@@ -62,7 +62,8 @@
   }
 
   // Never apply results from an earlier board or dictionary.
-  const subscriptions = [letters, x, y, scoreCutoff, acrosses, downs, currentCell, numbers, filters, scoredList, fillScoring].map(
+  // Selecting a cell or changing direction only changes the explorer.
+  const subscriptions = [letters, x, y, scoreCutoff, filters, scoredList, fillScoring].map(
     store => store.subscribe(() => { if (status) reset(); })
   );
   onDestroy(() => {
@@ -79,7 +80,7 @@
         return;
       }
       nodes = result.nodes;
-      consensus = result.consensus || [];
+      consensus = result.count > 1 ? result.consensus : [];
       result.changes.forEach((changes, i) => {
         if (!stats[i]) stats[i] = new Map();
         for (const [answer, delta] of changes) {
@@ -145,6 +146,9 @@
 {:else}
   <div class="solutions">
     <span>{status} · {count} {count === 1 ? "solution" : "solutions"}</span>
+    {#if count > 1}
+      <small><strong>Green underline</strong> means every solution found so far uses the same letter there.</small>
+    {/if}
     {#if count > retained}
       <small>Showing top {retained} by score{pinned ? " plus your preview" : ""}</small>
     {/if}
@@ -186,7 +190,7 @@
     <button on:click={reset}>Close</button>
     {#if expanded && count}
       <section>
-        <small>All {count.toLocaleString()} fills found so far · Green squares agree in every fill.</small>
+        <small>All {count.toLocaleString()} fills found so far · Select a square to see its crossing answers.</small>
         {#if crossing.length}
           <div class="crossings">
             {#each crossing as {word, i}, n (i)}
@@ -203,6 +207,7 @@
 {/if}
 
 <style>
+  strong { border-bottom: 3px solid #16835c; }
   section { flex-basis: 100%; max-height: 32vh; overflow: auto; }
   .crossings { display: flex; flex-wrap: wrap; gap: 1em; }
   .solutions {
