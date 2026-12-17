@@ -4,29 +4,39 @@ const vm = require("node:vm");
 const fs = require("node:fs");
 const messages = [];
 let clock = 0;
-const worker = { Date: { now: () => clock += 200 }, onmessage: null, postMessage: data => messages.push(structuredClone(data)) };
+let pending;
+const worker = { setTimeout: fn => pending = fn, Date: { now: () => ++clock }, onmessage: null, postMessage: data => messages.push(structuredClone(data)) };
 vm.runInNewContext(fs.readFileSync("public/build/worker.js", "utf8"), worker);
 
 function search(letters, across, down, scores, filters = []) {
   messages.length = 0;
   worker.onmessage({data: {
-    mode: "solve", letters: letters.split(""), scores, dictionary: Object.keys(scores),
+    mode: "solve", scoring: {softFloor: 30, penalty: 1, themeBonus: 0}, letters: letters.split(""), scores, dictionary: Object.keys(scores),
     acrosses: across.map(indices => ({indices})), downs: down.map(indices => ({indices})), filters
   }});
-  const done = messages.pop();
+  function tick() {
+    const step = pending;
+    pending = null;
+    step();
+  }
+  tick();
+  if (pending) {
+    worker.onmessage({data: {mode: "pause"}});
+    tick();
+    assert(!pending);
+    worker.onmessage({data: {mode: "resume"}});
+  }
+  while (pending) tick();
+  const done = messages.at(-1);
   assert.equal(done.status, "complete");
-  const progress = messages.filter(m => m.status === "progress");
-  if (letters.includes("?")) {
-    assert.equal(progress[0].nodes, 1);
-    assert.equal(progress[0].letters.join(""), letters);
+  let fills = [];
+  for (const update of messages) {
+    if (update.count) assert(!update.letters);
+    if (update.fills) fills = update.fills;
+    assert.equal(fills.length, Math.min(update.count, 100));
   }
-  if (letters === "?A?ADAN") {
-    assert(progress.some(m => m.letters && m.letters.includes("?") && m.letters.join("") !== letters));
-    const first = messages.findIndex(m => m.status === "solution");
-    assert(messages.slice(first).every(m => m.status !== "progress" || !m.letters));
-  }
-  for (const update of progress) messages.splice(messages.indexOf(update), 1);
-  assert(messages.every(m => m.status === "solution"));
+  done.updates = messages.length;
+  messages.splice(0, messages.length, ...fills);
   assert.equal(new Set(messages.map(m => m.letters.join(""))).size, messages.length);
   return done;
 }
@@ -46,6 +56,15 @@ search("?ATAT", [[0,1,2]], [[0,3,4]], tied);
 assert.equal(messages.length, 0, "the same answer cannot fill both crossings");
 const many = Object.fromEntries(Array.from({length:120}, (_,i) =>
   [String.fromCharCode(65+Math.floor(i/26),65+i%26)+"T", 35]));
-assert(search("??T", [[0,1,2]], [], many).limited);
+assert.equal(search("??T", [[0,1,2]], [], many).count, 120);
 assert.equal(messages.length, 100);
+const large = search("??T.??T", [[0,1,2],[4,5,6]], [], many);
+assert.equal(large.count, 120 * 119);
+assert(large.updates < 50);
+assert.equal(messages.at(-1).id, 100);
+const ranked = Object.fromEntries(Object.keys(many).map((word,i) => [word, 30 + i % 21]));
+search("??T.??T", [[0,1,2],[4,5,6]], [], ranked);
+const expected = Object.keys(ranked).flatMap(a => Object.keys(ranked)
+  .filter(b => a !== b).map(b => ranked[a] + ranked[b]));
+assert.deepEqual(messages.map(m => m.score), expected.sort((a,b) => b-a).slice(0,100));
 console.log("Solution worker tests passed");

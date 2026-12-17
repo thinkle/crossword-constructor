@@ -129,11 +129,13 @@ function solverModule(name, dependencies = {}) {
   );
   return exports;
 }
-const solver = solverModule("constraintSolver", {"./matcher": solverModule("matcher")});
+const solver = solverModule("constraintSolver", {"./matcher": solverModule("matcher"), "./fillScore": solverModule("fillScore")});
 for (const [score, expected] of [[50, "C"], [51, "B"], [60, "B"]]) {
   const scores = {CAD: 50, CAT: 50, BAD: score, BAT: 30};
-  const result = solver.solveForConstraint([[0,1,2], [0,3,4]], "?ADAT".split(""), Object.keys(scores), scores);
-  assert.strictEqual(result[0], expected);
+  const search = solver.solveForConstraint([[0,1,2], [0,3,4]], "?ADAT".split(""), Object.keys(scores), scores);
+  let result;
+  do { result = search.next(); } while (!result.done);
+  assert.strictEqual(result.value[0], expected);
 }
 console.log("Theme priority tests passed");
 

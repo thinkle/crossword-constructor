@@ -8,7 +8,10 @@
 
   export let puzzle: PuzzleContext;
   const { letters, autofill, x, y, scoreCutoff } = puzzle;
-  let groups = new Map<number, string[][]>();
+  type Fill = { id: number; letters: string[]; score: number };
+  let groups = new Map<number, Fill[]>();
+  let retained = 0;
+  let pinned = false;
   let selected: number | null = null;
   let index = 0;
   let count = 0;
@@ -31,6 +34,7 @@
   function reset() {
     stop("");
     groups = new Map();
+    pinned = false;
     selected = null;
     count = 0;
     nodes = 0;
@@ -50,21 +54,30 @@
     reset();
     status = "Searching…";
     run = solvePuzzle(puzzle, result => {
-      if (result.status === "progress") {
-        nodes = result.nodes;
-        if (live && !count && result.letters) $autofill = result.letters;
-      } else if (result.status === "solution") {
-        const group = groups.get(result.score) || [];
-        group.push(result.letters);
-        groups.set(result.score, group);
-        groups = groups;
-        count++;
-        if (live && count === 1) preview(result.score);
-      } else if (result.status === "error") {
+      if (result.status === "error") {
         stop("Search failed");
-      } else {
-        stop(count ? "Complete" : "No solution");
+        return;
       }
+      nodes = result.nodes;
+      const first = !count;
+      count = result.count;
+      if (live && !count && result.letters) $autofill = result.letters;
+      if (result.fills) {
+        const fills: Fill[] = result.fills;
+        retained = fills.length;
+        const current = selected === null ? null : groups.get(selected)[index];
+        pinned = !!current && !fills.some(fill => fill.id === current.id);
+        if (pinned) fills.push(current);
+        const next = new Map<number, Fill[]>();
+        for (const fill of fills) {
+          if (!next.has(fill.score)) next.set(fill.score, []);
+          next.get(fill.score).push(fill);
+        }
+        groups = next;
+        if (current) index = groups.get(selected).findIndex(fill => fill.id === current.id);
+        else if (live && first) preview(fills[0].score);
+      }
+      if (result.status === "complete") stop(count ? "Complete" : "No solution");
     });
   }
 
@@ -75,9 +88,17 @@
   }
 
   function preview(score: number | null, position = 0) {
+    // An evicted preview stays available until the user leaves it.
+    if (pinned && (score !== selected || position !== index)) {
+      const old = groups.get(selected);
+      old.pop();
+      if (!old.length) groups.delete(selected);
+      groups = groups;
+      pinned = false;
+    }
     selected = score;
     index = position;
-    $autofill = score === null ? [] : groups.get(score)[index];
+    $autofill = score === null ? [] : groups.get(score)[index].letters;
   }
 
   function apply() {
@@ -92,6 +113,9 @@
 {:else}
   <div class="solutions">
     <span>{status} · {count} {count === 1 ? "solution" : "solutions"}</span>
+    {#if count > retained}
+      <small>Showing top {retained} by score{pinned ? " plus your preview" : ""}</small>
+    {/if}
     {#if run && nodes}
       <small>{nodes.toLocaleString()} positions tried</small>
     {/if}

@@ -10,6 +10,8 @@ let paused = false;
 let scheduled = false;
 const SLICE_MS = 50;
 
+let report: (finished: boolean) => void;
+
 function schedule() {
   if (scheduled || paused || !search) return;
   scheduled = true;
@@ -23,10 +25,11 @@ function step() {
   while (Date.now() < until) {
     if (search.next().done) {
       search = null;
-      postMessage({ status: "complete" });
+      report(true);
       return;
     }
   }
+  report(false);
   schedule();
 }
 
@@ -34,6 +37,7 @@ onmessage = function (event) {
   let { mode, acrosses, downs, letters, dictionary, scores, scoring, filters } = event.data;
   if (mode == "pause") {
     paused = true;
+    if (search) report(false);
     return;
   }
   if (mode == "resume") {
@@ -51,17 +55,32 @@ onmessage = function (event) {
     // Fixed answers are constant across solutions and can be off-list.
     const open = words.filter(indices =>
       indices.some(i => !letters[i] || letters[i] === "?"));
-    const seen = new Set<string>();
+    // Each branch fixes a different letter in the same square, so
+    // separate leaves cannot produce the same grid.
+    const limit = 100;
+    const best: { id: number; letters: string[]; score: number }[] = [];
+    let count = 0;
+    let changed = false;
+    let preview: string[] | undefined;
     // Rank letters and total fills by adjusted value, so theme entries pull
     // the search toward them and penalized fill is tried last.
     const values: { [word: string]: number } = Object.create(null);
     for (const word of dictionary) values[word] = wordValue(scores[word], scoring);
     let nodes = 0;
     let nextUpdate = 0;
+    report = finished => {
+      const now = Date.now();
+      if (!finished && !paused && now < nextUpdate) return;
+      nextUpdate = now + 200;
+      postMessage({
+        status: finished ? "complete" : "progress", nodes, count,
+        letters: count ? undefined : preview,
+        fills: changed ? best : undefined
+      });
+      changed = false;
+    };
     paused = false;
     search = solveForConstraint(words, letters, dictionary, values, null, filters, grid => {
-      const id = JSON.stringify(grid);
-      if (seen.has(id)) return false;
       const used = new Set<string>();
       let score = 0;
       for (const indices of open) {
@@ -70,17 +89,19 @@ onmessage = function (event) {
         used.add(answer);
         score += values[answer];
       }
-      seen.add(id);
-      postMessage({ status: "solution", letters: grid, score });
-      // Keep searching until the space is exhausted or the user stops.
+      count++;
+      if (best.length < limit || score > best[limit - 1].score) {
+        // Keep the earliest fills when scores tie.
+        let position = best.length;
+        while (position && best[position - 1].score < score) position--;
+        best.splice(position, 0, { id: count, score, letters: grid });
+        if (best.length > limit) best.pop();
+        changed = true;
+      }
       return false;
     }, grid => {
       nodes++;
-      const now = Date.now();
-      if (now < nextUpdate) return;
-      nextUpdate = now + 150;
-      // Once a solution is available, keep reporting activity without moving the preview.
-      postMessage({ status: "progress", nodes, letters: seen.size ? undefined : grid });
+      if (!count) preview = grid;
     }, scoring.softFloor);
     schedule();
   } else {

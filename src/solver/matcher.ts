@@ -1,8 +1,11 @@
+const MAX_PATTERNS = 4096;
+let patternCount = 0;
 let cache = {};
 
 /* Needed if we want to change dictionaries... */
 export function clearWordMatchCache() {
   cache = {};
+  patternCount = 0;
 }
 
 export function findMatches(
@@ -12,6 +15,8 @@ export function findMatches(
   filters: RegExp[] = []
 ) {
   if (!cache[word]) {
+    if (patternCount >= MAX_PATTERNS) clearWordMatchCache();
+    patternCount++;
     cache[word] = dictionary.filter(isMatch);
   }
   let results = cache[word];
