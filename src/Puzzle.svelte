@@ -377,7 +377,7 @@
   }
 
   let lockMode: boolean = false;
-  let mirrorMode: boolean = true;
+  let mirrorMode: boolean = false;
   let leftRightSymmetryMode: boolean = false;
   let title: string = "";
   let author: string = "";
