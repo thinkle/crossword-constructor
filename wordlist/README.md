@@ -38,6 +38,7 @@ starts with a comment describing the rule that produced it.
 | `45-raise-uncommon-dictionary-words.txt` | Real but uncommon words raised from 28–34 to 35 |
 | `50-demote-junk-short.txt` | Rare non-dictionary short fill, repeated letters, bare Roman numerals |
 | `60-phrases.txt` | Every phrase, in tiers: standout 50, familiar 46, solid 43, fair 37 |
+| `70-crosswordese.txt` | Puzzle-only fill (ESNE, ETUI, ABACI) held at 30, below every real word |
 | `90-hand-scores.txt` | Hand scores; applied last, so they beat every rule |
 
 Phrases outrank single words by design: plain common words top out at 42, and

@@ -58,10 +58,7 @@ UOENO;25
 YGOR;22
 
 # Real entries the junk-short rule (50) caught by mistake
-ABACI;35   # plural of abacus
 ACHOO;38   # sneeze, fine fill
 AFROS;38   # hairstyles
-AKELA;40   # Cub Scout pack leader
-ALFRE;35   # Alfre Woodard
 AFLAC;38   # insurer with the duck
 ABFAB;35   # Absolutely Fabulous
