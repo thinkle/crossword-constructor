@@ -8,6 +8,7 @@
 
   import AnswerStats from "./AnswerStats.svelte";
   import { tick } from "svelte";
+  export let exhaustive = false;
   export let consensus: string[] = [];
   export let puzzle: PuzzleContext;
   const { letters, autofill, x, y, scoreCutoff, acrosses, downs, currentCell, numbers } = puzzle;
@@ -55,6 +56,7 @@
     pinned = false;
     selected = null;
     stats = [];
+    exhaustive = false;
     consensus = [];
     count = 0;
     nodes = 0;
@@ -80,7 +82,8 @@
         return;
       }
       nodes = result.nodes;
-      consensus = result.count > 1 ? result.consensus : [];
+      exhaustive = result.status === "complete";
+      consensus = result.count > 1 || (result.count && exhaustive) ? result.consensus : [];
       result.changes.forEach((changes, i) => {
         if (!stats[i]) stats[i] = new Map();
         for (const [answer, delta] of changes) {
@@ -146,14 +149,16 @@
 {:else}
   <div class="solutions">
     <span>{status} · {count} {count === 1 ? "solution" : "solutions"}</span>
-    {#if count > 1}
-      <small><strong>Green underline</strong> means every solution found so far uses the same letter there.</small>
+    {#if count && exhaustive}
+      <small><strong class="forced">Green underline</strong> · Same letter in every possible fill under these settings.</small>
+    {:else if count > 1}
+      <small><strong>Amber underline</strong> · Same letter so far. Other letters may still work.</small>
     {/if}
     {#if count > retained}
       <small>Showing top {retained} by score{pinned ? " plus your preview" : ""}</small>
     {/if}
     {#if run && nodes}
-      <small>{nodes.toLocaleString()} positions tried</small>
+      <small>{nodes.toLocaleString()} regional positions explored</small>
     {/if}
     {#if run && !count}
       <label><input type="checkbox" bind:checked={live}
@@ -207,7 +212,8 @@
 {/if}
 
 <style>
-  strong { border-bottom: 3px solid #16835c; }
+  strong { border-bottom: 3px dashed #c47a00; }
+  strong.forced { border-bottom: 3px solid #16835c; }
   section { flex-basis: 100%; max-height: 32vh; overflow: auto; }
   .crossings { display: flex; flex-wrap: wrap; gap: 1em; }
   .solutions {

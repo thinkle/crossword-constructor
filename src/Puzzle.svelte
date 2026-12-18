@@ -96,6 +96,7 @@
     }
   }
 
+  let exhaustive = false;
   let consensus: string[] = [];
   let locallySetCell = -1;
   $: if ($currentCell && $currentCell.index != locallySetCell) {
@@ -438,7 +439,7 @@
       <input type="checkbox" bind:checked={mirrorMode} />Mirror mode
       <input type="checkbox" bind:checked={leftRightSymmetryMode} />Left/Right
       <button on:click={p.updateMatches}>Update</button>
-      <Solutions puzzle={p} bind:consensus />
+      <Solutions puzzle={p} bind:consensus bind:exhaustive />
       <span title="Words scoring at least this are good fill and are shown as hints">
         Min word:
         <input class="score-setting" bind:value={$scoreCutoff} type="number" min="0" />
@@ -533,8 +534,9 @@
                     class:active={activeWord?.indices?.indexOf(p.idx(rn, cn)) >
                       -1}
                     title={consensus[p.idx(rn, cn)] && $letters[p.idx(rn, cn)] === "?"
-                      ? "Every solution found so far uses " + consensus[p.idx(rn, cn)] + " here."
+                      ? (exhaustive ? "Required in every fill: " : "Same so far, still unproven: ") + consensus[p.idx(rn, cn)]
                       : undefined}
+                    class:forced={exhaustive && consensus[p.idx(rn, cn)] && $letters[p.idx(rn, cn)] === "?"}
                     class:agreed={consensus[p.idx(rn, cn)] && $letters[p.idx(rn, cn)] === "?"}
                     class:missing={$letters[p.idx(rn, cn)] == "?"}
                     class:short={getAcrossWord(p.idx(rn, cn), $acrosses)
@@ -739,7 +741,8 @@
   .author {
     font-style: italic;
   }
-  input.square.agreed { box-shadow: inset 0 -4px #16835c; }
+  input.square.agreed { border-bottom: 4px dashed #c47a00; }
+  input.square.forced { border-bottom: 4px solid #16835c; }
   .autofill {
     font-weight: bold;
     font-size: var(--size);

@@ -1,4 +1,4 @@
-import { solveForConstraint } from "./constraintSolver";
+import { solveRegions } from "./regions";
 import { clearWordMatchCache } from "./matcher";
 import {getPossibleWords} from './hinter';
 import { wordValue } from "./fillScore";
@@ -85,7 +85,7 @@ onmessage = function (event) {
       changed = false;
     };
     paused = false;
-    search = solveForConstraint(words, letters, dictionary, values, null, filters, grid => {
+    search = solveRegions(words, letters, dictionary, values, filters, grid => {
       const used = new Set<string>();
       let score = 0;
       const answers: string[] = [];

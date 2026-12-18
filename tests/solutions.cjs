@@ -9,6 +9,7 @@ const worker = { setTimeout: fn => pending = fn, Date: { now: () => ++clock }, o
 vm.runInNewContext(fs.readFileSync("public/build/worker.js", "utf8"), worker);
 
 function search(letters, across, down, scores, filters = []) {
+  const start = clock;
   messages.length = 0;
   worker.onmessage({data: {
     mode: "solve", scoring: {softFloor: 30, penalty: 1, themeBonus: 0}, letters: letters.split(""), scores, dictionary: Object.keys(scores),
@@ -46,7 +47,9 @@ function search(letters, across, down, scores, filters = []) {
     if (update.fills) fills = update.fills;
     assert.equal(fills.length, Math.min(update.count, 100));
   }
-  done.updates = messages.length;
+  // The simulated clock advances per generator step, including region joins.
+  // Allow immediate first, pause and terminal reports.
+  assert(messages.length <= 3 + Math.floor((clock - start) / 200));
   messages.splice(0, messages.length, ...fills);
   assert.equal(new Set(messages.map(m => m.letters.join(""))).size, messages.length);
   return done;
@@ -78,11 +81,77 @@ for (const slot of large.stats) {
   assert.equal(slot.size, 120);
   for (const stat of slot.values()) assert.deepEqual(stat, {count: 119, best: 70});
 }
-assert(large.updates < 50);
+// Both regions should vary early, even with many completions per choice.
+for (const i of [0, 4]) assert(new Set(messages.slice(0, 30).map(m => m.letters[i])).size > 1);
 assert.equal(messages.at(-1).id, 100);
 const ranked = Object.fromEntries(Object.keys(many).map((word,i) => [word, 30 + i % 21]));
 search("??T.??T", [[0,1,2],[4,5,6]], [], ranked);
 const expected = Object.keys(ranked).flatMap(a => Object.keys(ranked)
   .filter(b => a !== b).map(b => ranked[a] + ranked[b]));
 assert.deepEqual(messages.map(m => m.score), expected.sort((a,b) => b-a).slice(0,100));
+// Cross the 256-row replay boundary on both sides, including shared answers.
+const wide = Object.fromEntries(Array.from({length:260}, (_,i) =>
+  [String.fromCharCode(65+Math.floor(i/26),65+i%26)+"T", 35]));
+const replay = search("??T.??T", [[0,1,2],[4,5,6]], [], wide);
+assert.equal(replay.count, 260 * 259);
+for (const slot of replay.stats) for (const stat of slot.values()) assert.equal(stat.count, 259);
+const triple = search("?AT.?AT.?AT.CAT", [[0,1,2],[4,5,6],[8,9,10],[12,13,14]], [], tied);
+assert.equal(triple.count, 6);
+assert.equal(search("?AX.?AT", [[0,1,2],[4,5,6]], [], tied).count, 0);
+assert.equal(search("?AT.?AX", [[0,1,2],[4,5,6]], [], tied).count, 0);
 console.log("Solution worker tests passed");
+
+// A depth-first search can spend millions of fills on EXCON alone.
+// Use the real word list and stop after a bounded prefix of the search.
+const board = [
+  "ROAST.???.G????",
+  "AUDIO.???.E????",
+  "GRANDECHAILATTE",
+  "....AGO.??A....",
+  ".KENYON.??T???.",
+  ".GLASS...MOCHA.",
+  ".SIP.......???."
+];
+const letters = board.join("").split("");
+function slots(lines, length, stride, offset) {
+  const result = [];
+  for (let i = 0; i < lines; i++) {
+    let indices = [];
+    for (let j = 0; j <= length; j++) {
+      const cell = i * offset + j * stride;
+      if (j < length && letters[cell] !== ".") indices.push(cell);
+      else if (indices.length) {
+        result.push({indices});
+        indices = [];
+      }
+    }
+  }
+  return result;
+}
+const acrosses = slots(7, 15, 1, 15);
+const downs = slots(15, 7, 15, 1);
+const sixDown = acrosses.length + downs.findIndex(w => w.indices[0] === 6);
+const bundled = Object.create(null);
+for (const line of fs.readFileSync("src/crossword_wordlist.txt", "utf8").split(/\r?\n/)) {
+  const [raw, score] = line.split(";");
+  if (score) bundled[raw.toUpperCase().replace(/[^A-Z]/g, "")] = Number(score);
+}
+messages.length = 0;
+worker.onmessage({data: {
+  mode: "solve", letters, acrosses, downs, scores: bundled,
+  dictionary: Object.keys(bundled).filter(w => bundled[w] >= 20),
+  scoring: {softFloor: 30, penalty: 2, themeBonus: 100}, filters: []
+}});
+const observed = new Set();
+for (let i = 0; pending && i < 500; i++) {
+  const step = pending;
+  pending = null;
+  step();
+  for (const update of messages.splice(0)) {
+    assert(update.count < 15000, "6 Down alternatives should appear early");
+    for (const answer of update.changes[sixDown].keys()) observed.add(answer);
+  }
+  if (observed.has("RECON") && observed.has("EXCON")) break;
+}
+assert(observed.has("RECON") && observed.has("EXCON"));
+console.log("6 Down diversity test passed");

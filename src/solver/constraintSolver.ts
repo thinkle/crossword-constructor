@@ -2,7 +2,7 @@
 import { findMatches } from "./matcher";
 import { THEME_SCORE } from "./fillScore";
 
-type WordIndices = number[] & { word?: Word };
+type WordIndices = number[];
 type Word = {
   indices: WordIndices;
   word: string;
@@ -24,7 +24,8 @@ export function* solveForConstraint(
   onSolution: (grid: string[]) => boolean = () => true,
   onProgress?: (grid: string[]) => void,
   // Words valued below this are penalized fill: try letters that need them last.
-  cleanValue = -Infinity
+  cleanValue = -Infinity,
+  budget = 1
 ): Generator<void, string[] | null, void> {
   let complete: Word[] = [];
   let needResolution: Word[] = [];
@@ -39,16 +40,20 @@ export function* solveForConstraint(
     } else {
       let w = { indices: wordIndices, word };
       needResolution.push(w);
-      w.indices.word = w;
     }
   }
   if (needResolution.length == 0) {
     // we are done if we've resolved every word!
-    return onSolution(letters) ? letters : null;
+    if (onSolution(letters)) return letters;
+    yield;
+    return null;
   } else {
     onProgress?.(letters);
     yield;
-    needResolution.map((w) => {
+    // Sibling generators share the geometry, never their candidate lists.
+    const candidates = new Map<WordIndices, Word>();
+    needResolution.forEach((w) => {
+      candidates.set(w.indices, w);
       w.matches = findMatches(
         w.word,
         dictionary,
@@ -68,7 +73,7 @@ export function* solveForConstraint(
         let wordIndicesSet: WordIndices[] = byIndex[square];
         for (let wi of wordIndicesSet) {
           let positionOfLetter = wi.indexOf(square);
-          let wordLetterMatches = wi.word.matches.map(
+          let wordLetterMatches = candidates.get(wi).matches.map(
             (s) => s[positionOfLetter]
           );
           if (!possibleLetters) {
@@ -98,7 +103,7 @@ export function* solveForConstraint(
             }
           }
           for (let word of completedWords) {
-            if (dictionary.indexOf(word.word) == -1) {              
+            if (dictionary.indexOf(word.word) == -1 || filters.some(f => !word.word.match(f))) {
               return null;
             } else {
               let dup = complete.find((w) => w.word == word.word);
@@ -121,9 +126,12 @@ export function* solveForConstraint(
         }
       }
     }
+    // Suspended branches only need the letter choices, not match lists.
+    candidates.clear();
+    needResolution.length = 0;
     if (forcedToFill) {
       // recurse now with autofilled stuff...
-      return yield* solveForConstraint(words, letters, dictionary, scores, byIndex, filters, onSolution, onProgress, cleanValue);
+      return yield* solveForConstraint(words, letters, dictionary, scores, byIndex, filters, onSolution, onProgress, cleanValue, budget);
     }
     // if we made it here, we have no squares w/ only one possibility and no impossible squares, so let's
     // try some things...
@@ -167,18 +175,26 @@ export function* solveForConstraint(
       return { priority, clean, average: tot / allWords.length };
     }
 
-    for (let letter of possibleLetters) {
-      // now for each letter... let's try one...
-      letters[mostConstrained] = letter;
-      let result = yield* solveForConstraint(
-        words,
-        letters.slice(),
-        dictionary,
-        scores,
-        byIndex, filters, onSolution, onProgress, cleanValue
-      );
-      if (result) {
-        return result;
+    // Split the concurrency budget across disjoint letter choices. Below
+    // the budget boundary use ordinary DFS, without keeping siblings alive.
+    const width = possibleLetters.length <= budget ? possibleLetters.length : 1;
+    const childBudget = width === 1 ? 1 : Math.floor(budget / width);
+    for (let start = 0; start < possibleLetters.length; start += width) {
+      const branches = possibleLetters.slice(start, start + width).map(letter => {
+        const child = letters.slice();
+        child[mostConstrained] = letter;
+        return solveForConstraint(words, child, dictionary, scores, byIndex,
+          filters, onSolution, onProgress, cleanValue, childBudget);
+      });
+      while (branches.length) {
+        for (let i = 0; i < branches.length;) {
+          const step = branches[i].next();
+          if (!step.done) {
+            yield;
+            i++;
+          } else if (step.value) return step.value;
+          else branches.splice(i, 1);
+        }
       }
     }
     return null;
