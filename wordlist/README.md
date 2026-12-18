@@ -9,6 +9,12 @@ python3 tools/apply_overrides.py          # apply every override file
 python3 tools/apply_overrides.py --check  # fail if the list is out of date
 ```
 
+You can also skip the script: when you push a change to any file under
+`wordlist/` (including an edit made in GitHub's web editor or phone app),
+the *Apply word list overrides* GitHub Action runs it, runs the word-list
+tests, and commits the regenerated `src/crossword_wordlist.txt` to the same
+branch a minute or so later. Pull before editing locally again.
+
 Each file holds one `ENTRY;score` per line. Case, spaces and punctuation in
 ENTRY are ignored, so `rocky iii;40` and `ROCKYIII;40` mean the same entry. A
 line can end with a comment saying why:
