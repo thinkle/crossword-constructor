@@ -1666,7 +1666,7 @@ ADARK;27
 ADARN;35
 ADARS;35
 ADAS;30
-ADASH;38
+ADASH;42
 ADASTRA;37
 ADATE;45
 ADAWARE;33
@@ -1786,7 +1786,7 @@ ADDUCTION;18
 ADDUCTOR;35
 ADDUP;35
 ADDUPTO;36
-ADDWATER;40
+ADDWATER;44
 ADDY;35
 ADE;30
 ADEAD;23
@@ -3925,7 +3925,7 @@ ALDEHYDE;26
 ALDEHYDES;26
 ALDEN;35
 ALDENS;35
-ALDENTE;25
+ALDENTE;44
 ALDER;30
 ALDERAAN;32
 ALDERMAN;40
@@ -18645,7 +18645,7 @@ BOILINGOFF;28
 BOILINGOIL;36
 BOILINGOVER;35
 BOILINGPOINT;45
-BOILINGWATER;41
+BOILINGWATER;43
 BOILOFF;27
 BOILOVER;45
 BOILS;35
@@ -18866,7 +18866,7 @@ BONEFISH;19
 BONEHEAD;39
 BONEHEADED;42
 BONEHEADS;40
-BONEIN;27
+BONEIN;43
 BONELESS;29
 BONELESSRIBS;28
 BONELOSS;30
@@ -23220,7 +23220,7 @@ CAKEMIX;45
 CAKEMIXES;36
 CAKEOFSOAP;31
 CAKEON;28
-CAKEPAN;29
+CAKEPAN;44
 CAKEPHP;20
 CAKEPLATES;36
 CAKEPOP;33
@@ -24103,7 +24103,7 @@ CANOF;23
 CANOFWORMS;45
 CANOGA;17
 CANOLA;47
-CANOLAOIL;32
+CANOLAOIL;43
 CANON;40
 CANONIC;26
 CANONICAL;29
@@ -28933,7 +28933,7 @@ CINNAMONBARK;45
 CINNAMONGIRL;28
 CINNAMONROLL;46
 CINNAMONROLLS;42
-CINNAMONSTICK;42
+CINNAMONSTICK;43
 CINQ;42
 CINQUAIN;16
 CINQUE;25
@@ -29356,7 +29356,7 @@ CLARIDGES;17
 CLARIFICATION;35
 CLARIFICATIONS;35
 CLARIFIED;29
-CLARIFIEDBUTTER;41
+CLARIFIEDBUTTER;44
 CLARIFIER;20
 CLARIFIERS;20
 CLARIFIES;32
@@ -30391,7 +30391,7 @@ COARSEN;40
 COARSENED;25
 COARSENESS;29
 COARSER;37
-COARSESALT;35
+COARSESALT;43
 COARSEST;22
 COAST;40
 COASTAL;40
@@ -37969,8 +37969,8 @@ DASHINGTHROUGHTHESNOW;37
 DASHIT;34
 DASHLIGHT;30
 DASHOFF;45
-DASHOFPEPPER;35
-DASHOFSALT;27
+DASHOFPEPPER;42
+DASHOFSALT;47
 DASHTO;22
 DASHWOOD;33
 DASILVA;28
@@ -41224,7 +41224,7 @@ dibs;30
 DIC;24
 DICAPRIO;32
 DICE;35
-diced onions;38
+diced onions;43
 DICED;35
 DICEGAME;37
 DICEGAMES;37
@@ -47869,12 +47869,12 @@ EGGTEETH;29
 EGGTIMER;45
 EGGTIMERS;45
 EGGTOSS;39
-EGGWASH;32
+EGGWASH;43
 EGGWHISK;27
 EGGWHITE;45
-EGGWHITES;30
+EGGWHITES;43
 EGGY;25
-EGGYOLK;38
+EGGYOLK;43
 EGHAM;22
 EGIL;14
 EGIS;30
@@ -52986,7 +52986,7 @@ EXTRAVASATION;24
 EXTRAVEHICULAR;24
 EXTRAVERSION;29
 EXTRAVERTED;19
-EXTRAVIRGIN;35
+EXTRAVIRGIN;43
 EXTREMA;36
 EXTREMAL;17
 EXTREME;48
@@ -57519,7 +57519,7 @@ FOLDED;39
 FOLDER;35
 FOLDEROLS;26
 FOLDERS;33
-FOLDIN;24
+FOLDIN;47
 FOLDING;35
 FOLDINGDOOR;45
 FOLDINGDOORS;39
@@ -59210,7 +59210,7 @@ FRESHEST;31
 FRESHET;25
 FRESHFACE;35
 FRESHFRUIT;41
-FRESHHERBS;39
+FRESHHERBS;43
 FRESHLOOK;20
 FRESHLY;36
 FRESHMAN;37
@@ -60850,7 +60850,7 @@ GARLANDS;36
 GARLIC;42
 GARLICBREAD;46
 GARLICBREATH;42
-GARLICCLOVE;38
+GARLICCLOVE;42
 GARLICKY;35
 GARLICPRESS;45
 GARLICSALT;45
@@ -65056,7 +65056,7 @@ GRANULAR;39
 GRANULARITY;35
 GRANULATE;28
 GRANULATED;31
-GRANULATEDSUGAR;36
+GRANULATEDSUGAR;43
 GRANULATING;18
 GRANULATION;23
 GRANULATOR;19
@@ -67590,7 +67590,7 @@ HANDMAIDENS;37
 HANDMAIDS;30
 HANDMEDOWN;45
 HANDMEDOWNS;27
-HANDMIXER;34
+HANDMIXER;44
 HANDOFF;36
 HANDOFFS;36
 HANDOFFTHEBATON;32
@@ -74050,7 +74050,7 @@ ICEAXE;48
 ICEAXES;48
 ICEBAG;35
 ICEBAGS;35
-ICEBATH;27
+ICEBATH;44
 ICEBEER;28
 ICEBERG;30
 ICEBERGLETTUCE;41
@@ -87867,7 +87867,7 @@ LEMONTWIST;29
 LEMONWEDGE;34
 LEMONY;38
 LEMONYELLOW;45
-LEMONZEST;41
+LEMONZEST;47
 LEMOTJUSTE;27
 LEMOYNE;29
 LEMPEL;12
@@ -90102,7 +90102,7 @@ LOAF;35
 LOAFER;45
 LOAFERS;45
 LOAFING;28
-LOAFPAN;33
+LOAFPAN;44
 LOAFS;35
 LOAM;30
 LOAMED;21
@@ -97827,8 +97827,8 @@ MINARET;48
 MINARETS;48
 MINAS;37
 MINCE;30
-minced garlic;38
-minced ginger;38
+minced garlic;43
+minced ginger;43
 MINCED;35
 MINCEDOATHS;32
 MINCEDWORDS;35
@@ -108567,7 +108567,7 @@ ONECLUB;32
 ONECOAT;24
 ONECOURSE;28
 ONECROP;31
-ONECUP;29
+ONECUP;42
 ONED;25
 ONEDAY;35
 ONEDAYATATIME;34
@@ -108584,7 +108584,7 @@ ONEDOZEN;37
 ONEEACH;39
 ONEEAR;30
 ONEEARED;32
-ONEEGG;25
+ONEEGG;42
 ONEEIGHTH;45
 ONEEIGHTHUNDRED;43
 ONEEIGHTY;29
@@ -108721,7 +108721,7 @@ ONEONONESESSION;40
 ONEONTA;47
 ONEORMORE;32
 ONEORTWO;39
-ONEOUNCE;32
+ONEOUNCE;42
 ONEOUT;30
 ONEOUTOFTEN;38
 ONEOVER;39
@@ -108744,7 +108744,7 @@ ONEPM;35
 ONEPOINT;31
 ONEPOTATO;34
 ONEPOTATOTWOPOTATO;39
-ONEPOUND;29
+ONEPOUND;42
 ONEPUTT;29
 ONEPUTTED;30
 ONER;30
@@ -111102,9 +111102,9 @@ OVEN;35
 OVENBIRD;28
 OVENDOOR;35
 OVENMITT;34
-OVENMITTS;34
+OVENMITTS;44
 OVENPROOF;38
-OVENRACK;34
+OVENRACK;44
 OVENREADY;45
 OVENROAST;29
 OVENS;35
@@ -112522,7 +112522,7 @@ pan-fried;40
 PANFRIES;31
 pan-fries;40
 PANFRY;29
-panfry;35
+panfry;44
 pan-frying;40
 PANFUL;21
 PANG;35
@@ -112736,7 +112736,7 @@ PAPERTIGER;45
 PAPERTIGERS;40
 PAPERTOSS;37
 PAPERTOWEL;45
-PAPERTOWELS;36
+PAPERTOWELS;44
 PAPERTRAIL;45
 PAPERTRAILS;45
 PAPERWEIGHT;35
@@ -112968,7 +112968,7 @@ PARCHED;34
 PARCHEESI;41
 PARCHES;30
 PARCHMENT;35
-PARCHMENTPAPER;35
+PARCHMENTPAPER;44
 PARCHMENTS;35
 PARCS;47
 PARD;25
@@ -113705,7 +113705,7 @@ PATCO;21
 PATCONROY;31
 PATDOWN;35
 PATDOWNS;35
-PATDRY;37
+PATDRY;44
 PATE;30
 PATED;22
 PATEDEFOIEGRAS;35
@@ -116754,7 +116754,7 @@ PIECRUSTS;40
 PIED;35
 PIEDATERRE;45
 PIEDE;9
-PIEDISH;26
+PIEDISH;44
 PIEDMONT;31
 PIEDOUGH;33
 PIEDPIPER;31
@@ -116772,7 +116772,7 @@ PIEMEN;30
 PIEMONTE;25
 PIEMS;24
 PIEPAN;35
-PIEPLATE;38
+PIEPLATE;44
 PIER;35
 PIERCE;35
 PIERCEARROW;30
@@ -117064,7 +117064,7 @@ PINCHHITTER;45
 PINCHING;29
 PINCHINGPENNIES;34
 PINCHME;35
-PINCHOFSALT;34
+PINCHOFSALT;50
 PINCHOT;16
 PINCHPENNIES;33
 PINCHPENNY;30
@@ -131246,7 +131246,7 @@ ROASTER;41
 ROASTERS;41
 ROASTGOOSE;30
 ROASTING;32
-ROASTINGPAN;32
+ROASTINGPAN;44
 ROASTLAMB;45
 ROASTMASTER;33
 ROASTPIG;30
@@ -134012,7 +134012,7 @@ SALT;40
 salt;40
 SALTA;15
 SALTAIR;27
-SALTANDPEPPER;41
+SALTANDPEPPER;47
 SALTANT;23
 SALTATION;23
 SALTAWAY;45
@@ -138224,7 +138224,7 @@ SETAL;23
 SETANEXAMPLE;39
 SETAPART;45
 SETAPRICE;35
-SETASIDE;45
+SETASIDE;47
 SETAT;35
 SETATEASE;34
 SETBACK;44
@@ -139161,7 +139161,7 @@ SHEETING;26
 SHEETMETAL;45
 SHEETMUSIC;45
 SHEETOFICE;30
-SHEETPAN;37
+SHEETPAN;44
 SHEETROCK;39
 SHEETS;35
 SHEEVA;6
@@ -160055,7 +160055,7 @@ TOTALS;35
 TOTALSUP;30
 TOTALUP;37
 TOTARA;12
-TOTASTE;35
+TOTASTE;47
 TOTE;35
 TOTEBAG;46
 TOTEBAGS;46
@@ -163240,7 +163240,7 @@ TWODRINKMINIMUM;35
 TWOEDGED;31
 TWOEDGEDSWORD;28
 TWOEGG;23
-TWOEGGS;27
+TWOEGGS;42
 TWOEGGSOVEREASY;37
 TWOFACE;37
 TWOFACED;45
@@ -169724,7 +169724,7 @@ WARMTO;40
 WARMUP;40
 WARMUPS;40
 WARMUPTO;31
-WARMWATER;18
+WARMWATER;43
 WARMWEATHER;33
 WARMWELCOME;45
 WARN;35
@@ -177115,7 +177115,7 @@ grain merchant;45
 granadilla wood;25
 grass finch;45
 grass pea;45
-grated cheese;38
+grated cheese;43
 gravity meter;45
 gravy holder;38
 gray mullet;32
@@ -181755,7 +181755,7 @@ any tom, dick or harry;36
 a penny earned;45
 a penny saved;45
 a piece of my mind;45
-a pinch of salt;45
+a pinch of salt;50
 a plum job;36
 apple of my eye;46
 apple of your eye;36
@@ -189039,7 +189039,7 @@ broccoli beef;42
 Broccoli Forest;40
 Bronson Alcott;38
 Brooks Hill;38
-brown butter;41
+brown butter;44
 Bryant Terry;36
 Bryan Voltaggio;26
 Bryn Williams;26
@@ -189060,7 +189060,7 @@ butter tart;42
 cacio e pepe;42
 Caesar Cardini;26
 Cake Boss;40
-cake flour;41
+cake flour;43
 Cambridge Common;38
 Cape Cod Canal;38
 Cape Cod chips;46
@@ -189075,7 +189075,7 @@ carne asada fries;42
 Carol Ann Duffy;40
 carrot halwa;40
 cashew butter;41
-cast iron pan;41
+cast iron pan;44
 Cat Cora;40
 Catherine Fulvio;26
 Catherine Healy;26
@@ -189322,7 +189322,7 @@ egg fried rice;42
 egg in a hole;46
 eggplant parm;42
 eggplant parmesan;42
-Egg Rock;38
+Egg Rock;25
 egg salad sandwich;46
 eggs over easy;41
 egusi soup;42
@@ -189396,7 +189396,7 @@ Freddie Bitsoie;26
 Fredy Girardet;26
 Freedom Trail;45
 French dip sandwich;41
-fresh basil;42
+fresh basil;43
 Fresh Pond;38
 fried chicken sandwich;41
 fried egg sandwich;41
@@ -190369,7 +190369,7 @@ uttapam;40
 vada;40
 vada pav;40
 Valentine Warner;26
-vanilla extract;41
+vanilla extract;43
 Veganomicon;40
 Vegan with a Vengeance;40
 veg biryani;40
@@ -190433,3 +190433,590 @@ Zakim Bridge;38
 Zeina Mourtada;26
 Zonya Foco;26
 zucchini bread;46
+active dry yeast;43
+a cup of flour;42
+a cup of sugar;42
+a dash of pepper;42
+a dash of salt;42
+add the butter;44
+add the eggs;44
+add the flour;44
+add the garlic;44
+add the milk;44
+add the oil;44
+add the onion;44
+add the onions;44
+add the spices;44
+add the sugar;44
+add to taste;44
+adjust the seasoning;44
+a dollop;42
+a dozen eggs;42
+a drizzle;42
+a few at a time;42
+a few drops;42
+a few sprigs;42
+a few turns;42
+a generous handful;42
+a generous pinch;42
+a good pinch;42
+a half cup;42
+a handful;42
+a head of garlic;42
+a heaping teaspoon;42
+airtight container;44
+a knob of butter;42
+a large handful;42
+a little at a time;42
+allow to cool;44
+almond extract;43
+a pat of butter;42
+a pinch;42
+a pinch of sugar;42
+a pound of;42
+a quarter cup;42
+a quarter teaspoon;42
+a scant cup;42
+as desired;42
+a small handful;42
+a splash;42
+a splash of milk;42
+a splash of water;42
+a sprig;42
+a sprinkle;42
+a sprinkling;42
+a squeeze;42
+a squeeze of lemon;42
+a squeeze of lime;42
+a stick of butter;42
+a tablespoon;42
+a teaspoon;42
+a third of a cup;42
+at least an hour;44
+at room temperature;44
+bake as directed;44
+bake until golden;44
+bake until set;44
+basil leaves;43
+beaten egg;43
+beaten eggs;43
+beat in the eggs;44
+beat the eggs;44
+beat until combined;44
+beat until fluffy;44
+beat until smooth;44
+bite sized pieces;43
+bittersweet chocolate;43
+bloom the spices;50
+bloom the yeast;44
+boneless skinless;43
+bottom rack;44
+bring to a boil;47
+bring to a rolling boil;44
+bring to a simmer;47
+browned butter;44
+brown on both sides;44
+brown the butter;44
+brown the meat;44
+bunch of cilantro;42
+bunch of parsley;42
+butter and flour;44
+butter and sugar;44
+canned tomatoes;43
+caramelize the onions;44
+caster sugar;43
+center rack;44
+chicken breast;43
+chicken thighs;43
+chill overnight;44
+chopped chocolate;43
+chopped cilantro;43
+chopped fine;43
+chopped garlic;43
+chopped onion;43
+chopped onions;43
+chopped parsley;43
+chopped pecans;43
+chopped walnuts;43
+chop the onion;44
+cinnamon sticks;43
+clove of garlic;47
+cloves of garlic;42
+coarsely chopped;43
+coarsely ground;43
+cold butter;44
+combine ingredients;44
+confectioners' sugar;43
+cooked rice;43
+cooked through;44
+cook in batches;44
+cooking spray;43
+cook over medium heat;44
+cook stirring often;44
+cook time;44
+cook uncovered;44
+cook until fragrant;44
+cook until soft;44
+cook until tender;44
+cool completely;44
+cooling rack;44
+cool in the pan;44
+cool on a wire rack;44
+cool slightly;44
+cover and chill;44
+cover and cook;44
+cover and refrigerate;44
+cover and simmer;44
+crack an egg;44
+cracked black pepper;43
+crack the eggs;44
+cream butter and sugar;44
+cream the butter;50
+cream together;44
+crumbled feta;43
+crushed garlic;43
+crushed tomatoes;43
+crush the garlic;44
+cup of flour;42
+cup of milk;42
+cup of sugar;42
+cup of water;42
+cut in half;44
+cut in the butter;44
+cut into chunks;44
+cut into cubes;43
+cut into pieces;43
+cut into squares;44
+cut into strips;44
+cut into wedges;44
+cut lengthwise;43
+dark brown sugar;43
+day old rice;43
+deglaze the pan;44
+diced onion;43
+diced tomatoes;43
+dice the onion;44
+discard the solids;44
+divide among bowls;44
+divide evenly;44
+dollop of sour cream;42
+do not boil;44
+do not overmix;44
+do not stir;44
+double boiler;44
+drain and rinse;44
+drained and rinsed;43
+drain the pasta;44
+drain well;44
+dried herbs;43
+dried oregano;43
+dried thyme;43
+drizzle of olive oil;42
+drizzle with olive oil;44
+dry ingredients;44
+dust with flour;44
+dust with sugar;44
+egg yolks;43
+eight ounces;42
+finely chopped;47
+finely diced;43
+finely grated;43
+finely minced;43
+fine mesh sieve;44
+fine sea salt;43
+firmly packed;43
+flaky sea salt;43
+flat leaf parsley;43
+floured surface;44
+fold gently;44
+fold in the cheese;50
+fold in the flour;44
+for dusting;42
+for five minutes;44
+for frying;42
+for garnish;42
+for greasing;42
+fork tender;44
+form into a ball;44
+for serving;42
+for ten minutes;44
+for the crust;42
+for the dough;42
+for the dressing;42
+for the filling;42
+for the frosting;42
+for the glaze;42
+for the marinade;42
+for the sauce;42
+for the topping;42
+four cups;42
+four ounces;42
+fresh bread crumbs;43
+fresh cilantro;43
+fresh garlic;43
+fresh ginger;43
+fresh ground pepper;43
+fresh lemon juice;43
+fresh lime juice;43
+freshly grated;43
+freshly grated nutmeg;47
+freshly ground;43
+freshly ground pepper;47
+freshly squeezed;43
+fresh mint;43
+fresh parsley;43
+fresh rosemary;43
+fresh thyme;43
+garlic cloves;42
+garnish with basil;44
+garnish with parsley;44
+gentle simmer;44
+gently fold in;44
+golden and crisp;44
+grated garlic;43
+grated ginger;43
+grated lemon zest;43
+grated nutmeg;47
+grated parmesan;43
+grease and flour;44
+grease the pan;47
+ground allspice;43
+ground black pepper;43
+ground chicken;43
+ground cinnamon;43
+ground cloves;43
+ground coriander;43
+ground cumin;43
+ground ginger;43
+ground nutmeg;43
+ground pepper;43
+ground pork;43
+ground turkey;43
+half a cup;47
+half an ounce;42
+half a pound;42
+half a stick;42
+half a tablespoon;42
+half a teaspoon;42
+half cup;42
+half teaspoon;42
+halved lengthwise;43
+handful of herbs;42
+head of garlic;42
+heaping tablespoon;42
+heaping teaspoon;42
+heat oil;44
+heat the butter;44
+heat the oil;44
+heat the pan;44
+heavy bottomed pot;44
+heavy whipping cream;43
+if desired;42
+if using;42
+immersion blender;44
+in a large bowl;44
+in a large pot;44
+in a large skillet;44
+in a medium bowl;44
+in a saucepan;44
+in a separate bowl;44
+in a single layer;44
+in a small bowl;44
+in batches;42
+in small batches;42
+instant yeast;43
+juice of half a lemon;42
+juice of one lemon;42
+juice of one lime;42
+juice the lemon;44
+just before serving;44
+just until combined;44
+knead the dough;44
+knob of butter;47
+large eggs;42
+large mixing bowl;44
+large saucepan;44
+large skillet;44
+lean ground beef;43
+leftover rice;43
+lemon extract;43
+let cool;47
+let cool completely;44
+let it cool;44
+let it rest;44
+let it rise;44
+let rest;44
+let rise;44
+let stand;44
+let the dough rise;44
+level tablespoon;42
+level teaspoon;42
+light and fluffy;44
+light brown sugar;43
+lightly beaten;43
+lightly browned;44
+lightly floured;44
+lime zest;43
+line a baking sheet;44
+line the pan;44
+loosely packed;43
+lower the heat;44
+low simmer;44
+lukewarm water;43
+make ahead;44
+make ahead of time;44
+make a well;44
+make a well in the center;44
+makes one dozen;44
+marinate overnight;44
+medium high heat;44
+medium low heat;44
+medium saucepan;44
+melt butter;44
+melted butter;47
+melt the butter;44
+mesh strainer;44
+middle rack;44
+mince the garlic;44
+mix thoroughly;44
+mix to combine;44
+mix until smooth;44
+mix well;47
+muffin tin;44
+neutral flavored oil;43
+neutral oil;43
+nonstick skillet;44
+off the heat;44
+on both sides;44
+one clove;42
+one half cup;42
+one large egg;42
+one large onion;42
+one lemon;42
+one medium onion;42
+one pint;42
+one quart;42
+one quarter cup;42
+one small onion;42
+one stick;42
+one tablespoon;42
+one teaspoon;42
+one third cup;42
+on high speed;44
+on low speed;44
+on medium speed;44
+or to taste;42
+over high heat;44
+over low heat;44
+over medium heat;44
+over medium high heat;44
+over medium low heat;44
+packed brown sugar;43
+packed cup;42
+paddle attachment;44
+panko bread crumbs;43
+pasta water;43
+pastry brush;44
+pat of butter;47
+patted dry;43
+peel and chop;44
+peel and slice;44
+peeled and chopped;43
+peeled and deveined;43
+peeled and diced;43
+peeled and minced;43
+pinch of cinnamon;42
+pinch of pepper;42
+pinch of sugar;42
+plastic wrap;44
+plus more for serving;42
+plus more to taste;42
+pour into the pan;44
+pour the batter;44
+powdered sugar;43
+preheated oven;44
+preheat the oven;47
+prep time;44
+proof the yeast;44
+punch down;44
+punch down the dough;44
+pure vanilla extract;43
+quarter cup;47
+quarter teaspoon;42
+reduce by half;44
+reduce heat;44
+reduce the heat;47
+refrigerate overnight;44
+remaining ingredients;44
+remove from heat;47
+remove from the heat;44
+reserved pasta water;43
+reserve the liquid;44
+rimmed baking sheet;44
+rinsed and drained;43
+rinse well;44
+roast the vegetables;44
+rolling boil;44
+roll out the dough;44
+rotate the pan;44
+roughly chopped;43
+rubber spatula;44
+salted butter;44
+salted water;43
+salt generously;44
+salt to taste;47
+saute the garlic;44
+saute the onions;44
+scant cup;42
+scrape down the sides;44
+scrape up browned bits;44
+sear the meat;44
+season generously;44
+season to taste;50
+season with salt;44
+semisweet chocolate;43
+separate the eggs;44
+serve and enjoy;44
+serve chilled;44
+serve cold;44
+serve hot;44
+serve immediately;47
+serves four;44
+serves six;44
+serve warm;44
+serve with bread;44
+serve with rice;44
+set aside to cool;44
+shape into a ball;44
+shaved parmesan;43
+shredded cheese;43
+sides of the bowl;44
+sifted flour;43
+sift in;44
+sift the flour;44
+sift together;44
+simmer gently;44
+simmer uncovered;44
+single layer;44
+skim off the fat;44
+skin on;43
+skin side down;43
+slice and serve;44
+sliced almonds;43
+slice thinly;44
+slivered almonds;43
+slotted spoon;44
+small saucepan;44
+soak overnight;44
+softened butter;44
+soft peaks;47
+soft peaks form;44
+splash of cream;42
+splash of milk;47
+splash of vinegar;42
+splash of water;42
+spread evenly;44
+sprig of rosemary;42
+sprig of thyme;42
+springform pan;44
+sprinkle with salt;44
+squeeze of lemon;42
+stick of butter;47
+stiff peaks;50
+stiff peaks form;44
+stir constantly;44
+stir gently;44
+stir in the flour;44
+stir occasionally;44
+stirring constantly;44
+stirring frequently;44
+stirring occasionally;47
+stirring often;44
+stir to combine;47
+stir well;44
+store in an airtight jar;44
+strain the sauce;44
+taste and adjust;44
+temper the eggs;44
+temper the spices;44
+thickly sliced;43
+thinly sliced;47
+three cups;42
+three quarter cup;42
+three quarters cup;42
+three quarters of a cup;42
+three tablespoons;42
+thyme leaves;43
+toasted nuts;43
+toasted sesame seeds;43
+toast the nuts;44
+toast the spices;44
+top rack;44
+top with cheese;44
+toss gently;44
+toss to coat;44
+toss well;44
+toss with oil;44
+total time;44
+turning once;44
+turn occasionally;44
+turn off the heat;44
+two cloves;42
+two cloves of garlic;42
+two cups;42
+two large eggs;42
+two ounces;42
+two sticks of butter;42
+two tablespoons;42
+two teaspoons;42
+two thirds cup;42
+unbleached flour;43
+unsalted butter;44
+unsweetened cocoa;43
+until al dente;44
+until bubbly;44
+until cooked through;44
+until crisp;44
+until doubled in size;44
+until fork tender;44
+until fragrant;47
+until golden;44
+until golden brown;50
+until just combined;44
+until just set;44
+until light and fluffy;44
+until lightly browned;44
+until ready to serve;44
+until reduced by half;44
+until set;44
+until smooth;44
+until soft;44
+until softened;44
+until soft peaks form;44
+until stiff peaks form;44
+until tender;44
+until thickened;44
+until translucent;44
+until well blended;44
+until well combined;44
+water bath;44
+well drained;43
+wet ingredients;44
+whipping cream;43
+whip the cream;44
+whisk attachment;44
+whisk constantly;44
+whisk in;44
+whisking constantly;44
+whisk together;47
+whisk until smooth;44
+whisk vigorously;44
+whole eggs;43
+whole nutmeg;43
+wire rack;44
+working in batches;44
+wrap in plastic wrap;44
+zest and juice;42
+zest of a lemon;42
+zest of one lemon;47
+zest the lemon;44

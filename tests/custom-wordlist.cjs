@@ -207,3 +207,13 @@ for (const entry of [
 assert(grid.findMatches("ALOO?OBI", 30).includes("ALOOGOBI"));
 assert(grid.findMatches("GARLIC?AAN", 30).includes("GARLICNAAN"));
 console.log("Food, literature and local fill tests passed");
+
+for (const phrase of [
+  "PINCHOFSALT", "QUARTERCUP", "MELTEDBUTTER", "BLOOMTHESPICES",
+  "CREAMTHEBUTTER", "LEMONZEST", "GRATEDNUTMEG"
+]) {
+  assert(grid.scores[phrase] >= 45 && grid.scores[phrase] <= 50, phrase);
+}
+assert(grid.findMatches("BLOOMTHE?PICES", 50).includes("BLOOMTHESPICES"));
+assert.strictEqual(grid.scores.EGGROCK, 25);
+console.log("Recipe phrase tests passed");
