@@ -2,7 +2,10 @@
 """Apply wordlist/overrides/*.txt to src/crossword_wordlist.txt.
 
 Each override file holds `ENTRY;score` lines, optionally followed by a
-`# comment` saying why (blank lines and lines starting with `#` are ignored). Files are applied in filename order, so a later file
+`# comment` saying why (blank lines and lines starting with `#` are ignored).
+A tier header such as `[familiar = 46]` gives every following bare `ENTRY`
+line (no `;score`) that score, until the next header, so a whole group can
+be rescored by editing one number. Files are applied in filename order, so a later file
 wins; keep hand scores in the highest-numbered file. An override sets the
 score of every line whose letters match the entry, keeping that line's
 spelling and spacing. Entries not in the list are appended.
@@ -23,12 +26,21 @@ def key(raw):
 def load_overrides():
     scores = {}
     for path in sorted(OVERRIDES.glob('*.txt')):
+        tier = None
         for n, line in enumerate(path.read_text(encoding='utf8').splitlines(), 1):
             line = line.split('#', 1)[0].strip()
             if not line:
                 continue
-            raw, _, score = line.rpartition(';')
-            if not raw or not score.strip().isdigit():
+            header = re.fullmatch(r'\[\s*([\w -]+?)\s*=\s*(\d+)\s*\]', line)
+            if header:
+                tier = int(header.group(2))
+                continue
+            raw, sep, score = line.rpartition(';')
+            if not sep:
+                raw, score = line, tier
+                if score is None:
+                    sys.exit(f'{path.name}:{n}: {line!r} has no score and no tier header above it')
+            elif not raw or not score.strip().isdigit():
                 sys.exit(f'{path.name}:{n}: expected ENTRY;score, got {line!r}')
             scores[key(raw)] = (raw, int(score))
     return scores

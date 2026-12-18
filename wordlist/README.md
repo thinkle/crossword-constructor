@@ -18,6 +18,15 @@ ROCKYIII;40      # film title, fine fill
 SUPERBOWLXLV;38  # real event, keep despite the numerals
 ```
 
+A file can also group entries under tier headers. Bare lines take the score of
+the header above them, so a whole tier is rescored by changing one number:
+
+```
+[familiar = 46]
+as soon as I can
+cup of tea
+```
+
 Files apply in filename order and a later file wins. Each rule-based file
 starts with a comment describing the rule that produced it.
 
@@ -25,10 +34,18 @@ starts with a comment describing the rule that produced it.
 | --- | --- |
 | `10-demote-partials-abbreviations.txt` | Partials and abbreviation junk chosen by hand (ITUP, HWYS) |
 | `20-demote-vowelless-abbreviations.txt` | Rare vowelless abbreviations capped at 28 (BHT, KGS) |
-| `30-raise-idioms.txt` | Three-plus-word idioms from WordNet raised to 50 |
-| `40-raise-common-words.txt` | Common English words raised to 40–45 by word frequency |
+| `40-raise-common-words.txt` | Common English words raised to 38–42 by word frequency |
+| `45-raise-uncommon-dictionary-words.txt` | Real but uncommon words raised from 28–34 to 35 |
 | `50-demote-junk-short.txt` | Rare non-dictionary short fill, repeated letters, bare Roman numerals |
+| `60-phrases.txt` | Every phrase, in tiers: standout 50, familiar 46, solid 43, fair 37 |
 | `90-hand-scores.txt` | Hand scores; applied last, so they beat every rule |
+
+Phrases outrank single words by design: plain common words top out at 42, and
+the `familiar` phrase tier sits at 46. To move a phrase, move its line to
+another tier in `60-phrases.txt`.
+
+Removing a line from an override file does not restore the entry's old score;
+give it the score you want instead.
 
 To keep an entry a rule demoted, or to rescore anything by hand, add it to
 `90-hand-scores.txt` with a comment and run the script.
