@@ -87,6 +87,7 @@
         && board.join("") === active.board.join("")) return;
     const next = JSON.stringify([settings, board]);
     if (next === key) return;
+    closeMenu();
     clearTimeout(timer);
     const prior = origin || active;
     origin = null;
@@ -138,6 +139,7 @@
   }
 
   onDestroy(() => {
+    clearInterval(watcher);
     clearTimeout(timer);
     active.run?.cancel();
     history.forEach(state => state.run?.cancel());
@@ -149,48 +151,116 @@
     const state = active;
     active.status = "Searching…";
     active.run = solvePuzzle(puzzle, result => {
-      if (result.status === "error") {
-        finish(state, "Search failed");
+      if (state === active && menuOpen()) {
+        if (supportsOpen && !watcher) {
+          watcher = setInterval(() => {
+            if (!menuOpen()) closeMenu();
+          }, 100);
+        }
+        // Counts are deltas. Only the latest top fills and totals are needed.
+        if (result.status === "error") {
+          menuError = true;
+          return;
+        }
+        if (pending) {
+          mergeStats(pending.changes, result.changes);
+          result.changes = pending.changes;
+          result.fills ??= pending.fills;
+        }
+        pending = result;
         return;
       }
-      state.nodes = result.nodes;
-      state.exhaustive = result.status === "complete";
-      state.consensus = result.count > 1 || (result.count && state.exhaustive) ? result.consensus : [];
-      result.changes.forEach((changes, i) => {
-        if (!state.stats[i]) state.stats[i] = new Map();
-        for (const [answer, delta] of changes) {
-          const previous = state.stats[i].get(answer);
-          if (previous) {
-            previous.count += delta.count;
-            previous.best = Math.max(previous.best, delta.best);
-          } else state.stats[i].set(answer, delta);
-        }
-      });
-      const first = !state.count;
-      state.count = result.count;
-      if (live && !state.count && result.letters && (!state.preview.length || state.preview.includes("?"))) state.preview = result.letters;
-      if (result.fills) {
-        const fills: Fill[] = result.fills;
-        state.retained = fills.length;
-        const current = state.selected === null ? null : state.groups.get(state.selected)[state.index];
-        state.pinned = !!current && !fills.some(fill => fill.id === current.id);
-        if (state.pinned) fills.push(current);
-        const next = new Map<number, Fill[]>();
-        for (const fill of fills) {
-          if (!next.has(fill.score)) next.set(fill.score, []);
-          next.get(fill.score).push(fill);
-        }
-        state.groups = next;
-        if (current) state.index = state.groups.get(state.selected).findIndex(fill => fill.id === current.id);
-        else if (live && first) {
-          state.selected = fills[0].score;
-          state.preview = fills[0].letters;
-        }
-      }
-      if (result.status === "complete") finish(state, state.count ? "Complete" : "No solution");
-      if (active === state) active = state;
-      if (broader === state) broader = state;
+      if (state === active) closeMenu();
+      publish(state, result);
     });
+  }
+
+  type Stats = typeof active.stats;
+  function mergeStats(stats: Stats, changes: Stats) {
+    changes.forEach((slot, i) => {
+      if (!stats[i]) stats[i] = new Map();
+      for (const [answer, delta] of slot) {
+        const previous = stats[i].get(answer);
+        if (previous) {
+          previous.count += delta.count;
+          previous.best = Math.max(previous.best, delta.best);
+        } else stats[i].set(answer, delta);
+      }
+    });
+  }
+
+  function publish(state: typeof active, result: any) {
+    if (result.status === "error") {
+      finish(state, "Search failed");
+      return;
+    }
+    state.nodes = result.nodes;
+    state.exhaustive = result.status === "complete";
+    state.consensus = result.count > 1 || (result.count && state.exhaustive) ? result.consensus : [];
+    mergeStats(state.stats, result.changes);
+    const first = !state.count;
+    state.count = result.count;
+    if (live && !state.count && result.letters && (!state.preview.length || state.preview.includes("?"))) state.preview = result.letters;
+    if (result.fills) {
+      const fills: Fill[] = result.fills;
+      state.retained = fills.length;
+      const current = state.selected === null ? null : state.groups.get(state.selected)[state.index];
+      state.pinned = !!current && !fills.some(fill => fill.id === current.id);
+      if (state.pinned) fills.push(current);
+      const next = new Map<number, Fill[]>();
+      for (const fill of fills) {
+        if (!next.has(fill.score)) next.set(fill.score, []);
+        next.get(fill.score).push(fill);
+      }
+      state.groups = next;
+      if (current) state.index = state.groups.get(state.selected).findIndex(fill => fill.id === current.id);
+      else if (live && first) {
+        state.selected = fills[0].score;
+        state.preview = fills[0].letters;
+      }
+    }
+    if (result.status === "complete") finish(state, state.count ? "Complete" : "No solution");
+    if (active === state) active = state;
+    if (broader === state) broader = state;
+  }
+
+  // Native selects can close without a change or blur (Escape, same choice).
+  // Check :open only during interaction, including after the last worker report.
+  let menu: HTMLSelectElement;
+  let interacting = false;
+  let pending: any;
+  let menuError = false;
+  let watcher: ReturnType<typeof setInterval>;
+  const supportsOpen = typeof CSS !== "undefined" && CSS.supports("selector(select:open)");
+
+  function menuOpen() {
+    return supportsOpen ? !!menu?.matches(":open") : interacting;
+  }
+
+  function watchMenu() {
+    interacting = true;
+  }
+
+  function closeMenu() {
+    if (watcher) clearInterval(watcher);
+    watcher = undefined;
+    interacting = false;
+    if (pending) publish(active, pending);
+    pending = undefined;
+    if (menuError) finish(active, "Search failed");
+    menuError = false;
+  }
+
+  function chooseFill() {
+    // Pin the user's choice before a newer top 100 can evict it.
+    preview(menu.value === "" ? null : Number(menu.value));
+    closeMenu();
+  }
+
+  function menuKey(event: KeyboardEvent) {
+    if (event.key === "Escape" || event.key === "Tab") closeMenu();
+    else if ([" ", "Enter", "F4"].includes(event.key) ||
+      (event.altKey && event.key === "ArrowDown")) watchMenu();
   }
 
   function togglePause() {
@@ -260,7 +330,9 @@
     {#if count}
       <label title="Sum over newly filled answers of each word's score, plus the theme bonus for theme entries, minus the penalty for words below Min word">
         Fill score
-        <select value={selected ?? ""} on:change={event => preview(event.currentTarget.value === "" ? null : Number(event.currentTarget.value))}>
+        <select bind:this={menu} value={selected ?? ""}
+          on:pointerdown={watchMenu} on:keydown={menuKey}
+          on:change={chooseFill} on:blur={closeMenu}>
           <option value="">Original grid</option>
           {#each totals as score (score)}
             <option value={score}>{score} pts · {groups.get(score).length} {groups.get(score).length === 1 ? "solution" : "solutions"}</option>

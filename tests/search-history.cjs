@@ -162,6 +162,39 @@ for (const key of ["WordScore", "Word", "AnswerStats", "Solutions"]) {
   word.$destroy();
   assert.match(document.body.textContent, /Searching… · 0 solutions/);
   assert.equal(get(puzzle.answerStats).length, 0);
+  const fills = [
+    {letters: [..."CAT"], score: 20, id: 1},
+    {letters: [..."BAT"], score: 35, id: 2},
+  ];
+  function update(count, best, top) {
+    receive({status: "progress", count, consensus: [],
+      changes: [new Map([["MAT", { count: 1, best }]])], fills: top});
+  }
+  update(2, 30, fills);
+  await tick();
+  const menu = document.querySelector("select");
+  menu.dispatchEvent(new window.Event("pointerdown"));
+  const before = document.body.innerHTML;
+  const pausedBefore = pauses;
+  update(3, 40, [{letters: [..."MAT"], score: 40, id: 3}]);
+  update(4, 37);
+  await tick();
+  assert.equal(document.body.innerHTML, before);
+  assert.equal(pauses, pausedBefore);
+  menu.value = "35";
+  menu.dispatchEvent(new window.Event("change"));
+  await tick();
+  assert.match(document.body.textContent, /4 solutions/);
+  assert.equal(get(puzzle.autofill).join(""), "BAT");
+  assert.deepEqual(get(puzzle.answerStats)[0].get("MAT"), {count: 3, best: 40});
+  assert.match(menu.textContent, /40 pts/);
+  menu.dispatchEvent(new window.KeyboardEvent("keydown", {key: " "}));
+  update(5, 35);
+  await tick();
+  assert.match(document.body.textContent, /4 solutions/);
+  menu.dispatchEvent(new window.KeyboardEvent("keydown", {key: "Escape"}));
+  await tick();
+  assert.match(document.body.textContent, /5 solutions/);
   await click("Stop");
   puzzle.letters.set([..."B?T"]);
   await tick();
