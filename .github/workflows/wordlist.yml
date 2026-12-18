@@ -1,0 +1,51 @@
+# Regenerates src/crossword_wordlist.txt whenever an override file changes,
+# so an edit made on github.com (or from a phone) lands in the real list.
+name: Apply word list overrides
+
+on:
+  push:
+    paths:
+      - "wordlist/**"
+      - "tools/apply_overrides.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wordlist-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Apply overrides
+        run: python3 tools/apply_overrides.py
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Word list tests
+        run: |
+          npm install --no-audit --no-fund
+          node tests/custom-wordlist.cjs
+
+      - name: Commit regenerated list
+        run: |
+          if git diff --quiet -- src/crossword_wordlist.txt; then
+            echo "Word list already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/crossword_wordlist.txt
+          git commit -m "Regenerate word list from overrides"
+          git push

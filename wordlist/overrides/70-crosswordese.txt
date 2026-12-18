@@ -1,0 +1,85 @@
+# Crosswordese: entries solvers know only from puzzles (ESNE, ETUI, OLEO,
+# ADIT), obscure Latin plurals (ABACI, ILIA) and names few solvers know
+# (ALFRE, AKELA). They stay legal at the grid minimum of 30 but rank below
+# every real word, so the solver reaches for them only when nothing else fits.
+#
+# Add entries as you spot them; a line can carry a comment. To rescue one,
+# delete its line and give it a score in 90-hand-scores.txt. Entries already
+# below 30 are not listed; listing one here would raise it to 30.
+
+[crosswordese = 30]
+ABACI
+ADIT
+ADITS
+AGHA
+AGHAS
+AKELA
+ALAE
+ALAR
+ALFRE
+AMAH
+AMAHS
+AMIES
+ANAS
+ANIL
+ANSA
+ARIL
+ARILS
+ARIOSE
+ASEA
+AWEE
+EDDA
+ELIA
+ENATE
+ENOL
+ENOLS
+ERNE
+ERNES
+ERNS
+ERSE
+ESNE
+ESNES
+ESSES
+ESTOP
+ETAPE
+ETATS
+ETUI
+ETUIS
+EYRIE
+GNAR
+GNARS
+ILEA
+ILIA
+KEPI
+LEVA
+MERL
+NARD
+OGEE
+OGEES
+OLEA
+OLEO
+OLEOS
+OLIOS
+OLLA
+OLLAS
+ONER
+ONERS
+OPAH
+OREAD
+OREADS
+ORLE
+OSIER
+OSIERS
+OSSA
+OTIC
+RANEE
+RANI
+REDAN
+RIEL
+SOLI
+STERE
+STERES
+STOAS
+TOPE
+TRET
+UTILE

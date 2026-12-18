@@ -235,6 +235,10 @@ console.log("Outdoor, sports and conversational fill tests passed");
 for (const [word, score] of Object.entries({
   MIDRIFF: 40, BODYPIERCING: 40, MIDON: 20, MIDOFF: 20, LINGKO: 10, OILNUT: 15, TSCOPE: 10, DEWWORM: 20,
   SOUPFIN: 15, BOWWOOD: 15, DRYUNIT: 15, GEEGEE: 25, BODYPAD: 30, BUYFOOD: 25,
-  COOKUP: 45, POPFLY: 45, BANGOUT: 45, BETAWAVE: 45, CARDSHARK: 45, FOULBALL: 45,
 })) assert.strictEqual(grid.scores[word], score, word);
+// Familiar phrases sit in a tier of wordlist/overrides/60-phrases.txt; check the
+// preference, not the tier's current number.
+for (const phrase of ["COOKUP", "POPFLY", "BANGOUT", "BETAWAVE", "CARDSHARK", "FOULBALL"]) {
+  assert(grid.scores[phrase] >= 45, phrase);
+}
 console.log("WordNet phrase score tests passed");

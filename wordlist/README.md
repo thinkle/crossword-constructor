@@ -1,0 +1,61 @@
+# Word list overrides
+
+`src/crossword_wordlist.txt` is the list the app loads. Score changes are not
+made there by hand. They live in small files in `overrides/`, and
+`tools/apply_overrides.py` writes them into the list:
+
+```
+python3 tools/apply_overrides.py          # apply every override file
+python3 tools/apply_overrides.py --check  # fail if the list is out of date
+```
+
+You can also skip the script: when you push a change to any file under
+`wordlist/` (including an edit made in GitHub's web editor or phone app),
+the *Apply word list overrides* GitHub Action runs it, runs the word-list
+tests, and commits the regenerated `src/crossword_wordlist.txt` to the same
+branch a minute or so later. Pull before editing locally again.
+
+Each file holds one `ENTRY;score` per line. Case, spaces and punctuation in
+ENTRY are ignored, so `rocky iii;40` and `ROCKYIII;40` mean the same entry. A
+line can end with a comment saying why:
+
+```
+ROCKYIII;40      # film title, fine fill
+SUPERBOWLXLV;38  # real event, keep despite the numerals
+```
+
+A file can also group entries under tier headers. Bare lines take the score of
+the header above them, so a whole tier is rescored by changing one number:
+
+```
+[familiar = 46]
+as soon as I can
+cup of tea
+```
+
+Files apply in filename order and a later file wins. Each rule-based file
+starts with a comment describing the rule that produced it.
+
+| File | What it does |
+| --- | --- |
+| `10-demote-partials-abbreviations.txt` | Partials and abbreviation junk chosen by hand (ITUP, HWYS) |
+| `20-demote-vowelless-abbreviations.txt` | Rare vowelless abbreviations capped at 28 (BHT, KGS) |
+| `40-raise-common-words.txt` | Common English words raised to 38–42 by word frequency |
+| `45-raise-uncommon-dictionary-words.txt` | Real but uncommon words raised from 28–34 to 35 |
+| `50-demote-junk-short.txt` | Rare non-dictionary short fill, repeated letters, bare Roman numerals |
+| `60-phrases.txt` | Every phrase, in tiers: standout 50, familiar 46, solid 43, fair 37 |
+| `70-crosswordese.txt` | Puzzle-only fill (ESNE, ETUI, ABACI) held at 30, below every real word |
+| `90-hand-scores.txt` | Hand scores; applied last, so they beat every rule |
+
+Phrases outrank single words by design: plain common words top out at 42, and
+the `familiar` phrase tier sits at 46. To move a phrase, move its line to
+another tier in `60-phrases.txt`.
+
+Removing a line from an override file does not restore the entry's old score;
+give it the score you want instead.
+
+To keep an entry a rule demoted, or to rescore anything by hand, add it to
+`90-hand-scores.txt` with a comment and run the script.
+
+Bundled scores stay at 50 or below; the tests reserve higher scores for
+custom lists.
