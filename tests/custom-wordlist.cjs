@@ -195,3 +195,15 @@ for (const entry of [
 assert(grid.findMatches("THEGOODP?ACE", 30).includes("THEGOODPLACE"));
 assert(grid.findMatches("OL?VIAPOPE", 30).includes("OLIVIAPOPE"));
 console.log("Proper noun fill tests passed");
+
+for (const entry of [
+  "MARKBITTMAN", "PADMALAKSHMI", "KENJILOPEZALT", "JKENJILOPEZALT",
+  "JOYOFCOOKING", "THEJOYOFCOOKING", "MOOSEWOOD", "MOOSEWOODCOOKBOOK",
+  "WALDENPOND", "NORTHBRIDGE", "OLDNORTHBRIDGE", "CONCORDRIVER",
+  "RYEBREAD", "GARLICNAAN", "ALOOGOBI", "MARYOLIVER", "LOUISAMAYALCOTT"
+]) {
+  assert(grid.scores[entry] >= 40 && grid.scores[entry] <= 50, entry);
+}
+assert(grid.findMatches("ALOO?OBI", 30).includes("ALOOGOBI"));
+assert(grid.findMatches("GARLIC?AAN", 30).includes("GARLICNAAN"));
+console.log("Food, literature and local fill tests passed");

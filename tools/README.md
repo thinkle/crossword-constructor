@@ -158,3 +158,17 @@ Repeated nominations and inclusion on prominent lists helped prioritize
 candidates. Unfamiliar credits often start below 30. Recognizable names and
 titles generally score 35–45. The pass never lowered an existing score or
 assigned a new 50. For duplicate keys only the last source row was updated.
+
+## Food, literature and Concord
+
+The food pass used Wikipedia contributors' [List of chefs](https://en.wikipedia.org/wiki/List_of_chefs),
+[List of Indian dishes](https://en.wikipedia.org/wiki/List_of_Indian_dishes),
+[List of American sandwiches](https://en.wikipedia.org/wiki/List_of_American_sandwiches)
+and [Concord, Massachusetts](https://en.wikipedia.org/wiki/Concord,_Massachusetts)
+([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), with editorial
+additions for cookbook authors, titles, foods, literature and New England places.
+The pass folded accents to ASCII, kept grid keys up to 21 letters, and used
+common variants where initial letters or articles differ. Less familiar
+chef names start at 26. Named favorites and familiar dishes generally score
+40–47. Local scores reflect a Concord-area audience. The dictionary is
+bundled, so the same scores apply to all users without browser overrides.
