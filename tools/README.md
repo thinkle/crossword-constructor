@@ -21,7 +21,7 @@ The pass preserves line order, including duplicate normalized keys (last
 wins in the app). Browser overrides are separate. To reproduce the initial
 pass, use the dictionary from commit 7011fe4 as input.
 
-* Six editorial favorites retain 50. Other former 50s are reassessed.
+* Editorial favorites in `STANDOUTS` retain 50. Other former 50s are reassessed.
   Short entries use English Zipf frequency, WordNet membership, names and
   inflections. Unrecognized low-frequency short fill drops to 25. A small
   set of familiar exceptions is kept above the grid cutoff.
@@ -120,3 +120,20 @@ and Wikipedia year-end Hot 100 charts for 1960–1969, 1972, 1975, 1978,
 1981, 1984, 1987, 1990, 1993, 1996, 1999, 2002 and 2005. Scores are
 editorial. Most partials and slang start at 35, familiar phrases at 40
 and especially recognizable titles at 45.
+
+## Idioms and proverbs
+
+Sources for the idiom pass were [7ESL's idiom index](https://7esl.com/list-of-idioms/)
+and Wikipedia contributors' [List of proverbial phrases](https://en.wikipedia.org/wiki/List_of_proverbial_phrases)
+([history](https://en.wikipedia.org/w/index.php?title=List_of_proverbial_phrases&action=history),
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+The pass selected expressions up to 21 grid letters, split alternatives,
+adapted dictionary placeholders to conversational forms, and added familiar
+parts of longer sayings. It also included independently chosen collocations,
+phrasal verbs and conversational responses. No definitions or examples
+were imported.
+
+A 50 rewards a particularly satisfying turn of phrase that sounds natural
+when spoken and feels surprising in a grid. Keep these keys in
+`tools/rescore.py` under `STANDOUTS` to preserve them during calibration.
+Scores above 50 are reserved for user theme entries.

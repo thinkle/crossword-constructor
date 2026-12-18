@@ -171,3 +171,15 @@ for (const phrase of [
 }
 assert(grid.findMatches("TAKE?NME", 30).includes("TAKEONME"));
 console.log("Phrase fill tests passed");
+
+for (const phrase of [
+  "PIGSINABLANKET", "GEEKOUTON", "HOGWILD", "VIBESHIFT", "ITISWHATITIS",
+  "SPILLTHETEA", "MAKINWHOOPEE", "TOUCHGRASS", "SCANTILYCLAD", "COLDSOBER", "GRINDOUT"
+]) {
+  assert.strictEqual(grid.scores[phrase], 50, phrase);
+}
+for (const phrase of ["ASTONESTHROW", "ASTITCHINTIME", "CURIOSITYKILLEDTHECAT"]) {
+  assert(grid.scores[phrase] >= 30, phrase);
+}
+assert(grid.findMatches("TOUCHG?ASS", 50).includes("TOUCHGRASS"));
+console.log("Idiom and proverb tests passed");

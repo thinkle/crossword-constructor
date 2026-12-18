@@ -59,9 +59,9 @@
     </nav>
     {#if mode == Mode.CONSTRUCT}
       <div class="center">
-        <input bind:value={x} type="number" min="1" max="20" />
+        <input bind:value={x} type="number" min="1" max="21" />
         x
-        <input bind:value={y} type="number" min="1" max="20" />
+        <input bind:value={y} type="number" min="1" max="21" />
       </div>
     {/if}
   </header>
