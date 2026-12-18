@@ -156,6 +156,14 @@ for (const key of ["WordScore", "Word", "AnswerStats", "Solutions"]) {
     props: { word: get(puzzle.acrosses)[0], playMode: false },
   });
   assert.deepEqual([...sidebar.querySelectorAll("li strong")].map(el => el.textContent), ["CAT", "BAT"]);
+  assert.match(sidebar.textContent, /10 fills · Best grid 40/);
+  puzzle.wordMatches.set({across: [], down: []});
+  await tick();
+  assert.doesNotMatch(sidebar.textContent, /undefined|No matches/);
+  assert.match(sidebar.textContent, /Update matches/);
+  assert.match(sidebar.textContent, /CAT/);
+  puzzle.updateMatches();
+  await tick();
   await click("45");
   const input = document.querySelector("input[type=number]");
   input.value = "20";
@@ -166,6 +174,9 @@ for (const key of ["WordScore", "Word", "AnswerStats", "Solutions"]) {
   assert.equal(rows()[0].cells[1].textContent.trim(), "20");
   assert.equal(rows()[0].cells[3].textContent.trim(), "40");
   assert.deepEqual(get(puzzle.wordMatches).across[0], ["BAT", "MAT"]);
+  assert.match(sidebar.textContent, /CAT/); // Still present in the earlier fills.
+  [...sidebar.querySelectorAll("button")].find(b => b.textContent.includes("2 matches")).click();
+  await tick();
   assert.deepEqual([...sidebar.querySelectorAll("li strong")].map(el => el.textContent), ["BAT"]);
   await click("Solve with new scores");
   assert.equal(sidebar.querySelectorAll("li strong").length, 0);
@@ -265,5 +276,25 @@ for (const key of ["WordScore", "Word", "AnswerStats", "Solutions"]) {
     {softFloor:30, penalty:2, themeBonus:100}, linked);
   assert.equal(repaired.swaps.get("M").grid.join(""),"MAN");
   assert.match(repaired.options.find(o=>o.key==="M").label,/\+ R2/);
-  console.log("Search history and regional preview checks passed");
+  const down = new mocks["./Word.svelte"].default({
+    target: sidebar,
+    context: new Map([["puzzleContext", puzzle]]),
+    props: {word: {type:"down", index:0, word:"C???", indices:[0,1,2,3]}, playMode:false},
+  });
+  puzzle.wordMatches.set({across:[], down:[]});
+  puzzle.answerStats.set([]);
+  await tick();
+  assert.doesNotMatch(sidebar.textContent, /undefined|No matches/);
+  const foundDown = new Map(["CANE","CONE","CATS","COZY","CLUE","CUTE","CUPS"].map(w =>
+    [w,{count:1234,best:1500}]));
+  puzzle.answerStats.set([new Map(),new Map(),foundDown]);
+  await tick();
+  assert.match(sidebar.textContent, /7 answers in fills/);
+  assert.match(sidebar.textContent, /1,234 fills · Best grid 1500/);
+  assert.equal(sidebar.querySelectorAll("li").length,6);
+  sidebar.querySelector('[aria-label="Next answers"]').click();
+  await tick();
+  assert.match(sidebar.textContent, /CUPS/);
+  down.$destroy();
+  console.log("Search history, sidebar and regional preview checks passed");
 })();
