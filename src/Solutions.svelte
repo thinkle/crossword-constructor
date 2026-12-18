@@ -315,7 +315,7 @@
 <style>
   strong { border-bottom: 3px dashed #c47a00; }
   strong.forced { border-bottom: 3px solid #16835c; }
-  section { flex-basis: 100%; max-height: 32vh; overflow: auto; }
+  section { flex-basis: 100%; min-width: 0; }
   .crossings { display: flex; flex-wrap: wrap; gap: 1em; }
   .solutions {
     max-width: 100%;

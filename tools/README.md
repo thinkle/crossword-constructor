@@ -48,7 +48,7 @@ Without topics this lists missing lowercase WordNet words. With topics it
 also includes phrases matching any topic in a definition, lemma or subject
 domain. The length range defaults to 3–15 grid letters. Single words get
 ten times English Zipf frequency rounded and clamped to 20–50. Phrases
-get a provisional 45. Review for unwanted language and incidental matches
+get a provisional 25 until reviewed for familiarity as a whole. Review for unwanted language and incidental matches
 before pasting into Bulk Add. Existing bundled entries are skipped.
 Personal words are browser-local and cannot be checked by this tool.
 

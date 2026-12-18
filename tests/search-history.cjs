@@ -166,5 +166,21 @@ for (const key of ["WordScore", "Word", "AnswerStats", "Solutions"]) {
   puzzle.letters.set([..."B?T"]);
   await tick();
   assert(document.body.textContent.trim().startsWith("Solve"));
+  const panel = new mocks["./AnswerStats.svelte"].default({
+    target: document.body,
+    props: {
+      word: get(puzzle.acrosses)[0], number: 1, offset: -1, constrain() {},
+      entries: new Map([..."ABCDEFGHI"].map(l => [l + "AT", {count: 1, best: 40}])),
+    },
+  });
+  const viewport = document.querySelector("table").parentElement;
+  assert(!viewport.contains(document.querySelector("nav")));
+  viewport.scrollTop = 120;
+  await click("Next");
+  assert.equal(viewport.scrollTop, 0);
+  assert.equal(rows()[0].cells[0].textContent, "IAT");
+  await click("Previous");
+  assert.equal(rows()[0].cells[0].textContent, "AAT");
+  panel.$destroy();
   console.log("Search history checks passed");
 })();
