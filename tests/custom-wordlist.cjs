@@ -217,3 +217,14 @@ for (const phrase of [
 assert(grid.findMatches("BLOOMTHE?PICES", 50).includes("BLOOMTHESPICES"));
 assert.strictEqual(grid.scores.EGGROCK, 25);
 console.log("Recipe phrase tests passed");
+
+for (const phrase of [
+  "PANSAUCE", "MAKEAROUX", "SLOWPOUR", "HEAVYPOUR", "DOINTERVALS",
+  "SPLASHPLAY", "STEPINIT", "TALKOUTOFTURN", "BENDTHEKNEE", "NEGATIVESPLIT",
+  "HILLREPEATS", "ZONETWO", "MOVETHECHAINS", "NEATORONTHEROCKS"
+]) {
+  assert(grid.scores[phrase] >= 30, phrase);
+}
+assert.strictEqual(grid.scores.TYPETWOFUN, 50);
+assert(grid.findMatches("TYPE???FUN", 50).includes("TYPETWOFUN"));
+console.log("Outdoor, sports and conversational fill tests passed");

@@ -191020,3 +191020,138 @@ zest and juice;42
 zest of a lemon;42
 zest of one lemon;47
 zest the lemon;44
+above treeline;42
+alpine start;42
+base miles;42
+bend the knee;47
+big gain;42
+big play;42
+bike commute;42
+bike lane;42
+blown coverage;42
+break a tackle;42
+broken tackle;43
+brown the roux;42
+carb load;42
+catch and run;42
+century ride;42
+chain lube;42
+clip in;42
+clutch play;42
+conversational pace;42
+dark roux;42
+dash of bitters;42
+day hike;42
+deep ball;43
+deep threat;42
+do intervals;43
+drop ride;42
+easy miles;47
+easy ride;42
+easy run;42
+elevation gain;42
+energy gel;42
+false summit;42
+finish strong;42
+finish with butter;42
+first and goal;42
+fix a flat;42
+forced fumble;42
+fourth and inches;42
+free pour;42
+game winning drive;42
+get a word in;43
+give a hand;42
+goal line stand;42
+gravel ride;42
+group ride;42
+heart rate zone;42
+heavy pour;47
+hill climb;42
+hill repeats;47
+hill sprints;42
+hold the pace;42
+house pour;42
+interval training;42
+junk miles;42
+lactate threshold;42
+leave no trace;42
+lesson learned;42
+long ride;43
+make a roux;47
+make a slurry;42
+make it a double;42
+metric century;42
+miss the point;42
+move the chains;47
+neat or on the rocks;43
+negative split;47
+negative splits;42
+no drop ride;42
+off trail;42
+one more round;42
+out and back;42
+out of turn;47
+pack it out;42
+pan drippings;42
+pan sauce;47
+peak bagging;42
+personal best;42
+personal record;42
+pick up the pace;42
+play action pass;42
+pocket presence;42
+push the pace;42
+put in a word;42
+put your foot in it;42
+race pace;42
+rain shell;42
+read the signs;42
+recovery ride;42
+recovery run;42
+reduce the sauce;42
+river crossing;42
+rock scramble;42
+run easy;42
+run out the clock;42
+run the ball;42
+sack the quarterback;42
+section hike;42
+shakeout run;42
+simple syrup;42
+slow pour;43
+speak out of turn;42
+speed work;42
+splash play;43
+sprint finish;42
+steep climb;42
+step in it;47
+strip sack;42
+summit push;42
+take the hint;47
+talk out of turn;47
+taper week;42
+tempo run;47
+third and long;42
+threshold pace;42
+throw deep;42
+thru hike;42
+track workout;42
+trail angel;42
+trail legs;42
+trail magic;42
+trail race;42
+trail run;42
+trail running;42
+training block;42
+training zones;42
+trick play;42
+two minute drill;42
+type one fun;42
+type three fun;42
+type two fun;50
+vertical gain;42
+yards after catch;42
+yards after contact;42
+zone two;43
+zone two training;42
