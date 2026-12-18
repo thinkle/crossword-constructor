@@ -183,3 +183,15 @@ for (const phrase of ["ASTONESTHROW", "ASTITCHINTIME", "CURIOSITYKILLEDTHECAT"])
 }
 assert(grid.findMatches("TOUCHG?ASS", 50).includes("TOUCHGRASS"));
 console.log("Idiom and proverb tests passed");
+
+for (const entry of [
+  "OLIVIAPOPE", "HOMERSIMPSON", "THEGOODPLACE", "ELEANORSHELLSTROP",
+  "CHIDIANAGONYE", "SHONDARHIMES", "MICHAELSCHUR", "DENZELWASHINGTON",
+  "GRETAGERWIG", "TONIMORRISON", "MAYAANGELOU", "NANCYPELOSI",
+  "PABLONERUDA", "MARGARETATWOOD", "NELSONMANDELA", "RHIMES", "SCHUR"
+]) {
+  assert(grid.scores[entry] >= 30 && grid.scores[entry] < 50, entry);
+}
+assert(grid.findMatches("THEGOODP?ACE", 30).includes("THEGOODPLACE"));
+assert(grid.findMatches("OL?VIAPOPE", 30).includes("OLIVIAPOPE"));
+console.log("Proper noun fill tests passed");

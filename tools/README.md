@@ -137,3 +137,24 @@ A 50 rewards a particularly satisfying turn of phrase that sounds natural
 when spoken and feels surprising in a grid. Keep these keys in
 `tools/rescore.py` under `STANDOUTS` to preserve them during calibration.
 Scores above 50 are reserved for user theme entries.
+
+## Proper names and titles
+
+The [source list](proper-noun-sources.md) records the Wikipedia tables consulted
+for the names expansion. The lookup file [proper-nouns.tsv](proper-nouns.tsv)
+covers new and upgraded keys in this pass only. It is an offline editorial
+aid. The application still reads scores from `src/crossword_wordlist.txt`.
+Use a grid key to look up its display spelling, review category and source
+numbers. A key can have several meanings. A source number indicates a
+matching normalized key in a table, not proof of a particular clue.
+
+The pass separated award nominees, credited roles and titles, removed notes
+and disambiguators, folded accents to ASCII, and treated an ampersand
+between words as AND. Numeric titles need manual spelling. The review
+included selected showrunners, surnames, and characters beyond the tables.
+A writing nomination alone does not establish that somebody was a showrunner.
+
+Repeated nominations and inclusion on prominent lists helped prioritize
+candidates. Unfamiliar credits often start below 30. Recognizable names and
+titles generally score 35–45. The pass never lowered an existing score or
+assigned a new 50. For duplicate keys only the last source row was updated.
