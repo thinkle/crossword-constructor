@@ -1,220 +1,171 @@
-// Simple constraint solver
-import { findMatches } from "./matcher";
+import { ALL, bitIndex, WordIndex } from "./bitsets";
 import { THEME_SCORE } from "./fillScore";
 
-type WordIndices = number[];
-type Word = {
-  indices: WordIndices;
-  word: string;
-  matches?: string[];
-};
+type Domain = { bits: Uint32Array; support: number[]; solved: number };
+type State = { masks: Int32Array; domains: Domain[] };
 
-// A generator that yields at every search node, so callers can run it in
-// slices and pause or resume between them.
-export function* solveForConstraint(
-  words: WordIndices[],
-  letters: string[],
-  dictionary: string[],
-  scores,
-  byIndex?: {
-    [key: number]: number[][];
-  },
-  filters: RegExp[] = [],
-  // Return true to stop searching, false to backtrack for another fill.
-  onSolution: (grid: string[]) => boolean = () => true,
-  onProgress?: (grid: string[]) => void,
-  // Words valued below this are penalized fill: try letters that need them last.
-  cleanValue = -Infinity,
-  budget = 1
-): Generator<void, string[] | null, void> {
-  let complete: Word[] = [];
-  let needResolution: Word[] = [];
-  if (!byIndex) {
-    byIndex = buildMapByIndex(byIndex, words);
+export function buildIndexes(words: number[][], letters: string[], dictionary: string[],
+  filters: RegExp[], wasm = true) {
+  const fixed = new Set<string>();
+  const buckets = new Map<number, string[]>();
+  for (const word of words) {
+    const pattern = word.map(i => letters[i] || "?").join("");
+    if (pattern.includes("?")) buckets.set(word.length, []);
+    else fixed.add(pattern);
   }
-  /* Get list of words we need to solve for... */
-  for (let wordIndices of words) {
-    let word = wordIndices.map((i) => letters[i] || "?").join("");
-    if (word.indexOf("?") == -1) {
-      complete.push({ indices: wordIndices, word });
-    } else {
-      let w = { indices: wordIndices, word };
-      needResolution.push(w);
-    }
+  for (const w of dictionary) {
+    const bucket = buckets.get(w.length);
+    if (bucket && !fixed.has(w) && filters.every(f => w.match(f))) bucket.push(w);
   }
-  if (needResolution.length == 0) {
-    // we are done if we've resolved every word!
-    if (onSolution(letters)) return letters;
-    yield;
-    return null;
-  } else {
-    onProgress?.(letters);
-    yield;
-    // Sibling generators share the geometry, never their candidate lists.
-    const candidates = new Map<WordIndices, Word>();
-    needResolution.forEach((w) => {
-      candidates.set(w.indices, w);
-      w.matches = findMatches(
-        w.word,
-        dictionary,
-        complete.map((w) => w.word), filters
-      );
-    }); // got all possible matches...
-    let possibleLettersBySquares: {
-      [key: number]: Set<string> | null;
-    } = {};
-    let mostConstrained = undefined;
-    let forcedToFill = false;
-    for (let sq in byIndex) {
-      let square = Number(sq);
-      if (letters[square] == "?" || !letters[square]) {
-        // squares we actually need to solve...
-        let possibleLetters: Set<string> | null = null;
-        let wordIndicesSet: WordIndices[] = byIndex[square];
-        for (let wi of wordIndicesSet) {
-          let positionOfLetter = wi.indexOf(square);
-          let wordLetterMatches = candidates.get(wi).matches.map(
-            (s) => s[positionOfLetter]
-          );
-          if (!possibleLetters) {
-            possibleLetters = new Set(wordLetterMatches);
-          } else {
-            possibleLetters = new Set(
-              [...possibleLetters].filter(
-                (a) => wordLetterMatches.indexOf(a) > -1
-              )
-            );
-          }
-        }
-        possibleLettersBySquares[square] = possibleLetters;
-        if (possibleLetters.size == 1) {
-          let ltr = possibleLetters.values().next().value;
-          forcedToFill = true;
-          letters[square] = ltr;
-          // Now check -- did we just create a word...
-          let completedWords: Word[] = [];
-          for (let wordIndices of byIndex[square]) {
-            let word = wordIndices
-              .map((i: number) => letters[i] || "?")
-              .join("");
-            if (word.indexOf("?") == -1) {
-              // we completed a word... is it real?              
-              completedWords.push({ word, indices: wordIndices });
-            }
-          }
-          for (let word of completedWords) {
-            if (dictionary.indexOf(word.word) == -1 || filters.some(f => !word.word.match(f))) {
-              return null;
-            } else {
-              let dup = complete.find((w) => w.word == word.word);
-              if (dup) {                
-                return null;
-              } else {
-                complete.push(word);
-              }
-            }
-          }
-          // If there is only one choice, solve right away -- recurse!
-        } else if (possibleLetters.size == 0) {
-          // fail fast!
-          return null; // failure
-        } else if (
-          mostConstrained === undefined ||
-          possibleLetters.size < possibleLettersBySquares[mostConstrained].size
-        ) {
-          mostConstrained = square;
+  const indexes = new Map<number, WordIndex>();
+  for (const [length, bucket] of buckets) indexes.set(length, new WordIndex(bucket, length, wasm));
+  return indexes;
+}
+
+function size(bits: number) {
+  let n = 0;
+  for (; bits; bits &= bits - 1) n++;
+  return n;
+}
+
+// Return -2 for an empty domain, -1 for multiple words, or the sole word ID.
+function singleton(bits: Uint32Array) {
+  let id = -2;
+  for (let i = 0; i < bits.length; i++) {
+    const b = bits[i];
+    if (!b) continue;
+    if (id >= 0 || (b & (b - 1))) return -1;
+    id = 32 * i + bitIndex(b);
+  }
+  return id;
+}
+
+export function* searchRegion(words: number[][], letters: string[], indexes: Map<number, WordIndex>,
+  scores: Record<string, number>, cleanValue: number, budget: number,
+  progress: (grid: string[]) => void, shard = 0, shards = 1): Generator<string[] | undefined> {
+  const touching: number[][] = letters.map(() => []);
+  const slots = words.map((cells, slot) => {
+    for (const i of cells) touching[i].push(slot);
+    return indexes.get(cells.length);
+  });
+  const initial: State = {
+    masks: Int32Array.from(letters, l => !l || l === "?" ? ALL : 1 << (l.charCodeAt(0) - 65)),
+    domains: words.map((cells, s) => ({
+      bits: slots[s].full, support: cells.map(() => ALL), solved: -1
+    }))
+  };
+  const grid = (state: State) => letters.map((l, i) => {
+    const m = state.masks[i];
+    return touching[i].length && !(m & (m - 1)) ? String.fromCharCode(65 + bitIndex(m)) : l;
+  });
+
+  // Copy only changed domains. A crossing that loses letters requeues its
+  // other slot; a forced answer removes that word from all same-length slots.
+  function propagate(state: State, affected: number[]) {
+    const queue = new Set(affected);
+    for (const s of queue) {
+      queue.delete(s);
+      const old = state.domains[s], cells = words[s], index = slots[s];
+      const bits = old.bits.slice();
+      for (let p = 0; p < cells.length; p++) {
+        const mask = state.masks[cells[p]];
+        if (mask !== old.support[p]) index.restrict(bits, p, mask);
+      }
+      const id = singleton(bits);
+      if (id === -2) return false;
+      if (id >= 0 && old.solved !== id) {
+        for (let j = 0; j < slots.length; j++) {
+          if (s === j || slots[j] !== index) continue;
+          const other = state.domains[j], bit = 1 << (id & 31);
+          if (!(other.bits[id >>> 5] & bit)) continue;
+          if (other.solved === id) return false;
+          const reduced = other.bits.slice();
+          reduced[id >>> 5] &= ~bit;
+          state.domains[j] = {...other, bits: reduced};
+          queue.add(j);
         }
       }
-    }
-    // Suspended branches only need the letter choices, not match lists.
-    candidates.clear();
-    needResolution.length = 0;
-    if (forcedToFill) {
-      // recurse now with autofilled stuff...
-      return yield* solveForConstraint(words, letters, dictionary, scores, byIndex, filters, onSolution, onProgress, cleanValue, budget);
-    }
-    // if we made it here, we have no squares w/ only one possibility and no impossible squares, so let's
-    // try some things...
-    let possibleLetters = [
-      ...possibleLettersBySquares[mostConstrained].values(),
-    ];
-    // A theme candidate should not disappear into the mean of its crossings.
-    const ranks = new Map(possibleLetters.map(l => [l, scoreLetter(l)]));
-    possibleLetters.sort((a, b) => {
-      const left = ranks.get(a);
-      const right = ranks.get(b);
-      return right.priority - left.priority
-        || Number(right.clean) - Number(left.clean)
-        || right.average - left.average;
-    });
-    function scoreLetter(l) {
-      let words = byIndex[mostConstrained].map((indices) =>
-        findMatches(
-          indices
-            .map((i) => (i == mostConstrained && l) || letters[i])
-            .join(""),
-          dictionary,
-          complete.map((c) => c.word), filters
-        )
-      );
-      let allWords = [];
-      // Clean if every crossing can still be filled without penalized words.
-      let clean = true;
-      for (let wordSet of words) {
-        allWords = [...wordSet, ...allWords];
-        if (!wordSet.some(word => (scores[word] || 0) >= cleanValue)) clean = false;
+      const support = id < 0 ? index.support(bits, cells, state.masks)
+        : cells.map((_, p) => 1 << (index.words[id].charCodeAt(p) - 65));
+      state.domains[s] = {bits, support, solved: id};
+      for (let p = 0; p < cells.length; p++) {
+        const cell = cells[p];
+        if (support[p] === state.masks[cell]) continue;
+        state.masks[cell] = support[p];
+        for (const j of touching[cell]) if (j !== s) queue.add(j);
       }
-      // Only theme entries raise priority; everything else is ranked by average value.
-      let priority = THEME_SCORE;
-      let tot = 0;
-      for (let word of allWords) {
-        const score = scores[word] || 0;
-        priority = Math.max(priority, score);
-        tot += score;
-      }
-      return { priority, clean, average: tot / allWords.length };
     }
+    return true;
+  }
 
-    // Split the concurrency budget across disjoint letter choices. Below
-    // the budget boundary use ordinary DFS, without keeping siblings alive.
-    const width = possibleLetters.length <= budget ? possibleLetters.length : 1;
-    const childBudget = width === 1 ? 1 : Math.floor(budget / width);
-    for (let start = 0; start < possibleLetters.length; start += width) {
-      const branches = possibleLetters.slice(start, start + width).map(letter => {
-        const child = letters.slice();
-        child[mostConstrained] = letter;
-        return solveForConstraint(words, child, dictionary, scores, byIndex,
-          filters, onSolution, onProgress, cleanValue, childBudget);
+  function choices(state: State, cell: number) {
+    const ranks = Array.from({length: 26}, (_, letter) => ({
+      letter, priority: THEME_SCORE, clean: true, sum: 0, count: 0
+    }));
+    for (const s of touching[cell]) {
+      const p = words[s].indexOf(cell), bits = state.domains[s].bits;
+      let clean = 0;
+      for (let i = 0; i < bits.length; i++) {
+        for (let b = bits[i]; b; b &= b - 1) {
+          const word = slots[s].words[32 * i + bitIndex(b)];
+          const rank = ranks[word.charCodeAt(p) - 65];
+          const score = scores[word] || 0;
+          rank.priority = Math.max(rank.priority, score);
+          if (score >= cleanValue) clean |= 1 << rank.letter;
+          rank.sum += score;
+          rank.count++;
+        }
+      }
+      for (const r of ranks) if (!(clean & (1 << r.letter))) r.clean = false;
+    }
+    return ranks.filter(r => r.count).sort((a,b) => b.priority - a.priority
+      || Number(b.clean) - Number(a.clean) || b.sum / b.count - a.sum / a.count);
+  }
+
+  // Let the highest-ranked path run first, then rotate its live siblings.
+  // No restarts: each leaf belongs to exactly one branch.
+  let first = true, remaining = 256;
+  const deadline = Date.now() + 150;
+  function* visit(state: State, affected: number[], width: number, root: boolean): Generator<string[] | undefined> {
+    if (first && (--remaining <= 0 || Date.now() >= deadline)) first = false;
+    progress(grid(state));
+    yield;
+    if (!propagate(state, affected)) return;
+    let cell = -1, best = 27;
+    for (let i = 0; i < touching.length; i++) {
+      if (!touching[i].length) continue;
+      const n = size(state.masks[i]);
+      if (n > 1 && n < best) {
+        cell = i;
+        best = n;
+        if (n === 2) break;
+      }
+    }
+    if (cell === -1) {
+      first = false;
+      if (!root || !shard) yield grid(state);
+      return;
+    }
+    const options = choices(state, cell).filter((_, i) => !root || i % shards === shard);
+    const concurrency = Math.min(width, options.length);
+    for (let start = 0; start < options.length; start += concurrency) {
+      const branches = options.slice(start, start + concurrency).map(({letter}) => {
+        const masks = state.masks.slice();
+        masks[cell] = 1 << letter;
+        return visit({masks, domains: state.domains.slice()}, touching[cell],
+          Math.floor(width / concurrency), false);
       });
       while (branches.length) {
         for (let i = 0; i < branches.length;) {
           const step = branches[i].next();
-          if (!step.done) {
-            yield;
-            i++;
-          } else if (step.value) return step.value;
-          else branches.splice(i, 1);
+          if (step.done) branches.splice(i, 1);
+          else {
+            yield step.value;
+            if (!first) i++;
+          }
         }
       }
     }
-    return null;
   }
-}
-
-function buildMapByIndex(
-  byIndex: {},
-  words: WordIndices[]
-): {
-  [key: number]: number[][];
-} {
-  byIndex = {};
-  for (let indices of words) {
-    for (let index of indices) {
-      if (!byIndex[index]) {
-        byIndex[index] = [];
-      }
-      byIndex[index].push(indices);
-    }
-  }
-  return byIndex;
+  yield* visit(initial, words.map((_, i) => i), budget, true);
 }

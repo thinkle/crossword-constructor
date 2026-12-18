@@ -12,7 +12,7 @@
   export let consensus: string[] = [];
   export let puzzle: PuzzleContext;
   const { letters, autofill, x, y, scoreCutoff, acrosses, downs, currentCell, numbers } = puzzle;
-  let stats: Map<string, {count: number; best: number}>[] = [];
+
   let expanded = false;
   $: cell = $currentCell?.index;
   $: slots = [...$acrosses, ...$downs];
@@ -21,131 +21,188 @@
   async function constrain(indices: number[], answer: string) {
     const next = $letters.slice();
     indices.forEach((idx, i) => next[idx] = answer[i]);
-    reset();
     $letters = next;
     await tick();
-    if ($letters.includes("?")) search();
+    if (!active.status && $letters.includes("?")) search();
   }
 
   type Fill = { id: number; letters: string[]; score: number };
-  let groups = new Map<number, Fill[]>();
-  let retained = 0;
-  let pinned = false;
-  let selected: number | null = null;
-  let index = 0;
-  let count = 0;
-  let nodes = 0;
+  function session(board: string[], settings: string) {
+    return {
+      board: board.slice(), settings, groups: new Map<number, Fill[]>(),
+      retained: 0, pinned: false, selected: null as number | null, index: 0,
+      count: 0, nodes: 0, status: "", paused: false, exhaustive: false,
+      consensus: [] as string[], preview: [] as string[],
+      stats: [] as Map<string, {count: number; best: number}>[],
+      run: null as ReturnType<typeof solvePuzzle> | null
+    };
+  }
+  let active = session([], "");
+  let hidden = false;
   let live = true;
-  let status = "";
-  let run: ReturnType<typeof solvePuzzle> | null = null;
-  let paused = false;
+  let key = "";
+  const history = new Map<string, ReturnType<typeof session>>();
+  let timer: ReturnType<typeof setTimeout>;
+  let origin: typeof active | null = null;
+  let matches = 0;
+  let broader: typeof active | undefined;
+  function extendsGrid(board: string[], base: string[]) {
+    return board.length === base.length && board.every((v, i) =>
+      v === base[i] || (base[i] === "?" && /^[A-Z]$/.test(v)));
+  }
+  $: listKey = JSON.stringify($scoredList);
+  $: switchBoard($letters, JSON.stringify([$x, $y, $scoreCutoff, $filters.map(String), $fillScoring, listKey]));
+  $: ({groups, retained, pinned, selected, index, count, nodes, status, run, paused, stats} = active);
+  $: exhaustive = active.exhaustive;
+  $: consensus = active.consensus;
+  $: $autofill = active.preview;
   $: totals = [...groups.keys()].sort((a, b) => b - a);
   $: tied = groups.get(selected) || [];
 
-  function stop(message = "Stopped") {
-    if (run) run.cancel();
-    run = null;
-    paused = false;
-    status = message;
-    if (selected === null) $autofill = [];
+  function switchBoard(board: string[], settings: string) {
+    const next = JSON.stringify([settings, board]);
+    if (next === key) return;
+    clearTimeout(timer);
+    const prior = origin || active;
+    origin = null;
+    if (active.status) {
+      if (active.run && !active.paused) active.run.pause();
+      history.set(key, active);
+    }
+    key = next;
+    const saved = history.get(key);
+    history.delete(key);
+    // Keep one previous worker resumable and four recent result sets.
+    let workers = 0;
+    for (const state of [...history.values()].reverse()) {
+      if (state.run && ++workers > 1) finish(state, "Saved results");
+    }
+    if (history.size > 4) history.delete(history.keys().next().value);
+    broader = [...history.values()].reverse().find(state =>
+      state.settings === settings && extendsGrid(board, state.board));
+    active = saved || session(board, settings);
+    if (saved) {
+      if (saved.run && !saved.paused) saved.run.resume();
+      return;
+    }
+    if (!(prior.run && !prior.paused && prior.settings === settings && board.includes("?")
+      && extendsGrid(board, prior.board))) return;
+    origin = prior;
+    const compatible = [...prior.groups.values()].flat().filter(fill =>
+      board.every((v, i) => v === "?" || v === fill.letters[i]));
+    matches = compatible.length;
+    if (live && matches) active.preview = compatible[0].letters;
+    timer = setTimeout(search, 350);
   }
 
-  function reset() {
-    stop("");
-    groups = new Map();
-    pinned = false;
-    selected = null;
-    stats = [];
-    exhaustive = false;
-    consensus = [];
-    count = 0;
-    nodes = 0;
-    $autofill = [];
+  function finish(state: typeof active, message: string) {
+    state.run?.cancel();
+    state.run = null;
+    state.paused = false;
+    state.status = message;
+    if (state.selected === null) state.preview = [];
+    if (state === active) active = state;
   }
 
-  // Never apply results from an earlier board or dictionary.
-  // Selecting a cell or changing direction only changes the explorer.
-  const subscriptions = [letters, x, y, scoreCutoff, filters, scoredList, fillScoring].map(
-    store => store.subscribe(() => { if (status) reset(); })
-  );
+  function clear() {
+    clearTimeout(timer);
+    origin = null;
+    active = session(active.board, active.settings);
+    hidden = false;
+  }
+
   onDestroy(() => {
-    subscriptions.forEach(unsubscribe => unsubscribe());
-    reset();
+    clearTimeout(timer);
+    active.run?.cancel();
+    history.forEach(state => state.run?.cancel());
   });
 
   function search() {
-    reset();
-    status = "Searching…";
-    run = solvePuzzle(puzzle, result => {
+    clearTimeout(timer);
+    origin = null;
+    const state = active;
+    active.status = "Searching…";
+    active.run = solvePuzzle(puzzle, result => {
       if (result.status === "error") {
-        stop("Search failed");
+        finish(state, "Search failed");
         return;
       }
-      nodes = result.nodes;
-      exhaustive = result.status === "complete";
-      consensus = result.count > 1 || (result.count && exhaustive) ? result.consensus : [];
+      state.nodes = result.nodes;
+      state.exhaustive = result.status === "complete";
+      state.consensus = result.count > 1 || (result.count && state.exhaustive) ? result.consensus : [];
       result.changes.forEach((changes, i) => {
-        if (!stats[i]) stats[i] = new Map();
+        if (!state.stats[i]) state.stats[i] = new Map();
         for (const [answer, delta] of changes) {
-          const previous = stats[i].get(answer);
+          const previous = state.stats[i].get(answer);
           if (previous) {
             previous.count += delta.count;
             previous.best = Math.max(previous.best, delta.best);
-          } else stats[i].set(answer, delta);
+          } else state.stats[i].set(answer, delta);
         }
       });
-      stats = stats;
-      const first = !count;
-      count = result.count;
-      if (live && !count && result.letters) $autofill = result.letters;
+      const first = !state.count;
+      state.count = result.count;
+      if (live && !state.count && result.letters && (!state.preview.length || state.preview.includes("?"))) state.preview = result.letters;
       if (result.fills) {
         const fills: Fill[] = result.fills;
-        retained = fills.length;
-        const current = selected === null ? null : groups.get(selected)[index];
-        pinned = !!current && !fills.some(fill => fill.id === current.id);
-        if (pinned) fills.push(current);
+        state.retained = fills.length;
+        const current = state.selected === null ? null : state.groups.get(state.selected)[state.index];
+        state.pinned = !!current && !fills.some(fill => fill.id === current.id);
+        if (state.pinned) fills.push(current);
         const next = new Map<number, Fill[]>();
         for (const fill of fills) {
           if (!next.has(fill.score)) next.set(fill.score, []);
           next.get(fill.score).push(fill);
         }
-        groups = next;
-        if (current) index = groups.get(selected).findIndex(fill => fill.id === current.id);
-        else if (live && first) preview(fills[0].score);
+        state.groups = next;
+        if (current) state.index = state.groups.get(state.selected).findIndex(fill => fill.id === current.id);
+        else if (live && first) {
+          state.selected = fills[0].score;
+          state.preview = fills[0].letters;
+        }
       }
-      if (result.status === "complete") stop(count ? "Complete" : "No solution");
+      if (result.status === "complete") finish(state, state.count ? "Complete" : "No solution");
+      if (active === state) active = state;
+      if (broader === state) broader = state;
     });
   }
 
   function togglePause() {
-    paused = !paused;
-    if (paused) run.pause(); else run.resume();
-    status = paused ? "Paused" : "Searching…";
+    active.paused = !active.paused;
+    if (active.paused) active.run.pause(); else active.run.resume();
+    active.status = active.paused ? "Paused" : "Searching…";
   }
 
   function preview(score: number | null, position = 0) {
     // An evicted preview stays available until the user leaves it.
-    if (pinned && (score !== selected || position !== index)) {
-      const old = groups.get(selected);
+    if (active.pinned && (score !== active.selected || position !== active.index)) {
+      const old = active.groups.get(active.selected);
       old.pop();
-      if (!old.length) groups.delete(selected);
-      groups = groups;
-      pinned = false;
+      if (!old.length) active.groups.delete(active.selected);
+      active.pinned = false;
     }
-    selected = score;
-    index = position;
-    $autofill = score === null ? [] : groups.get(score)[index].letters;
+    active.selected = score;
+    active.index = position;
+    active.preview = score === null ? [] : active.groups.get(score)[active.index].letters;
   }
 
   function apply() {
     const chosen = $autofill.slice();
-    reset();
     $letters = chosen;
   }
 </script>
 
-{#if !status}
+{#if origin}
+  <span>Narrowing search… · {matches} matching saved fills</span>
+  <button on:click={clear}>Stop</button>
+{:else if !status}
   <button on:click={search} disabled={!$letters.includes("?")}>Solve</button>
+{:else if hidden}
+  <button on:click={() => hidden = false}>Show results · {status} · {count}</button>
+  {#if run}
+    <button on:click={togglePause}>{paused ? "Resume" : "Pause"}</button>
+    <button on:click={() => finish(active, "Stopped")}>Stop</button>
+  {/if}
 {:else}
   <div class="solutions">
     <span>{status} · {count} {count === 1 ? "solution" : "solutions"}</span>
@@ -162,13 +219,13 @@
     {/if}
     {#if run && !count}
       <label><input type="checkbox" bind:checked={live}
-        on:change={event => { if (!event.currentTarget.checked) $autofill = []; }} />
+        on:change={event => { if (!event.currentTarget.checked) active.preview = []; }} />
         Live preview
       </label>
     {/if}
     {#if run}
       <button on:click={togglePause}>{paused ? "Resume" : "Pause"}</button>
-      <button on:click={() => stop()}>Stop</button>
+      <button on:click={() => finish(active, "Stopped")}>Stop</button>
     {/if}
     {#if count}
       <label title="Sum over newly filled answers of each word's score, plus the theme bonus for theme entries, minus the penalty for words below Min word">
@@ -192,7 +249,10 @@
         {expanded ? "Hide answers" : "Explore answers"}
       </button>
     {/if}
-    <button on:click={reset}>Close</button>
+    <button on:click={() => hidden = true}>Hide results</button>
+    {#if !run}
+      <button on:click={() => { if (confirm("Discard results for this grid?")) clear(); }}>Clear results</button>
+    {/if}
     {#if expanded && count}
       <section>
         <small>All {count.toLocaleString()} fills found so far · Select a square to see its crossing answers.</small>
@@ -209,6 +269,11 @@
       </section>
     {/if}
   </div>
+{/if}
+
+{#if broader && !hidden}
+  <button title="Remove added letters and restore the earlier search"
+    on:click={() => $letters = broader.board.slice()}>Return to broader grid · {broader.count.toLocaleString()} fills</button>
 {/if}
 
 <style>

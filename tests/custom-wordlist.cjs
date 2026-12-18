@@ -129,12 +129,15 @@ function solverModule(name, dependencies = {}) {
   );
   return exports;
 }
-const solver = solverModule("constraintSolver", {"./matcher": solverModule("matcher"), "./fillScore": solverModule("fillScore")});
+const bitsets = solverModule("bitsets", {"./support": solverModule("support")});
+const solver = solverModule("constraintSolver", {"./bitsets": bitsets, "./fillScore": solverModule("fillScore")});
 for (const [score, expected] of [[50, "C"], [51, "B"], [60, "B"]]) {
   const scores = {CAD: 50, CAT: 50, BAD: score, BAT: 30};
-  const search = solver.solveForConstraint([[0,1,2], [0,3,4]], "?ADAT".split(""), Object.keys(scores), scores);
+  const slots = [[0,1,2], [0,3,4]], grid = "?ADAT".split("");
+  const indexes = solver.buildIndexes(slots, grid, Object.keys(scores), []);
+  const search = solver.searchRegion(slots, grid, indexes, scores, 0, 1, () => {});
   let result;
-  do { result = search.next(); } while (!result.done);
+  do { result = search.next(); } while (!result.done && !result.value);
   assert.strictEqual(result.value[0], expected);
 }
 console.log("Theme priority tests passed");
