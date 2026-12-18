@@ -21,7 +21,8 @@ export interface PuzzleContext {
   numbers: Readable<{}>;
   matches: Writable<{}>;
   updateMatches(): void;
-  wordMatches: Readable<{}>;
+  wordMatches: Readable<{across: string[][]; down: string[][]}>;
+  answerStats: Writable<Map<string, {count: number; best: number}>[]>;
   idx(rn: number, cn: number): number;
   currentCell: Writable<{ index: number; direction: "across" | "down" } | null>;
   autoMode: Writable<boolean>;
@@ -168,18 +169,20 @@ export function makePuzzleStore(
     }
   );
 
+  let request = 0;
   function updateMatches() {
+    const id = ++request;
     let $acrosses = get(acrosses);
     let $downs = get(downs);
     let $scoreCutoff = get(scoreCutoff);
     getGridHints($acrosses, $downs, $scoreCutoff,
       (matches)=>{
+        if (id !== request) return;
         wordMatches.set({
           across: matches.across,
           down: matches.down,
         });
-      })
-      );
+      });
     
   }
 
@@ -235,6 +238,7 @@ export function makePuzzleStore(
   // create updater worker...
 
   letters.subscribe(($letters) => {
+    request++;
     wordMatches.set({ across: [], down: [] });
     if (!updating && autoUpdate) {
       setTimeout(() => {
@@ -342,7 +346,7 @@ export function makePuzzleStore(
   scoreCutoff.subscribe(($scoreCutoff) => {
     if ($scoreCutoff === previousCutoff) return;
     previousCutoff = $scoreCutoff;
-    if (autoUpdate) updateMatches();
+    if (autoUpdate || get(wordMatches).across.length) updateMatches();
     matches.update(($matches) => {
       for (const pattern of Object.keys($matches)) {
         $matches[pattern] = findMatches(pattern, $scoreCutoff);
@@ -368,6 +372,7 @@ export function makePuzzleStore(
     matches,
     updateMatches,
     wordMatches,
+    answerStats: writable([]),
     autoMode,
     currentCell: writable(null),
     scoreCutoff,

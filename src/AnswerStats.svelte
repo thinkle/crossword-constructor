@@ -1,4 +1,6 @@
 <script lang="ts">
+  import WordScore from "./WordScore.svelte";
+  export let candidates: string[] = [];
   export let word: {type: string; indices: number[]; word: string};
   export let number: number;
   export let entries: Map<string, {count: number; best: number}>;
@@ -8,7 +10,22 @@
   const size = 8;
   let query = "";
   // Keep discovery order so a live update never moves a button under the pointer.
-  $: answers = [...entries].filter(([answer]) => answer.includes(query.trim().toUpperCase()));
+  let previous: typeof entries;
+  let previousCandidates: string[];
+  let order = new Set<string>();
+  function ordered(data: typeof entries, matches: string[]) {
+    if (previous !== data || previousCandidates !== matches) {
+      order = new Set([...data.keys(), ...matches]);
+      previous = data;
+      previousCandidates = matches;
+    } else {
+      for (const answer of data.keys()) order.add(answer);
+    }
+    return [...order];
+  }
+  $: all = ordered(entries, candidates);
+  $: answers = all.filter(answer => answer.includes(query.trim().toUpperCase()));
+  $: if (page * size >= answers.length && page) page = 0;
   $: frequencies = lettersAt(entries, offset);
 
   function lettersAt(data: typeof entries, position: number) {
@@ -24,24 +41,28 @@
 </script>
 
 <div>
-  <strong>{number} {word.type} · {entries.size.toLocaleString()} distinct</strong>
+  <strong>{number} {word.type} · {entries.size.toLocaleString()} in fills</strong>
   {#if offset >= 0}
     <p>Square letters {#each frequencies as [letter, count]}<b>{letter}</b> {count.toLocaleString()} {/each}</p>
   {/if}
-  {#if entries.size > size}
+  {#if all.length > size || query}
     <input aria-label="Filter {word.type} answers" placeholder="Filter answers" bind:value={query} on:input={() => page = 0} />
   {/if}
   <table>
-    <thead><tr><th>Answer</th><th>Fills</th><th>Best score</th><th></th></tr></thead>
+    <thead><tr><th>Answer</th><th>Word score</th><th>Fills</th><th>Best grid</th><th></th></tr></thead>
     <tbody>
-      {#each answers.slice(page * size, (page + 1) * size) as [answer, stat] (answer)}
-        <tr><td>{answer}</td><td>{stat.count.toLocaleString()}</td><td>{stat.best}</td>
+      {#each answers.slice(page * size, (page + 1) * size) as answer (answer)}
+        <tr>
+          <td class:found={entries.has(answer)}>{answer}</td>
+          <td><WordScore word={answer} /></td>
+          <td>{entries.get(answer)?.count.toLocaleString() ?? "—"}</td>
+          <td>{entries.get(answer)?.best ?? "—"}</td>
           <td>{#if word.word.includes("?")}
             <button on:click={() => constrain(word.indices, answer)}>Fix &amp; solve</button>
           {/if}</td>
         </tr>
       {:else}
-        <tr><td colspan="4">No matching answers</td></tr>
+        <tr><td colspan="5">No matching answers</td></tr>
       {/each}
     </tbody>
   </table>
@@ -53,7 +74,8 @@
 </div>
 
 <style>
-  div { flex: 1 1 18em; font-size: .9em; }
+  .found { font-weight: bold; }
+  div { overflow-x: auto; flex: 1 1 26em; font-size: .9em; }
   p { margin: .25em 0; }
   table { width: 100%; text-align: left; }
   button, input { margin: 0; padding: .2em .4em; }

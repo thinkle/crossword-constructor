@@ -12,14 +12,12 @@
   let isWord = false;
   let forceShow = false;
   let lastWord;
-  let { matches, clues, currentCell, possibleLetters, wordMatches } =
+  let { matches, clues, currentCell, possibleLetters, wordMatches, answerStats, acrosses } =
     getContext("puzzleContext");
   let myMatches = [];
 
-  $: myMatches = $matches[word.word];
-  $: if ($wordMatches[word.type][word.index]?.length) {
-    myMatches = $wordMatches[word.type][word.index];
-  }
+  $: myMatches = $wordMatches[word.type][word.index] ?? $matches[word.word];
+  $: found = $answerStats[word.index + (word.type === "down" ? $acrosses.length : 0)];
   $: if (word.word != lastWord) {
     forceShow = false;
     lastWord = word.word;
@@ -64,9 +62,13 @@
       >
       {#if myMatches?.length < 5 || forceShow}
         <ul>
-          {#each myMatches || [] as match}
+          {#each myMatches || [] as match (match)}
             <li>
-              {match}
+              {#if found?.has(match)}
+                <strong title="Found in {found.get(match).count.toLocaleString()} complete fills">{match}</strong>
+              {:else}
+                {match}
+              {/if}
               <WordScore word={match} />
             </li>
           {:else}

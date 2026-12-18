@@ -32,18 +32,25 @@ for (const key of ["filters", "customWordlistStore", "fillScoring"])
   mocks["./" + key] = {
     [key === "customWordlistStore" ? "scoredList" : key]: writable([]),
   };
-for (const key of ["AnswerStats", "Solutions"]) {
+mocks["./wordlist"] = { scores: { CAT: 45, BAT: 35, MAT: 30 } };
+mocks["./customWordlistStore"].saveFailed = writable(false);
+mocks["./customWordlistStore"].addWord = (word, score) => {
+  mocks["./wordlist"].scores[word] = score;
+  mocks["./customWordlistStore"].scoredList.set([[word, score]]);
+};
+mocks["./findMatches"] = {words: ["CAT", "BAT", "MAT"], scores: mocks["./wordlist"].scores};
+for (const key of ["WordScore", "Word", "AnswerStats", "Solutions"]) {
   let source = require("fs")
     .readFileSync("src/" + key + ".svelte", "utf8")
     .replace(
-      /<script lang="ts">([\s\S]*?)<\/script>/,
+      /<script (?:lang|type)="ts">([\s\S]*?)<\/script>/,
       (_, s) =>
         "<script>" +
         ts.transpile(
           s +
             (key === "Solutions"
               ? " void AnswerStats; void filters; void scoredList; void fillScoring;"
-              : ""),
+              : key === "AnswerStats" || key === "Word" ? " void WordScore;" : " void scoredList; void saveFailed;"),
           { target: 7, module: 99, verbatimModuleSyntax: true },
         ) +
         "</script>",
@@ -61,15 +68,22 @@ for (const key of ["AnswerStats", "Solutions"]) {
   for (let [k, v] of Object.entries({
     letters: ["?", "?", "T"],
     autofill: [],
+    answerStats: [],
+    matches: {},
+    clues: {across: [], down: []},
+    wordMatches: {across: [], down: []},
     x: 3,
     y: 1,
     currentCell: { index: 0 },
     numbers: [1],
-    acrosses: [{ indices: [0, 1, 2], type: "across", word: "?AT" }],
+    acrosses: [{ indices: [0, 1, 2], type: "across", index: 0, word: "??T" }],
     downs: [],
     scoreCutoff: 30,
   }))
     puzzle[k] = writable(v);
+  puzzle.updateMatches = () => puzzle.wordMatches.set({
+    across: [["CAT", "BAT", "MAT"].filter(w => mocks["./wordlist"].scores[w] >= 30)], down: []
+  });
   new mocks["./Solutions.svelte"].default({
     target: document.body,
     props: { puzzle },
@@ -117,6 +131,38 @@ for (const key of ["AnswerStats", "Solutions"]) {
   await click("Stop");
   assert.equal(stops, 1);
   assert.match(document.body.textContent, /Stopped · 11 solutions/);
+  await click("Explore answers");
+  await click("Include Update matches");
+  const rows = () => [...document.querySelectorAll("tbody tr")];
+  assert.equal(rows().length, 3);
+  assert.equal(rows()[0].querySelector(".found").textContent, "CAT");
+  assert.equal(rows()[2].querySelector(".found"), null);
+  assert.equal(rows()[2].cells[2].textContent, "—");
+  assert.equal(get(puzzle.answerStats)[0].get("CAT").count, 10);
+  const sidebar = document.createElement("div");
+  const word = new mocks["./Word.svelte"].default({
+    target: sidebar,
+    context: new Map([["puzzleContext", puzzle]]),
+    props: { word: get(puzzle.acrosses)[0], playMode: false },
+  });
+  assert.deepEqual([...sidebar.querySelectorAll("li strong")].map(el => el.textContent), ["CAT", "BAT"]);
+  await click("45");
+  const input = document.querySelector("input[type=number]");
+  input.value = "20";
+  input.dispatchEvent(new window.Event("input"));
+  await click("Set");
+  assert.match(document.body.textContent, /Stopped · 11 solutions/);
+  assert.match(document.body.textContent, /Word scores changed/);
+  assert.equal(rows()[0].cells[1].textContent.trim(), "20");
+  assert.equal(rows()[0].cells[3].textContent.trim(), "40");
+  assert.deepEqual(get(puzzle.wordMatches).across[0], ["BAT", "MAT"]);
+  assert.deepEqual([...sidebar.querySelectorAll("li strong")].map(el => el.textContent), ["BAT"]);
+  await click("Solve with new scores");
+  assert.equal(sidebar.querySelectorAll("li strong").length, 0);
+  word.$destroy();
+  assert.match(document.body.textContent, /Searching… · 0 solutions/);
+  assert.equal(get(puzzle.answerStats).length, 0);
+  await click("Stop");
   puzzle.letters.set([..."B?T"]);
   await tick();
   assert(document.body.textContent.trim().startsWith("Solve"));

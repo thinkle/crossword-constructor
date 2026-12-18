@@ -11,7 +11,7 @@
   export let exhaustive = false;
   export let consensus: string[] = [];
   export let puzzle: PuzzleContext;
-  const { letters, autofill, x, y, scoreCutoff, acrosses, downs, currentCell, numbers } = puzzle;
+  const { answerStats, wordMatches, letters, autofill, x, y, scoreCutoff, acrosses, downs, currentCell, numbers } = puzzle;
 
   let expanded = false;
   $: cell = $currentCell?.index;
@@ -51,15 +51,40 @@
       v === base[i] || (base[i] === "?" && /^[A-Z]$/.test(v)));
   }
   $: listKey = JSON.stringify($scoredList);
-  $: switchBoard($letters, JSON.stringify([$x, $y, $scoreCutoff, $filters.map(String), $fillScoring, listKey]));
+  $: options = JSON.stringify([$x, $y, $scoreCutoff, $filters.map(String), $fillScoring]);
+  $: settings = JSON.stringify([options, listKey]);
+  $: switchBoard($letters, settings);
+  $: stale = !!active.status && active.settings !== settings;
+  $: $answerStats = active.stats;
+  let previousList: string;
+  function refreshHints(list: string) {
+    if (previousList !== undefined && previousList !== list && $wordMatches.across.length) puzzle.updateMatches();
+    previousList = list;
+  }
+  $: refreshHints(listKey);
+  let includeMatches = false;
+  const emptyEntries = new Map<string, {count: number; best: number}>();
+  function ensureMatches(visible: boolean) {
+    if (visible && !$wordMatches.across.length) puzzle.updateMatches();
+  }
+  $: ensureMatches(includeMatches && expanded && !!status && !hidden && key !== "");
+
+  function rerun() {
+    switchBoard($letters, settings, true);
+    if (!active.status) search();
+  }
   $: ({groups, retained, pinned, selected, index, count, nodes, status, run, paused, stats} = active);
-  $: exhaustive = active.exhaustive;
-  $: consensus = active.consensus;
+  $: exhaustive = active.exhaustive && !stale;
+  $: consensus = stale ? [] : active.consensus;
   $: $autofill = active.preview;
   $: totals = [...groups.keys()].sort((a, b) => b - a);
   $: tied = groups.get(selected) || [];
 
-  function switchBoard(board: string[], settings: string) {
+  function switchBoard(board: string[], settings: string, force = false) {
+    // A dictionary edit must leave the explorer open for more edits.
+    // The existing worker and its totals still describe the original list.
+    if (!force && active.status && JSON.parse(active.settings)[0] === options
+        && board.join("") === active.board.join("")) return;
     const next = JSON.stringify([settings, board]);
     if (next === key) return;
     clearTimeout(timer);
@@ -107,7 +132,8 @@
   function clear() {
     clearTimeout(timer);
     origin = null;
-    active = session(active.board, active.settings);
+    active = session(active.board, settings);
+    key = JSON.stringify([settings, active.board]);
     hidden = false;
   }
 
@@ -192,6 +218,10 @@
   }
 </script>
 
+{#if stale}
+  <small role="status">Word scores changed. Fills and grid scores still use the earlier list.</small>
+  <button on:click={rerun}>Solve with new scores</button>
+{/if}
 {#if origin}
   <span>Narrowing search… · {matches} matching saved fills</span>
   <button on:click={clear}>Stop</button>
@@ -208,7 +238,7 @@
     <span>{status} · {count} {count === 1 ? "solution" : "solutions"}</span>
     {#if count && exhaustive}
       <small><strong class="forced">Green underline</strong> · Same letter in every possible fill under these settings.</small>
-    {:else if count > 1}
+    {:else if count > 1 && !stale}
       <small><strong>Amber underline</strong> · Same letter so far. Other letters may still work.</small>
     {/if}
     {#if count > retained}
@@ -244,7 +274,7 @@
         <button on:click={apply}>Apply fill</button>
       {/if}
     {/if}
-    {#if count}
+    {#if count || run || exhaustive}
       <button aria-expanded={expanded} on:click={() => expanded = !expanded}>
         {expanded ? "Hide answers" : "Explore answers"}
       </button>
@@ -253,13 +283,19 @@
     {#if !run}
       <button on:click={() => { if (confirm("Discard results for this grid?")) clear(); }}>Clear results</button>
     {/if}
-    {#if expanded && count}
+    {#if expanded && (count || run || exhaustive)}
       <section>
-        <small>All {count.toLocaleString()} fills found so far · Select a square to see its crossing answers.</small>
+        <button aria-pressed={includeMatches} on:click={() => includeMatches = !includeMatches}>
+          {includeMatches ? "Show fills only" : "Include Update matches"}
+        </button>
+        <small>Bold answers appear in at least one complete fill. Click a word score to edit it.
+          {#if includeMatches}A dash means no fill found. Update uses Min word. The solver can go as low as Allow down to.{/if}
+        </small>
         {#if crossing.length}
           <div class="crossings">
             {#each crossing as {word, i}, n (i)}
-              <AnswerStats {word} number={$numbers[word.indices[0]]} entries={stats[i]}
+              <AnswerStats {word} number={$numbers[word.indices[0]]} entries={stats[i] ?? emptyEntries}
+                candidates={includeMatches && word.word.includes("?") ? $wordMatches[word.type][word.index] ?? [] : []}
                 offset={n === 0 ? word.indices.indexOf(cell) : -1} {constrain} />
             {/each}
           </div>
