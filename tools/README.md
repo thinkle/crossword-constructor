@@ -86,3 +86,37 @@ Three- and four-letter additions get 25. The highest score wins across
 categories. Grid keys must be 3–21 letters. Skip ambiguous numbers and
 symbols except for explicit spelling rules. Check the preview for odd
 credits, sensitive titles and unusual spellings before importing.
+
+## Find phrases and song-title fragments
+
+Run `python tools/phrases.py` from the repository root for a tab-separated
+review list. The default is offline and uses the song rows of `charts.csv`.
+Each suggestion contains at least two adjacent words and 5–21 grid letters.
+Search a grid with one `?` per unknown letter, or look for a phrase anywhere.
+
+```sh
+python tools/phrases.py --pattern 'IN???R???'
+python tools/phrases.py --contains 'in the' --below 35
+python tools/phrases.py --year 1985 --contains 'take on'
+python tools/phrases.py --wordnet ~/nltk_data/corpora/wordnet.zip --contains 'family'
+```
+
+Each optional `--year` uses the Wikipedia song chart reader described above
+(Beautiful Soup required). Use `--cache DIRECTORY` with saved HTML named
+`s1985`, for example, to avoid repeat requests. Missing files trigger a fetch.
+The optional [WordNet archive](https://github.com/nltk/nltk_data/blob/gh-pages/packages/corpora/wordnet.zip)
+adds complete multiword lemmas, not fragments of definitions. See
+`WORDNET-LICENSE.txt`. No NLTK installation is needed for this command.
+
+Existing grid keys are hidden unless their bundled score falls below
+`--below`. Each key appears once with an example source. Browser overrides
+are not included. Review spelling, recognizability and whether you can
+write a good clue before adding anything. A title fragment can be
+grammatical nonsense. The tool never changes the dictionary.
+
+The first curated expansion included hand-picked expressions, WordNet
+phrases, and titles and partials reviewed against the existing snapshot
+and Wikipedia year-end Hot 100 charts for 1960–1969, 1972, 1975, 1978,
+1981, 1984, 1987, 1990, 1993, 1996, 1999, 2002 and 2005. Scores are
+editorial. Most partials and slang start at 35, familiar phrases at 40
+and especially recognizable titles at 45.

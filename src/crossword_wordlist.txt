@@ -20036,7 +20036,7 @@ BRAINIEST;29
 BRAININJURY;38
 BRAINPAN;27
 BRAINPOWER;30
-BRAINROT;25
+BRAINROT;35
 BRAINS;35
 BRAINSTEM;39
 BRAINSTORM;42
@@ -21473,7 +21473,7 @@ BUBBLEOVER;45
 BUBBLERS;16
 BUBBLES;37
 BUBBLESUP;35
-BUBBLETEA;29
+BUBBLETEA;35
 BUBBLEUP;45
 BUBBLEWRAP;44
 BUBBLICIOUS;34
@@ -22773,7 +22773,7 @@ BYEAR;40
 BYEBYE;42
 BYEBYEBIRDIE;38
 BYEBYEBLACKBIRD;39
-BYEBYEBYE;27
+BYEBYEBYE;35
 BYEBYELOVE;32
 BYEFORNOW;38
 BYELAW;18
@@ -40890,7 +40890,7 @@ DEVILS;35
 DEVILSADVOCATE;44
 DEVILSCOACHHORSE;34
 DEVILSDARNINGNEEDLE;34
-DEVILSFOODCAKE;29
+DEVILSFOODCAKE;35
 DEVILSTOWER;30
 DEVIN;19
 DEVINE;31
@@ -57658,7 +57658,7 @@ FOODADDITIVE;38
 FOODBANK;45
 FOODBOOTH;29
 FOODCHAIN;45
-FOODCOMA;27
+FOODCOMA;35
 FOODCOURT;45
 FOODFIGHT;36
 FOODFISH;45
@@ -63762,7 +63762,7 @@ GOINGTOTHEMAT;36
 GOINGTOTOWN;35
 GOINGUNDER;45
 GOINGUP;29
-GOINGVIRAL;26
+GOINGVIRAL;35
 GOINGWITH;21
 GOINON;27
 GOINPEACE;25
@@ -64560,7 +64560,7 @@ GOTLOOSE;28
 GOTLOST;31
 GOTMAD;34
 GOTME;48
-GOTMILK;29
+GOTMILK;35
 GOTNO;24
 GOTO;25
 GOTOBATFOR;37
@@ -69054,7 +69054,7 @@ HEARKENED;29
 HEARKENING;17
 HEARKENS;37
 HEARME;31
-HEARMEOUT;29
+HEARMEOUT;35
 HEARN;42
 HEARNOEVIL;39
 HEARNS;42
@@ -74734,7 +74734,7 @@ IGOTTA;38
 IGOTTAGO;35
 IGOTTARUN;36
 IGOTTHIS;35
-IGOTYOU;23
+IGOTYOU;35
 IGR;21
 IGUANA;30
 IGUANAS;35
@@ -75242,7 +75242,7 @@ IMCOLD;37
 IMCOOL;38
 IMCRAZYABOUTYOU;32
 IMDB;48
-IMDEAD;28
+IMDEAD;35
 IMDOINGOK;25
 IMDONE;46
 IMDOWN;36
@@ -77537,7 +77537,7 @@ INMOST;43
 INMOTION;41
 INMY;29
 INMYBOOK;26
-INMYLIFE;27
+INMYLIFE;35
 INMYOPINION;27
 INN;35
 INNA;17
@@ -91466,7 +91466,7 @@ LOWING;25
 LOWIQ;31
 LOWIQS;31
 LOWISH;24
-LOWKEY;29
+LOWKEY;35
 LOWLAND;32
 LOWLANDS;37
 LOWLEVEL;45
@@ -116510,7 +116510,7 @@ PIANOKEYS;41
 PIANOLA;28
 PIANOLEG;32
 PIANOLESSON;45
-PIANOMAN;26
+PIANOMAN;40
 PIANOPEDAL;31
 PIANOPIECE;32
 PIANOPIECES;33
@@ -151525,7 +151525,7 @@ SURFERDUDE;26
 SURFERGIRL;38
 SURFERS;41
 SURFICIAL;21
-Surfin' USA;25
+Surfin' USA;35
 SURFIN;25
 SURFING;40
 SURFINGTHEWEB;29
@@ -153167,7 +153167,7 @@ TAKEON;43
 TAKEONE;42
 TAKEONESCUEFROM;32
 TAKEONESTIME;28
-TAKEONME;27
+TAKEONME;45
 TAKEORDERS;45
 TAKEOUT;47
 TAKEOUTFOOD;32
@@ -181296,3 +181296,353 @@ ZEZE;25
 ZOMBIELAND;35
 ZOMBIELANDDOUBLETAP;40
 ZOOTOPIA;45
+a bar song;35
+a blessing in disguise;40
+a chip on your shoulder;40
+a close call;40
+a couple of;40
+a few of my;35
+a little bit of;35
+a little help;35
+a little less;35
+a little more;35
+all I need;35
+all I want;35
+all I want for;35
+all too well;35
+all you need;35
+all you need is;35
+always be my baby;40
+another brick;35
+a partridge;35
+a piece of cake;40
+around the mountain;35
+a sight for sore eyes;40
+as one does;35
+a thousand miles;40
+aura points;35
+a very good place;35
+baby baby;35
+baby come back;40
+bells on bobtails;35
+be so for real;35
+Bette Davis eyes;40
+better late than never;40
+big brain;35
+big mood;35
+big yikes;35
+black and white cookie;40
+bombastic side eye;35
+bottomless brunch;40
+brain fog;40
+breakfast in bed;40
+breaking up is hard to do;40
+build me up buttercup;40
+buy me some;35
+California dreamin';40
+call me back;40
+cancel culture;40
+can confirm;35
+can't buy me love;40
+can't help falling;35
+can't help falling in love;40
+can't take my eyes off you;40
+caught in four K;35
+chain gang;40
+chapel of love;40
+chicken tikka masala;40
+chocolate chip cookie;40
+chronically online;35
+cold brew;40
+come together;40
+cost an arm and a leg;40
+country roads;40
+crimson and clover;40
+dancing in the dark;40
+dancing in the street;40
+dead man's curve;40
+dead on target;40
+deaf as a post;40
+deep fake;40
+deep in thought;40
+dirty martini;40
+don't dream it's over;40
+don't get me started;40
+don't stop me now;35
+doom loop;35
+doom scroll;40
+doom scrolling;40
+down the stream;35
+easier said than done;40
+espresso martini;35
+every breath you take;40
+ex post facto;40
+falling in love;35
+fillet mignon;30
+for the win;35
+for what it's worth;40
+for you page;35
+free falling;40
+from my friends;35
+full of life;40
+gently down;35
+gimme gimme;35
+girl dinner;35
+girl math;35
+girls just want;35
+go go go;35
+got you;35
+green flag;40
+group chat;40
+guilty pleasure;35
+happy birthday to you;45
+happy together;40
+hard launch;40
+hard pass;40
+here comes;35
+here comes the bride;40
+here I go again;40
+hey hey;35
+hold your hand;35
+hollaback girl;40
+honky tonk women;40
+hot in here;35
+hot mess express;35
+hot under the collar;40
+how I wonder;35
+I can't get no;35
+I can't stop loving you;40
+ice cream sandwich;40
+I fall to pieces;40
+I feel seen;35
+if you know you know;35
+I got a feeling;35
+I got you babe;45
+in a family way;40
+influencer culture;35
+in my era;35
+internet famous;35
+in the air tonight;35
+in the altogether;40
+in the city;35
+in the country;35
+in the cradle;35
+in the deep;35
+in the doghouse;40
+in the jungle;35
+in the middle of;35
+in the name of;35
+in the name of love;35
+in the park;35
+in the public eye;40
+in the rain;35
+in the sand;35
+in the sky;35
+in the still of;35
+in the street;35
+in the USA;35
+in the wall;35
+in your birthday suit;40
+I said what I said;35
+is this love;35
+I think we're alone now;40
+it must have been love;40
+it's a thing;35
+it's a vibe;35
+it's giving;35
+I wanna dance;35
+I want it that way;45
+I want to hold;35
+I want to hold your hand;45
+I will always love you;45
+I will follow him;40
+I will survive;45
+Jessie's girl;40
+just want to have fun;35
+karma chameleon;40
+kiss on my list;40
+left on read;40
+let him cook;40
+let it shine;35
+let me cook;35
+let's stay together;40
+let your light shine;40
+lies over the ocean;35
+life is but a dream;35
+light of mine;35
+link in bio;35
+little light of mine;35
+living my best life;35
+living rent free;40
+livin' on a prayer;40
+loaded baked potato;40
+love is all;35
+love that for you;35
+low effort;35
+Lucy in the sky;40
+lying in wait;40
+main character;40
+main character energy;35
+Mary had a little lamb;40
+meme stock;35
+mony mony;40
+mr brightside;45
+my Bonnie;35
+my boyfriend's back;40
+my dude;35
+my favorite things;40
+my true love;35
+need you;35
+nepo baby;35
+night fever;40
+no cap;40
+no notes;35
+no scrubs;45
+not in a million years;40
+no way bro;35
+oat milk;40
+off the charts;40
+off to see;35
+off to see the wizard;35
+off your guard;40
+of my life;35
+of sound mind;40
+of the essence;40
+oh what fun;35
+old MacDonald;40
+on a prayer;35
+one horse open sleigh;35
+one of these nights;40
+one sweet day;40
+one two three strikes;35
+online dating;40
+only the lonely;40
+on the dock;35
+on the first day;35
+on the offensive;40
+on the same page;40
+on your guard;40
+out of left field;40
+out of my head;35
+out of my mind;35
+out of practice;40
+out of reach;40
+out of the question;40
+out of work;40
+part of your world;35
+peanuts and cracker jack;35
+Philadelphia freedom;40
+photo dump;35
+plot twist;40
+puff the magic dragon;40
+pump up the jam;40
+quiet quitting;40
+rage bait;35
+raindrops on roses;35
+raining cats and dogs;40
+read the room;40
+ready and waiting;40
+red wine supernova;35
+rhinestone cowboy;40
+rock around the clock;40
+rolled into one;40
+row row row your boat;40
+save tonight;40
+say less;35
+sex on the beach;40
+shadow ban;35
+she'll be coming;35
+she loves;35
+ship it;35
+since U been gone;40
+six seven;35
+slay queen;35
+soft block;35
+soft launch;40
+spaghetti carbonara;40
+spill the tea;35
+stan culture;35
+stop in the name of love;40
+strangers in the night;40
+sunshine of your love;40
+sweet home alabama;45
+take me home;40
+take me on;35
+text back;35
+that part;35
+that tracks;35
+the algorithm;40
+the birds and the bees;40
+the boy is mine;35
+the elephant in the room;40
+the end of the world;40
+the group chat;35
+the hills are alive;35
+the internet;35
+the lion sleeps tonight;40
+the math isn't mathing;35
+the receipts;35
+the sound of silence;40
+the struggle is real;35
+the tea;35
+the vibe;35
+the wanderer;40
+the way it is;40
+the way you are;35
+the way you look;35
+the winner takes it all;40
+the world so high;35
+the yellow brick road;35
+this is fine;35
+this land is your land;40
+this little light;35
+this little light of mine;45
+time of my life;35
+to each their own;40
+to make matters worse;40
+too online;35
+to the ball game;35
+touch grass;40
+true to life;40
+under pressure;40
+up to my neck;40
+up to your neck;40
+very demure;35
+very mindful;35
+vibe check;35
+walk like a man;40
+walk like an;35
+walk like an Egyptian;40
+want you;35
+we are the;35
+we are the champions;45
+we belong together;40
+we built this city;35
+we can't be friends;35
+weird flex;35
+well duh;35
+well thought out;40
+we will rock you;45
+what are the odds;40
+what a wonderful world;40
+what's new pussycat;40
+what you are;35
+when doves cry;40
+where did our love go;40
+wherever you will go;40
+whiskers on kittens;35
+willing and able;40
+will you love me tomorrow;40
+with a little help;35
+with or without you;40
+without a paddle;40
+without a stitch;40
+with somebody;35
+wooly bully;40
+you are my sunshine;40
+you can say that again;40
+you can't hurry love;40
+you do you;35
+you light up my life;40
+you make;35
+you up;35

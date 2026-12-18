@@ -161,3 +161,13 @@ for (const entry of ["KNIVESOUT", "ROLLINGINTHEDEEP", "CHAPPELLROAN", "BADBUNNY"
 }
 assert(grid.findMatches("KNIVESOU?", 30).includes("KNIVESOUT"));
 console.log("Pop culture fill tests passed");
+
+for (const phrase of [
+  "SIXSEVEN", "NOCAP", "FREEFALLIN", "FREEFALLING", "HOTTOGO", "ALLOFME",
+  "TAKEONME", "LETYOURLIGHTSHINE", "THISLITTLELIGHTOFMINE", "INAFAMILYWAY",
+  "UNDERTHEGUN", "SPINTHEBOTTLE", "FILETMIGNON", "FILLETMIGNON", "LIGHTOFMINE"
+]) {
+  assert(grid.scores[phrase] >= 30 && grid.scores[phrase] <= 50, phrase);
+}
+assert(grid.findMatches("TAKE?NME", 30).includes("TAKEONME"));
+console.log("Phrase fill tests passed");
