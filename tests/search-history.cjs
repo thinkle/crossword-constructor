@@ -10,7 +10,17 @@ let receive,
   pauses = 0,
   resumes = 0,
   stops = 0;
+function moduleFromSource(name, imports = {}) {
+  const source = require("fs").readFileSync("src/solver/" + name + ".ts", "utf8");
+  const exports = {};
+  new Function("require", "exports", ts.transpile(source, {target: 7, module: 1}))(x => imports[x], exports);
+  return exports;
+}
+const fillScore = moduleFromSource("fillScore");
+const picker = moduleFromSource("regionPicker", {"./fillScore": fillScore});
 const mocks = {
+  "./solver/regionPicker": picker,
+  "./solver/fillScore": fillScore,
   "./solver": {
     solvePuzzle: (p, r) => {
       receive = r;
@@ -181,7 +191,7 @@ for (const key of ["WordScore", "Word", "AnswerStats", "Solutions"]) {
   await tick();
   assert.equal(document.body.innerHTML, before);
   assert.equal(pauses, pausedBefore);
-  menu.value = "35";
+  menu.value = "2";
   menu.dispatchEvent(new window.Event("change"));
   await tick();
   assert.match(document.body.textContent, /4 solutions/);
@@ -215,5 +225,45 @@ for (const key of ["WordScore", "Word", "AnswerStats", "Solutions"]) {
   await click("Previous");
   assert.equal(rows()[0].cells[0].textContent, "AAT");
   panel.$destroy();
-  console.log("Search history checks passed");
+  puzzle.letters.set([..."??T.??T"]);
+  puzzle.x.set(7);
+  puzzle.acrosses.set([[0,1,2],[4,5,6]].map((indices,index) =>
+    ({indices,index,type:"across",word:"??T"})));
+  mocks["./fillScoring"].fillScoring.set({penalty: 2, hardFloor: 20, themeBonus: 100});
+  await tick();
+  await click("Solve");
+  const words = [[0,1,2],[4,5,6]];
+  const collector = picker.collectRegions(words, [..."??T.??T"], {CAT:0, BAT:35, MAT:30});
+  for (const pair of [["CAT","BAT"],["MAT","CAT"],["BAT","MAT"]])
+    collector.add([...pair.join(".")],pair);
+  receive({status:"complete", count:3, consensus:[], regions:collector.report(),
+    changes: words.map(() => new Map(["CAT","MAT","BAT"].map(w => [w,{count:1,best:65}]))),
+    fills:[{id:1, letters:[..."CAT.BAT"],score:35}]});
+  await tick();
+  await click("Explore regions");
+  const left = document.querySelector('[aria-label="Region 1"]');
+  assert.equal(left.options.length,2); // BAT would repeat on the right.
+  assert.match(document.querySelector("select").textContent,/BAT \/ CAT/);
+  left.value = "MA";
+  left.dispatchEvent(new window.Event("change"));
+  await tick();
+  assert.equal(get(puzzle.autofill).join(""),"MAT.BAT");
+  assert.match(document.body.textContent,/Regional mix \(65 pts\)/);
+  await click("Reset regions");
+  assert.equal(get(puzzle.autofill).join(""),"CAT.BAT");
+  const linked = picker.patches([[0,1,2]], [..."?A?"]);
+  assert.equal(linked.length,2);
+  assert(linked.every(r => r.linked));
+  linked[0].variants = ["C","B","M"];
+  const valid = picker.compatible(linked[0], [..."CAT"], [[0,1,2]],
+    [new Map([["CAT",{}],["BAT",{}],["MAN",{}]])], mocks["./wordlist"].scores,
+    {softFloor:30, penalty:2, themeBonus:100});
+  assert.deepEqual(valid.options.map(o=>o.key),["B","C"]);
+  linked[0].witnesses.set("M", "MAN");
+  const repaired = picker.compatible(linked[0], [..."CAT"], [[0,1,2]],
+    [new Map([["CAT",{}],["BAT",{}],["MAN",{}]])], {...mocks["./wordlist"].scores,MAN:40},
+    {softFloor:30, penalty:2, themeBonus:100}, linked);
+  assert.equal(repaired.swaps.get("M").grid.join(""),"MAN");
+  assert.match(repaired.options.find(o=>o.key==="M").label,/\+ R2/);
+  console.log("Search history and regional preview checks passed");
 })();

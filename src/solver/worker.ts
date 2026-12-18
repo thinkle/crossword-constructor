@@ -1,3 +1,4 @@
+import { collectRegions } from "./regionPicker";
 import { serveRegion, waiting, solveRegions } from "./regions";
 import { clearWordMatchCache } from "./matcher";
 import {getPossibleWords} from './hinter';
@@ -74,6 +75,7 @@ onmessage = function (event) {
     const values: { [word: string]: number } = Object.create(null);
     const {weights} = event.data;
     dictionary.forEach((word, i) => values[word] = wordValue(weights ? weights[i] : scores[word], scoring));
+    const picker = collectRegions(words, letters, values);
     let nodes = 0;
     let nextUpdate = 0;
     report = finished => {
@@ -83,6 +85,7 @@ onmessage = function (event) {
       postMessage({
         status: finished ? "complete" : "progress", nodes, count, changes, consensus,
         letters: count ? undefined : preview,
+        regions: picker.report(),
         fills: changed ? best : undefined
       });
       for (const slot of changes) slot.clear();
@@ -101,6 +104,7 @@ onmessage = function (event) {
         used.add(answer);
         score += values[answer];
       }
+      picker.add(grid, answers);
       count++;
       if (!consensus) consensus = grid.slice();
       else for (let i = 0; i < grid.length; i++) {

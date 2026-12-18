@@ -6,9 +6,14 @@
   import { scoredList } from "./customWordlistStore";
   import { fillScoring } from "./fillScoring";
 
+  import { scores } from "./wordlist";
+  import { wordValue } from "./solver/fillScore";
+  import { compatible, named, read } from "./solver/regionPicker";
+  import type { Region } from "./solver/regionPicker";
   import AnswerStats from "./AnswerStats.svelte";
   import { tick } from "svelte";
   export let exhaustive = false;
+  export let highlighted: number[] = [];
   export let consensus: string[] = [];
   export let puzzle: PuzzleContext;
   const { answerStats, wordMatches, letters, autofill, x, y, scoreCutoff, acrosses, downs, currentCell, numbers } = puzzle;
@@ -30,6 +35,7 @@
   function session(board: string[], settings: string) {
     return {
       board: board.slice(), settings, groups: new Map<number, Fill[]>(),
+      regions: [] as Region[], mixed: false,
       retained: 0, pinned: false, selected: null as number | null, index: 0,
       count: 0, nodes: 0, status: "", paused: false, exhaustive: false,
       consensus: [] as string[], preview: [] as string[],
@@ -166,6 +172,7 @@
           mergeStats(pending.changes, result.changes);
           result.changes = pending.changes;
           result.fills ??= pending.fills;
+          result.regions ??= pending.regions;
         }
         pending = result;
         return;
@@ -194,6 +201,7 @@
       finish(state, "Search failed");
       return;
     }
+    if (result.regions) state.regions = result.regions;
     state.nodes = result.nodes;
     state.exhaustive = result.status === "complete";
     state.consensus = result.count > 1 || (result.count && state.exhaustive) ? result.consensus : [];
@@ -227,6 +235,7 @@
   // Native selects can close without a change or blur (Escape, same choice).
   // Check :open only during interaction, including after the last worker report.
   let menu: HTMLSelectElement;
+  let regionPanel: HTMLDivElement;
   let interacting = false;
   let pending: any;
   let menuError = false;
@@ -234,7 +243,7 @@
   const supportsOpen = typeof CSS !== "undefined" && CSS.supports("selector(select:open)");
 
   function menuOpen() {
-    return supportsOpen ? !!menu?.matches(":open") : interacting;
+    return supportsOpen ? !!(menu?.matches(":open") || regionPanel?.querySelector("select:open")) : interacting;
   }
 
   function watchMenu() {
@@ -253,7 +262,9 @@
 
   function chooseFill() {
     // Pin the user's choice before a newer top 100 can evict it.
-    preview(menu.value === "" ? null : Number(menu.value));
+    const fill = whole.find(item => String(item.id) === menu.value);
+    if (fill) preview(fill.score, groups.get(fill.score).indexOf(fill));
+    else preview(null);
     closeMenu();
   }
 
@@ -277,9 +288,37 @@
       if (!old.length) active.groups.delete(active.selected);
       active.pinned = false;
     }
+    active.mixed = false;
     active.selected = score;
     active.index = position;
     active.preview = score === null ? [] : active.groups.get(score)[active.index].letters;
+  }
+
+  let showRegions = false;
+  let allowLinked = false;
+  $: indices = slots.map(slot => slot.indices);
+  $: openSlots = indices.filter(cells => cells.some(i => $letters[i] === "?"));
+  $: scoring = {...$fillScoring, softFloor: $scoreCutoff};
+  $: whole = totals.flatMap(score => groups.get(score));
+  $: labels = named(whole.map(fill => ({
+    score: fill.score, key: String(fill.id),
+    words: openSlots.map(cells => read(fill.letters, cells))
+  })), scores);
+  $: chosenId = active.mixed ? "mix" : selected === null ? "" : String(tied[index].id);
+  $: regional = showRegions && !stale && selected !== null ? active.regions.map(region => ({
+    region, ...compatible(region, active.preview, indices, stats, scores, scoring, allowLinked ? active.regions : [])
+  })) : [];
+  let hovered = -1;
+  let focused = -1;
+  $: if (!regional.length || hidden) { hovered = -1; focused = -1; }
+  $: highlighted = regional[hovered >= 0 ? hovered : focused]?.region.cells ?? [];
+  $: mixedScore = active.mixed ? openSlots.reduce((sum, cells) =>
+    sum + wordValue(scores[read(active.preview, cells)], scoring), 0) : 0;
+
+  function swap(grid: string[]) {
+    active.preview = grid;
+    active.mixed = active.preview.join("") !== groups.get(selected)[index].letters.join("");
+    closeMenu();
   }
 
   function apply() {
@@ -329,21 +368,31 @@
     {/if}
     {#if count}
       <label title="Sum over newly filled answers of each word's score, plus the theme bonus for theme entries, minus the penalty for words below Min word">
-        Fill score
-        <select bind:this={menu} value={selected ?? ""}
+        Whole grid
+        <select bind:this={menu} value={chosenId}
           on:pointerdown={watchMenu} on:keydown={menuKey}
           on:change={chooseFill} on:blur={closeMenu}>
           <option value="">Original grid</option>
-          {#each totals as score (score)}
-            <option value={score}>{score} pts · {groups.get(score).length} {groups.get(score).length === 1 ? "solution" : "solutions"}</option>
+          {#if active.mixed}<option value="mix" disabled>Regional mix ({mixedScore} pts)</option>{/if}
+          {#each labels as option (option.key)}
+            <option value={option.key}>{option.label}</option>
           {/each}
         </select>
       </label>
       {#if selected !== null}
+        {#if active.mixed}
+          <button on:click={() => preview(selected, index)}>Reset regions</button>
+        {:else}
         <button aria-label="Previous fill" disabled={tied.length < 2} on:click={() => preview(selected, (index + tied.length - 1) % tied.length)}>‹</button>
         <span>{index + 1} of {tied.length}</span>
         <button aria-label="Next fill" disabled={tied.length < 2} on:click={() => preview(selected, (index + 1) % tied.length)}>›</button>
+        {/if}
         <button on:click={apply}>Apply fill</button>
+        {#if active.regions.length && !stale}
+          <button aria-expanded={showRegions} on:click={() => showRegions = !showRegions}>
+            {showRegions ? "Hide regions" : "Explore regions"}
+          </button>
+        {/if}
       {/if}
     {/if}
     {#if count || run || exhaustive}
@@ -354,6 +403,30 @@
     <button on:click={() => hidden = true}>Hide results</button>
     {#if !run}
       <button on:click={() => { if (confirm("Discard results for this grid?")) clear(); }}>Clear results</button>
+    {/if}
+    {#if regional.length}
+      <div class="regions" bind:this={regionPanel}>
+        {#if active.regions.some(r => r.linked)}
+          <label class="linked"><input type="checkbox" bind:checked={allowLinked} /> Allow linked changes</label>
+          <small>Linked sections share words, so scores overlap. {allowLinked ? "+ R2 means region 2 will also change." : "Only swaps that leave other sections unchanged are shown."}</small>
+        {:else}
+          <small>Preview compatible swaps from up to 50 saved fills per section.</small>
+        {/if}
+        {#each regional as item, i}
+          <label class:focusRegion={item.region.cells.includes(cell)}>
+            R{i + 1} · Row {Math.floor(item.region.cells[0] / $x) + 1}, col {item.region.cells[0] % $x + 1}{item.region.linked ? " · linked" : ""}
+            <select aria-label="Region {i + 1}"
+              on:mouseenter={() => hovered = i} on:mouseleave={() => hovered = -1}
+              on:focus={() => focused = i} value={item.current} disabled={item.options.length < 2}
+              on:pointerdown={watchMenu} on:keydown={menuKey} on:blur={() => { focused = -1; closeMenu(); }}
+              on:change={event => swap(item.swaps.get(event.currentTarget.value).grid)}>
+              {#each item.options as option (option.key)}
+                <option value={option.key}>{option.label}</option>
+              {/each}
+            </select>
+          </label>
+        {/each}
+      </div>
     {/if}
     {#if expanded && (count || run || exhaustive)}
       <section>
@@ -385,6 +458,12 @@
 {/if}
 
 <style>
+  .regions { display: flex; flex-wrap: wrap; gap: .5em; width: 100%; }
+  .regions small { flex-basis: 100%; }
+  .regions label { display: grid; gap: .2em; padding: .3em; font-size: .9em; min-width: 0; }
+  .regions .linked { display: flex; align-items: center; }
+  .focusRegion { background: #fff9b0; border-radius: .4em; }
+  select { max-width: min(28em, 80vw); }
   strong { border-bottom: 3px dashed #c47a00; }
   strong.forced { border-bottom: 3px solid #16835c; }
   section { flex-basis: 100%; min-width: 0; }

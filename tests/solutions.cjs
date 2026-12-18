@@ -32,6 +32,7 @@ function search(letters, across, down, scores, filters = []) {
   assert.equal(done.status, "complete");
   done.stats = [...across, ...down].map(() => new Map());
   let fills = [];
+  let regions = [];
   for (const update of messages) {
     update.changes.forEach((changes, i) => {
       for (const [answer, delta] of changes) {
@@ -44,6 +45,7 @@ function search(letters, across, down, scores, filters = []) {
       assert.equal(total, update.count);
     });
     if (update.count) assert(!update.letters);
+    if (update.regions) regions = update.regions;
     if (update.fills) fills = update.fills;
     assert.equal(fills.length, Math.min(update.count, 100));
   }
@@ -52,6 +54,7 @@ function search(letters, across, down, scores, filters = []) {
   assert(messages.length <= 3 + Math.floor((clock - start) / 200));
   messages.splice(0, messages.length, ...fills);
   assert.equal(new Set(messages.map(m => m.letters.join(""))).size, messages.length);
+  done.regions = regions;
   return done;
 }
 
@@ -76,6 +79,19 @@ assert.equal(search("??T", [[0,1,2]], [], many).count, 120);
 assert.equal(messages.length, 100);
 const large = search("??T.??T", [[0,1,2],[4,5,6]], [], many);
 assert.equal(large.count, 120 * 119);
+assert.equal(large.regions.length, 2);
+for (const region of large.regions) {
+  assert.equal(new Set(region.variants).size, 50);
+  assert.equal(region.witnesses.size, 0);
+}
+assert.equal(crossed.regions.length, 2);
+for (const region of crossed.regions) {
+  assert(region.linked);
+  for (const variant of region.variants) {
+    const grid = region.witnesses.get(variant);
+    assert.equal(region.cells.map(i => grid[i]).join(""), variant);
+  }
+}
 assert.deepEqual(large.consensus, ["", "", "T", ".", "", "", "T"]);
 for (const slot of large.stats) {
   assert.equal(slot.size, 120);
