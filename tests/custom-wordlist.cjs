@@ -129,12 +129,15 @@ function solverModule(name, dependencies = {}) {
   );
   return exports;
 }
-const solver = solverModule("constraintSolver", {"./matcher": solverModule("matcher"), "./fillScore": solverModule("fillScore")});
+const bitsets = solverModule("bitsets", {"./support": solverModule("support")});
+const solver = solverModule("constraintSolver", {"./bitsets": bitsets, "./fillScore": solverModule("fillScore")});
 for (const [score, expected] of [[50, "C"], [51, "B"], [60, "B"]]) {
   const scores = {CAD: 50, CAT: 50, BAD: score, BAT: 30};
-  const search = solver.solveForConstraint([[0,1,2], [0,3,4]], "?ADAT".split(""), Object.keys(scores), scores);
+  const slots = [[0,1,2], [0,3,4]], grid = "?ADAT".split("");
+  const indexes = solver.buildIndexes(slots, grid, Object.keys(scores), []);
+  const search = solver.searchRegion(slots, grid, indexes, scores, 0, 1, () => {});
   let result;
-  do { result = search.next(); } while (!result.done);
+  do { result = search.next(); } while (!result.done && !result.value);
   assert.strictEqual(result.value[0], expected);
 }
 console.log("Theme priority tests passed");
@@ -228,3 +231,10 @@ for (const phrase of [
 assert.strictEqual(grid.scores.TYPETWOFUN, 50);
 assert(grid.findMatches("TYPE???FUN", 50).includes("TYPETWOFUN"));
 console.log("Outdoor, sports and conversational fill tests passed");
+
+for (const [word, score] of Object.entries({
+  MIDRIFF: 40, BODYPIERCING: 40, MIDON: 20, MIDOFF: 20, LINGKO: 10, OILNUT: 15, TSCOPE: 10, DEWWORM: 20,
+  SOUPFIN: 15, BOWWOOD: 15, DRYUNIT: 15, GEEGEE: 25, BODYPAD: 30, BUYFOOD: 25,
+  COOKUP: 45, POPFLY: 45, BANGOUT: 45, BETAWAVE: 45, CARDSHARK: 45, FOULBALL: 45,
+})) assert.strictEqual(grid.scores[word], score, word);
+console.log("WordNet phrase score tests passed");

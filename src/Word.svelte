@@ -1,43 +1,51 @@
 <script type="ts">
   import WordScore from "./WordScore.svelte";
 
-  import { getPossible } from "./solver";
-  import type { Word } from "./puzzleStore";
-  import { tick, onDestroy, getContext } from "svelte";
+  import type { PuzzleContext, Word } from "./puzzleStore";
+  import { getContext } from "svelte";
+  import { scores } from "./wordlist";
   export let playMode;
-  import { words, scores } from "./findMatches";
-
   export let word: Word;
-  let needsMatch = false;
-  let isWord = false;
-  let forceShow = false;
-  let lastWord;
-  let { matches, clues, currentCell, possibleLetters, wordMatches } =
-    getContext("puzzleContext");
-  let myMatches = [];
+  const { matches, clues, currentCell, wordMatches, answerStats, acrosses, autofill, updateMatches } =
+    getContext<PuzzleContext>("puzzleContext");
 
-  $: myMatches = $matches[word.word];
-  $: if ($wordMatches[word.type][word.index]?.length) {
-    myMatches = $wordMatches[word.type][word.index];
+  const size = 6;
+  let mode: "auto" | "fills" | "matches" | "closed" = "auto";
+  let page = 0;
+  let query = "";
+  function show(next: typeof mode) {
+    mode = next;
+    page = 0;
+    query = "";
   }
-  $: if (word.word != lastWord) {
-    forceShow = false;
-    lastWord = word.word;
+  let previous = "";
+  $: identity = [word.type, word.index, word.word].join("/");
+  $: if (identity !== previous) {
+    previous = identity;
+    show("auto");
   }
+  $: nearby = word.indices.includes($currentCell?.index);
+  $: needsMatch = word.word.includes("?");
+  $: isWord = scores[word.word] !== undefined;
+  $: myMatches = $wordMatches[word.type][word.index] ?? $matches[word.word];
+  $: found = $answerStats[word.index + (word.type === "down" ? $acrosses.length : 0)];
+  $: current = word.indices.map(i => $autofill[i]).join("");
+  $: visible = mode === "matches" && !myMatches?.length && found?.size ? "fills"
+    : mode !== "auto" ? mode
+    : found?.size ? (nearby ? "fills" : "closed")
+    : myMatches?.length && myMatches.length < 5 ? "matches" : "closed";
 
-  $: needsMatch = word.word.indexOf("?") > -1;
-
-  $: isWord = !needsMatch && words.indexOf(word.word) > -1;
-
-  /* let matcher = new RegExp(".*");
-
-  $: matcher = new RegExp(
-    "^" +
-      word.indices
-        .map((i) => "[" + getPossible($possibleLetters[i]).join("") + "]")
-        .join("") +
-      "$"
-  ); */
+  // Materialize only open lists. Solver answers can be below Update's cutoff.
+  function inFills(entries: Map<string, unknown>, preview: string) {
+    const list = Array.from(entries?.keys() ?? []);
+    if (entries?.has(preview)) return [preview, ...list.filter(w => w !== preview)];
+    return list;
+  }
+  $: answers = visible === "fills" ? inFills(found, current)
+    : visible === "matches" ? myMatches ?? [] : [];
+  $: if (answers.length <= size && query) query = "";
+  $: filtered = query ? answers.filter(answer => answer.includes(query.trim().toUpperCase())) : answers;
+  $: if (page && page * size >= filtered.length) page = 0;
 </script>
 
 <span
@@ -59,18 +67,40 @@
       {/if}
     </span>
     {#if needsMatch}
-      <button on:click={() => (forceShow = !forceShow)}
-        >{myMatches?.length} matches</button
-      >
-      {#if myMatches?.length < 5 || forceShow}
+      {#if found?.size}
+        <button aria-expanded={visible === "fills"}
+          on:click={() => show(visible === "fills" ? "closed" : "fills")}>
+          {found.size.toLocaleString()} {found.size === 1 ? "answer" : "answers"} in fills
+        </button>
+      {/if}
+      {#if myMatches === undefined}
+        <button on:click={() => { show("matches"); updateMatches(); }}>Update matches</button>
+      {:else}
+        <button aria-expanded={visible === "matches"} disabled={!myMatches.length}
+          on:click={() => show(visible === "matches" ? "closed" : "matches")}>
+          {myMatches.length.toLocaleString()} {myMatches.length === 1 ? "match" : "matches"}
+        </button>
+      {/if}
+      {#if answers.length}
+        {#if answers.length > size}
+          <span class="controls">
+            <input aria-label="Filter {word.type} {word.word}" placeholder="Filter" bind:value={query} on:input={() => page = 0} />
+            <button aria-label="Previous answers" disabled={!page} on:click={() => page--}>‹</button>
+            {filtered.length ? page + 1 : 0}/{Math.ceil(filtered.length / size)}
+            <button aria-label="Next answers" disabled={(page+1)*size >= filtered.length} on:click={() => page++}>›</button>
+          </span>
+        {/if}
         <ul>
-          {#each myMatches || [] as match}
-            <li>
-              {match}
+          {#each filtered.slice(page * size, (page+1) * size) as match (match)}
+            <li class:preview={match === current}>
+              {#if found?.has(match)}<strong>{match}</strong>{:else}{match}{/if}
               <WordScore word={match} />
+              {#if found?.has(match)}
+                <small>{found.get(match).count.toLocaleString()} {found.get(match).count === 1 ? "fill" : "fills"} · Best grid {found.get(match).best}</small>
+              {/if}
             </li>
           {:else}
-            No matches
+            <li>No matching answers</li>
           {/each}
         </ul>
       {/if}
@@ -85,6 +115,13 @@
 </span>
 
 <style>
+  ul { padding: 0; margin: .25em 0 .5em 1em; list-style: none; }
+  li { padding: .12em .3em; }
+  li.preview { background: #eee7fc; box-shadow: inset 3px 0 #684399; }
+  small { color: #514160; font: .9em sans-serif; }
+  .controls { display: flex; align-items: center; gap: .2em; margin-left: 1em; }
+  input { min-width: 0; width: 7em; margin: 0; }
+  button[aria-expanded="true"] { text-decoration: underline; }
   .neighborhood {
     background-color: #ffc;
   }

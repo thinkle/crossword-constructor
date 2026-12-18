@@ -1,4 +1,5 @@
-import { solveRegions } from "./regions";
+import { collectRegions } from "./regionPicker";
+import { serveRegion, waiting, solveRegions } from "./regions";
 import { clearWordMatchCache } from "./matcher";
 import {getPossibleWords} from './hinter';
 import { wordValue } from "./fillScore";
@@ -22,12 +23,14 @@ function step() {
   scheduled = false;
   if (paused || !search) return;
   const until = Date.now() + SLICE_MS;
+  let idle = 0;
   while (Date.now() < until) {
     if (search.next().done) {
       search = null;
       report(true);
       return;
     }
+    if (waiting && ++idle >= 32) break;
   }
   report(false);
   schedule();
@@ -35,6 +38,7 @@ function step() {
 
 onmessage = function (event) {
   let { mode, acrosses, downs, letters, dictionary, scores, scoring, filters } = event.data;
+  if (mode === "region") return serveRegion(event.data);
   if (mode == "pause") {
     paused = true;
     if (search) report(false);
@@ -69,7 +73,9 @@ onmessage = function (event) {
     // Rank letters and total fills by adjusted value, so theme entries pull
     // the search toward them and penalized fill is tried last.
     const values: { [word: string]: number } = Object.create(null);
-    for (const word of dictionary) values[word] = wordValue(scores[word], scoring);
+    const {weights} = event.data;
+    dictionary.forEach((word, i) => values[word] = wordValue(weights ? weights[i] : scores[word], scoring));
+    const picker = collectRegions(words, letters, values);
     let nodes = 0;
     let nextUpdate = 0;
     report = finished => {
@@ -79,6 +85,7 @@ onmessage = function (event) {
       postMessage({
         status: finished ? "complete" : "progress", nodes, count, changes, consensus,
         letters: count ? undefined : preview,
+        regions: picker.report(),
         fills: changed ? best : undefined
       });
       for (const slot of changes) slot.clear();
@@ -97,6 +104,7 @@ onmessage = function (event) {
         used.add(answer);
         score += values[answer];
       }
+      picker.add(grid, answers);
       count++;
       if (!consensus) consensus = grid.slice();
       else for (let i = 0; i < grid.length; i++) {
@@ -122,7 +130,7 @@ onmessage = function (event) {
     }, grid => {
       nodes++;
       if (!count) preview = grid;
-    }, scoring.softFloor);
+    }, scoring.softFloor, event.data.wasm, event.data.parallel, n => nodes += n);
     schedule();
   } else {
     const possible = getPossibleWords(letters, acrosses, downs, dictionary, filters);

@@ -28,7 +28,7 @@ def candidates(topics, minimum, limit):
             if entry != lemma.upper():
                 # Component frequencies cannot establish a phrase's popularity.
                 if topics:
-                    found[entry] = (phrase, 45)
+                    found[entry] = (phrase, 25)
                 continue
             z = zipf_frequency(lemma, 'en')
             if z >= minimum and entry not in found:

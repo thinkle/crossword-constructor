@@ -98,6 +98,7 @@
 
   let exhaustive = false;
   let consensus: string[] = [];
+  let highlighted: number[] = [];
   let locallySetCell = -1;
   $: if ($currentCell && $currentCell.index != locallySetCell) {
     moveRight($currentCell.index, 0);
@@ -439,7 +440,7 @@
       <input type="checkbox" bind:checked={mirrorMode} />Mirror mode
       <input type="checkbox" bind:checked={leftRightSymmetryMode} />Left/Right
       <button on:click={p.updateMatches}>Update</button>
-      <Solutions puzzle={p} bind:consensus bind:exhaustive />
+      <Solutions puzzle={p} bind:consensus bind:exhaustive bind:highlighted />
       <span title="Words scoring at least this are good fill and are shown as hints">
         Min word:
         <input class="score-setting" bind:value={$scoreCutoff} type="number" min="0" />
@@ -536,6 +537,7 @@
                     title={consensus[p.idx(rn, cn)] && $letters[p.idx(rn, cn)] === "?"
                       ? (exhaustive ? "Required in every fill: " : "Same so far, still unproven: ") + consensus[p.idx(rn, cn)]
                       : undefined}
+                    class:regionPreview={highlighted.includes(p.idx(rn, cn))}
                     class:forced={exhaustive && consensus[p.idx(rn, cn)] && $letters[p.idx(rn, cn)] === "?"}
                     class:agreed={consensus[p.idx(rn, cn)] && $letters[p.idx(rn, cn)] === "?"}
                     class:missing={$letters[p.idx(rn, cn)] == "?"}
@@ -670,6 +672,7 @@
     background-color: #ffff00;
     font-weight: bold;
   }
+  input.square.regionPreview { background-color: #dcd1ff; }
   input.missing {
     color: #ddd;
   }

@@ -9,21 +9,21 @@
   let currentWords: Word[] = [];
   let neighborhoodWords: Word[] = [];
 
-  function getNeighborhood() {
-    if (!$currentCell) {
+  function getNeighborhood(cell, across, down) {
+    if (!cell) {
       currentWords = [];
       neighborhoodWords = [];
     } else {
-      let words = [...$acrosses, ...$downs];
+      let words = [...across, ...down];
       currentWords = words.filter(
-        (w) => w.indices.indexOf($currentCell.index) > -1
+        (w) => w.indices.indexOf(cell.index) > -1
       );
       let currentIndices: number[] = [];
       currentWords.forEach(
         (w) => (currentIndices = [...currentIndices, ...w.indices])
       );
       currentWords.sort(
-        (a, b) => (a.type == $currentCell.direction && -1) || 1
+        (a, b) => (a.type == cell.direction && -1) || 1
       );
       currentWords = currentWords;
       neighborhoodWords = words.filter((w) => {
@@ -39,7 +39,7 @@
       neighborhoodWords.sort((a: Word, b: Word) => {
         if (a.type == b.type) {
           return 0;
-        } else if ($currentCell.direction == a.type) {
+        } else if (cell.direction == a.type) {
           return 1;
         } else {
           return -1;
@@ -48,7 +48,7 @@
       neighborhoodWords = neighborhoodWords;
     }
   }
-  $: getNeighborhood($currentCell);
+  $: getNeighborhood($currentCell, $acrosses, $downs);
   let showCurrent = true;
 </script>
 

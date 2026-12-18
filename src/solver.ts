@@ -36,16 +36,19 @@ export function solvePuzzle(ps: PuzzleContext, receive: (data: any) => void) {
   const cutoff = Math.min(hardFloor, softFloor);
   worker.onmessage = event => receive(event.data);
   worker.onerror = () => receive({ status: "error" });
+  const acrosses = get(ps.acrosses), downs = get(ps.downs);
+  const lengths = new Set([...acrosses, ...downs].map(w => w.indices.length));
+  const dictionary = words.filter(w => lengths.has(w.length) && scores[w] >= cutoff);
+  const weights = Float64Array.from(dictionary, w => scores[w]);
   worker.postMessage({
     mode: "solve",
-    acrosses: get(ps.acrosses),
-    downs: get(ps.downs),
+    acrosses, downs,
     letters: get(ps.letters),
-    dictionary: words.filter(w => scores[w] >= cutoff),
-    scores,
+    dictionary, weights,
+    parallel: navigator.hardwareConcurrency >= 2,
     scoring: { themeBonus, softFloor, hardFloor: cutoff, penalty },
     filters: get(filters),
-  });
+  }, [weights.buffer]);
   return {
     pause: () => worker.postMessage({ mode: "pause" }),
     resume: () => worker.postMessage({ mode: "resume" }),

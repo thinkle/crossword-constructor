@@ -11715,8 +11715,8 @@ AZYGOS;10
 AZZ;18
 baseball card;45
 baseball glove;45
-batting glove;45
-batting helmet;45
+batting glove;40
+batting helmet;40
 batting order;45
 B chord;35
 b eight;35
@@ -18520,7 +18520,7 @@ BODYPAINT;33
 BODYPAINTING;22
 BODYPART;45
 BODYPARTS;25
-BODYPIERCING;37
+BODYPIERCING;40
 BODYPOLITIC;38
 BODYS;35
 BODYSCRUB;31
@@ -37271,7 +37271,7 @@ d eight;35
 demolition;36
 diplomacy;37
 distortion;36
-draw play;45
+draw play;40
 drop back;45
 d seven;35
 D student;45
@@ -53213,12 +53213,12 @@ EZR;31
 EZRA;30
 EZRAPOUND;43
 EZRAS;35
-farm club;45
+farm club;40
 fascist;38
 fasting;36
 F chord;35
 f eight;35
-field general;45
+field general;35
 follower;36
 f one;25
 football helmet;45
@@ -97443,7 +97443,7 @@ MIDPOINT;29
 MIDRANGE;29
 MIDRIB;42
 MIDRIBS;42
-MIDRIFF;32
+MIDRIFF;40
 MIDRIFFS;32
 MIDRISE;25
 MIDS;25
@@ -107263,7 +107263,7 @@ OEUF;40
 OEUFS;40
 OEUVRE;47
 OEUVRES;47
-off-speed pitch;45
+off-speed pitch;40
 of one mind;45
 of the past;45
 OF;37
@@ -113435,7 +113435,7 @@ PASOLINI;35
 PASOS;35
 PASQUARELLI;37
 PASQUINADE;32
-passing game;45
+passing game;40
 pass the bar;45
 pass the buck;45
 pass the torch;45
@@ -133577,7 +133577,7 @@ SAFARISUIT;32
 SAFARISUITS;33
 safe space;45
 safe spaces;45
-safety blitz;45
+safety blitz;35
 safe word;45
 safe words;45
 SAFE;40
@@ -140606,7 +140606,7 @@ SIGMOIDAL;18
 SIGMOIDOSCOPY;25
 SIGMUND;31
 SIGMUNDFREUD;42
-signal caller;45
+signal caller;40
 sign away;45
 SIGN;40
 SIGNA;22
@@ -174359,7 +174359,7 @@ XYZ;49
 XYZAFFAIR;37
 XYZZY;13
 XZIBIT;27
-yard marker;45
+yard marker;40
 y axes;35
 y axis;35
 Y;20
@@ -175990,355 +175990,355 @@ ZZZ;44
 zzz;25
 ZZZQUIL;29
 ablative case;25
-accessory fruit;45
+accessory fruit;15
 acorn barnacle;32
 across the country;45
 across the nation;45
-action painting;45
+action painting;35
 advice and consent;45
 advisory board;45
 against the wind;45
-aggregate fruit;45
+aggregate fruit;15
 ahead of the game;45
 aioli sauce;25
-airplane mechanics;45
+airplane mechanics;30
 alcoholic beverage;45
-alcoholic drink;45
+alcoholic drink;40
 ale drinker;38
 allemande sauce;25
-all-embracing;45
-almond moth;45
+all-embracing;40
+almond moth;15
 alms dish;32
 alms tray;32
 alpha-linolenic acid;25
-alpha rhythm;45
+alpha rhythm;25
 also known as;45
-altar wine;45
+altar wine;40
 amebic dysentery;25
 amen cadence;38
 a million times;45
 ammonium carbonate;38
 amoebic dysentery;25
-amusement arcade;45
+amusement arcade;40
 anadama bread;40
 anatomical reference;38
 anchovy pear;32
 anchovy pear tree;32
 anchovy pizza;32
 anchovy sauce;32
-angel cake;45
+angel cake;35
 anise seed;32
 anseriform bird;25
 antiarrhythmic drug;25
-apache dance;45
-apache devil dance;45
-appeal board;45
-appeals board;45
+apache dance;25
+apache devil dance;15
+appeal board;30
+appeals board;30
 apple dumpling;32
-apple nut;45
+apple nut;15
 apricot bar;32
 apricot sauce;32
 apricot tree;32
-aquatic bird;45
-arctic moss;45
+aquatic bird;25
+arctic moss;15
 arenaceous rock;25
-arena theater;45
+arena theater;30
 argillaceous rock;25
-arm guard;45
-arm pad;45
+arm guard;30
+arm pad;30
 artificial additive;38
-artistic style;45
+artistic style;30
 as a formality;38
-as a group;45
+as a group;35
 as if by magic;45
 as luck would have it;45
 as much as possible;45
-at a lower place;45
-at a low price;45
-at an equal rate;45
-at any expense;45
+at a lower place;25
+at a low price;30
+at an equal rate;25
+at any expense;25
 ataxic aphasia;25
 at close range;45
-at first hand;45
-athletic competition;45
-athletic contest;45
-athletic field;45
-athletic game;45
-athletic wear;45
-atomic cocktail;45
-at that place;45
-at the best;45
-at the worst;45
-auction bridge;45
-auction pitch;45
-audio compact disc;45
-auto mechanics;45
-automobile driver;45
+at first hand;40
+athletic competition;30
+athletic contest;35
+athletic field;35
+athletic game;25
+athletic wear;40
+atomic cocktail;15
+at that place;25
+at the best;30
+at the worst;35
+auction bridge;30
+auction pitch;20
+audio compact disc;15
+auto mechanics;40
+automobile driver;25
 autophytic plant;25
 autotrophic organism;25
-autumn pumpkin;45
-auxiliary engine;45
+autumn pumpkin;20
+auxiliary engine;30
 babassu palm;25
 baby grand piano;45
-back judge;45
-backward and forward;45
-bacterial plaque;45
+back judge;30
+backward and forward;35
+bacterial plaque;30
 badger dog;38
 badminton equipment;38
 baffle board;32
 bain-marie;38
 baking chocolate;45
-baking hot;45
+baking hot;40
 baking powder;45
 baking-powder biscuit;38
-baking tray;45
+baking tray;40
 ballad maker;38
 ball-hawking;38
 ball nettle;32
 ball nightshade;32
 ballroom dance;45
-ballroom music;45
+ballroom music;35
 balsam apple;32
 balsam herb;32
 balsam pear;32
-banana passion fruit;45
+banana passion fruit;15
 bang out;45
-banking game;45
-banquet song;45
-barbados cherry;45
+banking game;25
+banquet song;15
+barbados cherry;15
 barbecued spareribs;25
 barbecued wing;25
 barbecue sauce;45
 bar billiards;32
 baritone horn;32
-bar line;45
-barrel knot;45
+bar line;35
+barrel knot;20
 barrow-boy;38
-baseball clinic;45
-baseball club;45
-baseball coach;45
-baseball equipment;45
-baseball league;45
-baseball manager;45
+baseball clinic;30
+baseball club;40
+baseball coach;35
+baseball equipment;30
+baseball league;40
+baseball manager;40
 baseball mitt;38
-baseball play;45
-baseball score;45
-baseball swing;45
+baseball play;25
+baseball score;30
+baseball swing;40
 baseball team;45
 basketball backboard;32
-basketball clinic;45
-basketball coach;45
-basketball equipment;45
-basketball game;45
+basketball clinic;30
+basketball coach;40
+basketball equipment;25
+basketball game;40
 basketball hoop;38
-basketball league;45
-basketball play;45
+basketball league;40
+basketball play;30
 basketball player;45
-basketball score;45
+basketball score;25
 basketball season;45
-basketball shot;45
+basketball shot;30
 basketball team;45
 basket rummy;25
 basting stitch;25
-bathing costume;45
+bathing costume;30
 bathing trunks;38
-batter bread;45
+batter bread;20
 baulk-line;25
-bay laurel;45
+bay laurel;40
 beach pancake;38
-beach plum;45
-beach plum bush;45
-bear down upon;45
+beach plum;40
+beach plum bush;15
+bear down upon;35
 beat a retreat;45
 beat around the bush;45
-beating-reed instrument;45
-be at pains;45
+beating-reed instrument;15
+be at pains;35
 beats per minute;45
-beauty bush;45
-beaver board;45
+beauty bush;15
+beaver board;15
 beer drinker;38
-beer glass;45
-beer maker;45
+beer glass;35
+beer maker;30
 beggar-my-neighbor;38
 beggar-my-neighbour;38
-be intimate;45
-bell apple;45
+be intimate;35
+bell apple;15
 bell magpie;32
-belt down;45
+belt down;30
 benzoate of soda;25
 be on cloud nine;45
 be on the ball;45
 best of all;45
-beta rhythm;45
+beta rhythm;15
 beta wave;45
 betel palm;32
-be with it;45
+be with it;35
 beyond a doubt;45
 beyond a shadow of a doubt;45
-bible leaf;45
+bible leaf;15
 bicarbonate of soda;32
-big-tree plum;45
+big-tree plum;15
 billiard marker;32
 billiard table;32
-billion-dollar grass;45
+billion-dollar grass;15
 binder board;38
-bind off;45
-binge-purge syndrome;45
-binge-vomit syndrome;45
-biological attack;45
+bind off;35
+binge-purge syndrome;20
+binge-vomit syndrome;20
+biological attack;35
 biologic attack;32
 birch beer;45
-bird feed;45
-bird food;45
+bird feed;40
+bird food;40
 birthday card;45
 bitter cassava;32
-bitter orange tree;45
+bitter orange tree;15
 black-and-tan coonhound;25
 black apricot;32
 blackback flounder;25
-blackberry-lily;45
-black bread;45
+blackberry-lily;20
+black bread;40
 black bream;32
 blackcap raspberry;25
-black cherry tree;45
-black elder;45
+black cherry tree;35
+black elder;15
 black elderberry;25
 black haw;38
 black huckleberry;32
 black humor;45
-black humour;45
+black humour;25
 black margate;32
 black marlin;38
 black mulberry;38
 black raspberry;45
 bladder senna;32
-blade apple;45
+blade apple;15
 bleu cheese dressing;32
-blood knot;45
-bloom of youth;45
+blood knot;20
+bloom of youth;40
 blow out of the water;45
 blueback salmon;25
 blueberry root;38
 blue cheese dressing;45
 blue cohosh;25
-blue elder;45
+blue elder;15
 blue elderberry;25
-blue fig;45
+blue fig;15
 blue-fruited;25
-blue pointed;45
-bluff out;45
-board foot;45
-boarding card;45
-board measure;45
+blue pointed;15
+bluff out;25
+board foot;35
+boarding card;35
+board measure;25
 board of appeals;45
 board of education;45
 board of regents;38
 board of selectmen;25
-board rule;45
-boat racing;45
+board rule;15
+boat racing;35
 bobwhite quail;25
 bocce ball;45
 bocci ball;25
 boccie ball;25
 bock beer;32
-body pad;45
+body pad;30
 bolognese pasta sauce;32
 bonito shark;32
-booking clerk;45
+booking clerk;30
 borage family;25
-bore bit;45
+bore bit;35
 boric acid;25
 borscht circuit;25
 borsht belt;25
 borsht circuit;25
 bosie ball;25
-boss-eyed;45
-bottle cork;45
+boss-eyed;25
+bottle cork;35
 bouncing putty;32
 bourguignon sauce;25
 bower actinidia;25
-bowling equipment;45
-bowling score;45
-bowling shoe;45
-bow wood;45
-boxing equipment;45
+bowling equipment;30
+bowling score;35
+bowling shoe;40
+bow wood;15
+boxing equipment;25
 boxing glove;45
 boysenberry bush;25
-brace oneself for;45
+brace oneself for;30
 branchiopod crustacean;25
-brass family;45
-brass instrument;45
+brass family;40
+brass instrument;40
 bread-and-butter issue;45
 bread and butter pickle;38
 breadfruit tree;25
-bread mold;45
-bread sauce;45
-breakfast food;45
-break of serve;45
-bridge hand;45
-bridge partner;45
-bridge player;45
+bread mold;35
+bread sauce;30
+breakfast food;40
+break of serve;40
+bridge hand;40
+bridge partner;40
+bridge player;35
 bristly sarsaparilla;25
 bristly sarsparilla;25
-broadcasting station;45
+broadcasting station;35
 broadcast journalist;45
-broadcast station;45
-broken-field;45
-brown onion sauce;45
-brown snail;45
-brown-tail moth;45
-bubble dance;45
-buck-and-wing;45
+broadcast station;35
+broken-field;30
+brown onion sauce;15
+brown snail;15
+brown-tail moth;15
+bubble dance;20
+buck-and-wing;25
 buckthorn berry;25
 buckthorn family;25
 buffalo gourd;32
-buffalo nut;45
+buffalo nut;15
 bulima nervosa;25
-bulletin board system;45
+bulletin board system;30
 bull nettle;32
 bullock heart;38
-bully off;45
+bully off;15
 bulrush millet;25
 bunco game;25
 bunko game;25
 bunya bunya;25
 burnet bloodwort;25
 bur reed;32
-burst in on;45
+burst in on;30
 bush leaguer;25
 bush nasturtium;25
 bushytail woodrat;25
-butcher board;45
+butcher board;25
 buttercup squash;32
 button mangrove;32
-button tree;45
-buy food;45
+button tree;15
+buy food;25
 by any means;45
-by artificial means;45
+by artificial means;20
 by fits and starts;45
-by right of office;45
-by small degrees;45
-by the day;45
-by the piece;45
+by right of office;25
+by small degrees;30
+by the day;40
+by the piece;30
 by word of mouth;45
-cable system;45
+cable system;35
 cafeteria facility;38
 cafeteria tray;38
 calabur tree;25
 calcium lactate;32
 calc-tufa;25
 calendar method;45
-call-board;45
-caller-out;45
+call-board;25
+caller-out;20
 call the tune;45
 calque formation;25
 cambric tea;25
-camel racing;45
-camera operator;45
-camping area;45
-camping bus;45
-camping ground;45
-camp-made;45
+camel racing;35
+camera operator;40
+camping area;35
+camping bus;30
+camping ground;35
+camp-made;15
 canary whitewood;25
 candied fruit;32
 candlepin bowling;25
@@ -176346,7 +176346,7 @@ candy thermometer;38
 canistel tree;25
 canned food;45
 canned foods;45
-canned hunt;45
+canned hunt;20
 cantaloupe vine;32
 cantaloup vine;25
 cantering rhythm;25
@@ -176357,62 +176357,62 @@ carambola tree;25
 caramelized sugar;32
 caraway seed bread;25
 carbonnade flamande;25
-card-house;45
-cardiac rhythm;45
-card-playing;45
+card-house;25
+cardiac rhythm;35
+card-playing;30
 card shark;45
 card sharper;38
 card table;45
-care a hang;45
+care a hang;25
 carissa plum;25
 carob powder;25
-carry-the can;45
-carry to term;45
+carry-the can;25
+carry to term;40
 casemaking clothes moth;25
-cash equivalent;45
+cash equivalent;30
 cassava starch;32
 cassia bark;32
-cat and rat;45
+cat and rat;25
 catch a glimpse;45
 catch up with;45
 cattail millet;25
 cattley guava;25
-cause to be perceived;45
-cause to sleep;45
+cause to be perceived;15
+cause to sleep;15
 celery cabbage;38
 cellulose triacetate;25
-centre stage;45
-cereal grass;45
+centre stage;25
+cereal grass;20
 ceremonial dance;38
 certificate of deposit;45
-chain stitch;45
+chain stitch;40
 chairman of the board;45
-chamber orchestra;45
-champagne cup;45
-change by reversal;45
-change-of-pace ball;45
-channel cat;45
+chamber orchestra;40
+champagne cup;15
+change by reversal;30
+change-of-pace ball;30
+channel cat;35
 channel catfish;38
 chardonnay grape;32
 chard plant;32
-charity shot;45
-charity throw;45
-charity toss;45
+charity shot;20
+charity throw;20
+charity toss;20
 chatter mark;38
 check up on;45
-cheese cutter;45
+cheese cutter;35
 cheese fondue;32
-cheese press;45
+cheese press;30
 cheese rind;32
-cheese sauce;45
+cheese sauce;40
 cheese souffle;25
 cherimoya tree;25
-cherry apple;45
-cherry crab;45
-cherry plum;45
+cherry apple;30
+cherry crab;15
+cherry plum;20
 chess club;45
-chess opening;45
-chess player;45
+chess opening;40
+chess player;40
 chickasaw plum;25
 chicken cordon bleu;32
 chicken provencale;25
@@ -176420,7 +176420,7 @@ chicken purloo;25
 chicken salad;46
 chief executive officer;45
 chief operating officer;45
-chile pine;45
+chile pine;20
 chinook salmon;32
 chip away at;45
 chisel in;32
@@ -176428,629 +176428,629 @@ choc-ice;32
 chocolate sauce;45
 chocolate syrup;45
 choice morsel;32
-chop shot;45
+chop shot;30
 chop-suey greens;25
 choral ode;38
-chuck up the sponge;45
+chuck up the sponge;20
 chum salmon;32
-church music;45
+church music;40
 cichlid fish;25
 cine-camera;32
 cine-film;32
 cine projector;32
 cinnamon bread;45
 cinnamon bun;45
-cinnamon snail;45
-circuit card;45
+cinnamon snail;15
+circuit card;30
 citrous fruit;25
 claret cup;32
 clarinet section;38
 classifying adjective;32
 clastic rock;25
 cleanup spot;38
-clear liquid diet;45
-clear the throat;45
-cliff-brake;45
+clear liquid diet;40
+clear the throat;35
+cliff-brake;15
 cliff dweller;32
-cliff dwelling;45
+cliff dwelling;35
 cliff penstemon;25
 cling film;38
-clock golf;45
-closet drama;45
-close to the wind;45
+clock golf;15
+closet drama;30
+close to the wind;35
 clove pink;32
 clover-leaf roll;38
-club drug;45
-club-shaped;45
+club drug;40
+club-shaped;30
 clupeid fish;25
 cock-a-leekie;25
-cock of the rock;45
+cock of the rock;25
 cocktail sauce;45
 cocktail shaker;38
-cocktail table;45
+cocktail table;40
 cocky-leeky;25
-cocoa plum;45
+cocoa plum;15
 coco de macao;32
 coco plum;38
 coco plum tree;38
-coffee stall;45
-coffee substitute;45
+coffee stall;25
+coffee substitute;35
 cohune fat;25
 cohune-nut oil;25
 cohune oil;25
 cohune palm;25
-cold stuffed tomato;45
+cold stuffed tomato;15
 collage film;38
 coloratura soprano;25
-color television system;45
-color television tube;45
-color tube;45
-colour television;45
-colour television tube;45
-colour tube;45
-combination salad;45
-comedy ballet;45
-come in for;45
+color television system;20
+color television tube;25
+color tube;25
+colour television;20
+colour television tube;15
+colour tube;20
+combination salad;25
+comedy ballet;25
+come in for;30
 come in handy;45
 come into being;45
 come out of the closet;45
-come to hand;45
+come to hand;25
 come to mind;45
-come to the fore;45
-come up to;45
+come to the fore;40
+come up to;40
 coming attraction;45
-commercial document;45
-commercial instrument;45
-commercial message;45
-committee meeting;45
+commercial document;25
+commercial instrument;25
+commercial message;35
+committee meeting;40
 common barley;38
 common beet;38
 common canary;38
 common chickweed;25
 common cockscomb;25
-common corn salad;45
+common corn salad;15
 common dandelion;32
-common elder;45
-common fig;45
-common fig tree;45
+common elder;15
+common fig;25
+common fig tree;20
 common garden cress;25
-common grape vine;45
+common grape vine;25
 common iguana;32
-common lettuce;45
+common lettuce;20
 common mackerel;38
 common opossum;25
-common or garden;45
-common pea;45
+common or garden;25
+common pea;25
 common purslane;25
-common sage;45
-common salt;45
+common sage;25
+common salt;30
 common spindle tree;38
 common thyme;38
 common valerian;32
 common wood sorrel;32
-communication theory;45
-composition board;45
-computer memory;45
-computer storage;45
-computer user;45
-concert dance;45
+communication theory;35
+composition board;20
+computer memory;40
+computer storage;40
+computer user;35
+concert dance;30
 concerted music;38
 concert-goer;32
-concert piano;45
-consumer goods;45
-consumption weed;45
+concert piano;30
+consumer goods;40
+consumption weed;15
 contact sport;45
 contextual definition;38
-contract under seal;45
+contract under seal;25
 contra danse;25
-control board;45
+control board;30
 convenience store;45
 conversational partner;38
 conversation stopper;38
 cookery book;38
-cooking apple;45
-cooking chocolate;45
-cooking pan;45
-cooking stove;45
+cooking apple;40
+cooking chocolate;40
+cooking pan;30
+cooking stove;35
 cooking utensil;32
 cook up;45
 cool jazz;45
 coquilla nut;25
 corn dab;38
-corn dance;45
+corn dance;20
 corn dodger;38
 cornelian cherry;25
-corn salad;45
+corn salad;30
 corn tash;32
 corrugated board;38
 corrugated cardboard;38
-cotton-seed tree;45
-council board;45
-council chamber;45
-council table;45
-counter tube;45
+cotton-seed tree;20
+council board;20
+council chamber;35
+council table;35
+counter tube;15
 country and western;45
-country-dance;45
-country dancing;45
-coup de theatre;45
-court card;45
-court game;45
-court tennis;45
+country-dance;40
+country dancing;40
+coup de theatre;25
+court card;35
+court game;25
+court tennis;30
 cover song;45
 cowpea plant;25
 crab cocktail;45
-cracked-wheat bread;45
+cracked-wheat bread;30
 craft fair;45
-craft union;45
+craft union;30
 cranberry heath;38
-crap-shooter;45
-crap shooting;45
+crap-shooter;40
+crap shooting;25
 cream-of-tartar tree;32
-create from raw material;45
-create from raw stuff;45
+create from raw material;15
+create from raw stuff;15
 creeping wintergreen;25
 creme anglais;25
 crested penguin;32
-cricket ball;45
-cricket-bat willow;45
-cricket equipment;45
-cricket frog;45
-criminal conversation;45
+cricket ball;35
+cricket-bat willow;15
+cricket equipment;25
+cricket frog;15
+criminal conversation;25
 croquet equipment;32
-cross bit;45
+cross bit;15
 cross-country skiing;45
 cruciferous vegetable;25
-crushed rock;45
+crushed rock;35
 cry out for;45
 crystallized fruit;32
 cucking stool;25
 cuckoo bread;38
 cucumber tree;38
 cucumber vine;38
-culinary art;45
-cultivated crab apple;45
-cultivated rice;45
-cultivated strawberry;45
-cup final;45
-cup tie;45
+culinary art;40
+cultivated crab apple;15
+cultivated rice;20
+cultivated strawberry;20
+cup final;35
+cup tie;30
 curly-coated retriever;32
 curry sauce;45
 custard apple;38
 custard apple tree;38
 cut to ribbons;38
 cyanine dye;25
-daisy cutter;45
+daisy cutter;35
 damper block;32
 damson plum;25
 damson plum tree;25
-dance master;45
+dance master;30
 dance of death;45
-dance orchestra;45
-dance palace;45
+dance orchestra;35
+dance palace;25
 danceroom music;25
-dance school;45
-dancing-master;45
-dancing partner;45
-dancing school;45
+dance school;40
+dancing-master;35
+dancing partner;40
+dancing school;40
 dandelion green;32
 dandle board;25
 dangle-berry;32
 dangling modifier;32
 danse du ventre;25
-dark bread;45
+dark bread;35
 dark comedy;45
 dark-fruited;25
-dart player;45
+dart player;30
 dart thrower;32
-date-nut bread;45
-date plum;45
-dead metaphor;45
-death chair;45
-death chamber;45
-debt instrument;45
-deck tennis;45
-deed of trust;45
+date-nut bread;40
+date plum;20
+dead metaphor;35
+death chair;25
+death chamber;30
+debt instrument;35
+deck tennis;25
+deed of trust;30
 deep-dish pie;45
-deep-fat-fry;45
-defending team;45
-defensive attitude;45
+deep-fat-fry;40
+defending team;35
+defensive attitude;35
 dehydrated food;38
 dehydrated foods;38
 delicatessen food;25
-delta wave;45
+delta wave;40
 demi-glaze;38
 dental plaque;45
-department of music;45
-dependent variable;45
-derivative instrument;45
+department of music;35
+dependent variable;40
+derivative instrument;25
 descriptive adjective;38
-descriptive clause;45
-dessert apple;45
-dessert plate;45
-dessert spoon;45
+descriptive clause;30
+dessert apple;35
+dessert plate;40
+dessert spoon;35
 detective novel;45
-dew worm;45
+dew worm;20
 dialysis machine;38
 diathermy machine;25
-dictionary definition;45
+dictionary definition;40
 digestive system;38
 digital photography;45
 dika bread;25
-dining compartment;45
+dining compartment;30
 dining table;45
 dinner theater;45
-dinner theatre;45
-dip circle;45
-dish aerial;45
+dinner theatre;35
+dip circle;15
+dish aerial;25
 dishcloth gourd;25
 dish rack;45
-dish-shaped;45
+dish-shaped;30
 dishwashing machine;25
-display board;45
-display panel;45
-diving duck;45
+display board;35
+display panel;40
+diving duck;30
 do a job on;45
 documentary film;45
 dog-day cicada;25
-dog racing;45
-dolphin kick;45
+dog racing;35
+dolphin kick;40
 domestic carp;38
-domestic pigeon;45
-donkey engine;45
+domestic pigeon;30
+donkey engine;25
 do the dishes;45
-double bar;45
+double bar;35
 double bassoon;32
 double cream;45
 double dribble;38
 double-magnum;38
-double reed;45
-double-reed instrument;45
-double tongue;45
+double reed;40
+double-reed instrument;25
+double tongue;15
 do well by;45
-down the stairs;45
+down the stairs;35
 downy brome;25
 downy bromegrass;25
 downy cheat;32
 downy chess;32
-drafting board;45
-drafting instrument;45
+drafting board;40
+drafting instrument;25
 drag a bunt;32
 drag through the mud;45
-draining board;45
-drain the cup;45
-dramatic art;45
-dramatic composition;45
-dramatic event;45
+draining board;35
+drain the cup;25
+dramatic art;35
+dramatic composition;25
+dramatic event;35
 dramatic irony;45
-dramatic performance;45
-dramatic play;45
-dramatic production;45
-dramatic work;45
+dramatic performance;35
+dramatic play;30
+dramatic production;35
+dramatic work;30
 draught beer;38
 draw and quarter;45
-drawing pin;45
-dress hat;45
-dress whites;45
-drill rod;45
-drill steel;45
-drink down;45
-drinking chocolate;45
-drinking song;45
-driving iron;45
+drawing pin;30
+dress hat;30
+dress whites;40
+drill rod;25
+drill steel;20
+drink down;25
+drinking chocolate;30
+drinking song;40
+driving iron;30
 drooping brome;25
 drop by the wayside;32
 drop like flies;45
-drug cocktail;45
-dry unit;45
+drug cocktail;40
+dry unit;15
 ducking stool;38
 ducks and drakes;32
 duck sauce;45
 dune cycling;38
-dunk shot;45
+dunk shot;35
 duple time;25
 durian tree;32
 durum wheat;25
-dwarf banana;45
-dwarf elder;45
-dwarf flowering almond;45
+dwarf banana;20
+dwarf elder;15
+dwarf flowering almond;15
 dwarf lycopod;25
 earless seal;25
 earned run average;45
 earthnut pea;25
-eastern cricket frog;45
-eating apple;45
+eastern cricket frog;15
+eating apple;30
 eating utensil;32
 ebony family;38
 echo sounder;25
 edible asparagus;38
-edible banana;45
-edible bean;45
-edible corn;45
-edible fruit;45
+edible banana;25
+edible bean;25
+edible corn;20
+edible fruit;25
 eggplant bush;38
-eight-spot;45
+eight-spot;25
 elderberry bush;25
-electrical cable;45
-electrical work;45
+electrical cable;40
+electrical work;35
 electric mixer;45
-electric organ;45
-electronic instrument;45
-electronic organ;45
+electric organ;40
+electronic instrument;30
+electronic organ;35
 elk nut;38
 embroidery stitch;38
 emery rock;38
 emery stone;38
 enteric fever;25
 entertainment center;45
-entertainment industry;45
+entertainment industry;40
 epidemic cholera;38
 equestrian sport;38
-ethnic music;45
-even a little;45
+ethnic music;30
+even a little;35
 evergreen bittersweet;38
 evergreen blueberry;38
 exclamation point;38
-execution of instrument;45
-exercising weight;45
-exhibition game;45
-exhibition season;45
-exotic belly dancer;45
-expansion slot;45
+execution of instrument;20
+exercising weight;25
+exhibition game;40
+exhibition season;40
+exotic belly dancer;15
+expansion slot;35
 explode a bombshell;38
 exploding cucumber;38
 exponential expression;38
 exponential series;38
-express emotion;45
-express feelings;45
+express emotion;25
+express feelings;30
 expressive aphasia;32
 expressive style;38
-eye dialect;45
-face guard;45
-facial expression;45
-facial gesture;45
-fairness commission;45
+eye dialect;25
+face guard;35
+facial expression;40
+facial gesture;25
+fairness commission;20
 fairy bluebird;32
 fall all over;45
-fall-board;45
+fall-board;25
 fall by the wayside;32
 fall in line;45
-fall over backwards;45
+fall over backwards;35
 fall short of;45
 false dogwood;32
-false fruit;45
-far and near;45
+false fruit;15
+far and near;40
 farce comedy;38
-farm cheese;45
-feather star;45
-feel like a million;45
+farm cheese;20
+feather star;20
+feel like a million;40
 feijoa bush;25
-fencing sword;45
+fencing sword;30
 fetal distress;38
 fete champetre;25
-fictional character;45
+fictional character;40
 fictitious character;38
-field cricket;45
-field game;45
-field glasses;45
-field hockey ball;45
+field cricket;25
+field game;25
+field glasses;35
+field hockey ball;30
 fielding average;38
-field of operations;45
+field of operations;40
 field of view;45
-field pea;45
-field sport;45
-fig moth;45
-figure of merit;45
+field pea;40
+field sport;25
+fig moth;20
+figure of merit;30
 filet de boeuf en croute;25
-film advance;45
-film company;45
-film editing;45
+film advance;30
+film company;35
+film editing;40
 film fern;38
-film industry;45
-film-make;45
-film over;45
-film producer;45
+film industry;40
+film-make;15
+film over;30
+film producer;35
 film projector;38
-film writer;45
+film writer;35
 filmy fern;25
-final period;45
+final period;30
 finger cymbals;32
 fipple flute;25
 fipple pipe;25
-first and last;45
-first period;45
+first and last;35
+first period;40
 first sacker;25
-first stomach;45
-fishing boat;45
-fishing eagle;45
+first stomach;15
+fishing boat;40
+fishing eagle;15
 fishing expedition;45
-fishing gear;45
-fishing licence;45
+fishing gear;40
+fishing licence;25
 fishing license;45
 fishing net;45
-fishing permit;45
-fishing rig;45
+fishing permit;40
+fishing rig;35
 fishing season;45
-fishing smack;45
-fishing vessel;45
-fishing worm;45
+fishing smack;20
+fishing vessel;40
+fishing worm;25
 fish loaf;38
-fish slice;45
-five-hitter;45
-five hundred;45
+fish slice;25
+five-hitter;25
+five hundred;40
 five spice powder;45
-fixed-point part;45
+fixed-point part;20
 flat-coated retriever;32
-flight indicator;45
-flower garden;45
-flower gardening;45
-flowering almond;45
-flowering raspberry;45
+flight indicator;35
+flower garden;40
+flower gardening;30
+flowering almond;15
+flowering raspberry;15
 flutter kick;38
-fly floor;45
-fly gallery;45
-fly in the teeth of;45
+fly floor;20
+fly gallery;25
+fly in the teeth of;25
 foetal distress;32
 folk ballad;38
 folk dance;45
-folk dancing;45
+folk dancing;40
 folk music;45
-follow up on;45
+follow up on;35
 food allergy;45
-food cache;45
-food color;45
+food cache;20
+food color;35
 food coloring;45
-food colour;45
+food colour;20
 food colouring;38
-food company;45
-food cycle;45
-food elevator;45
+food company;30
+food cycle;25
+food elevator;15
 food faddist;25
 food hamper;38
-food manufacturer;45
-food product;45
-food shop;45
-food turner;45
+food manufacturer;30
+food product;30
+food shop;25
+food turner;15
 food waste;45
-football coach;45
-football game;45
-football hero;45
-football league;45
-football official;45
+football coach;40
+football game;40
+football hero;40
+football league;40
+football official;35
 football player;45
-football score;45
+football score;35
 football season;45
 football team;45
-football tee;45
-for a bargain price;45
-for all the world;45
-for any price;45
-for a while;45
-for each one;45
-for each person;45
+football tee;40
+for a bargain price;25
+for all the world;40
+for any price;30
+for a while;40
+for each one;30
+for each person;25
 forehand drive;32
 forehand shot;32
 forehand stroke;32
 for love or money;45
-formal garden;45
+formal garden;35
 for that matter;45
 for the asking;45
 for the first time;45
 for the moment;45
 forward passer;38
-fossil oil;45
-four-card monte;45
-four flush;45
-four-hitter;45
+fossil oil;15
+four-card monte;20
+four flush;25
+four-hitter;30
 fragrant woodsia;25
 fraud in the factum;25
 fraud in the inducement;32
-free-liver;45
-free-reed instrument;45
-free-swimming;45
-free throw lane;45
-free weight;45
-frequency band;45
-fresh food;45
-fresh foods;45
-freshwater bass;45
+free-liver;20
+free-reed instrument;15
+free-swimming;30
+free throw lane;40
+free weight;40
+frequency band;40
+fresh food;40
+fresh foods;35
+freshwater bass;35
 freshwater fish;45
-frog kick;45
-from each one;45
-from pillar to post;45
+frog kick;35
+from each one;15
+from pillar to post;40
 from start to finish;45
 from the heart;45
 from way back;45
-front crawl;45
+front crawl;40
 frozen custard;38
-frozen dessert;45
-frozen foods;45
-frozen metaphor;45
-frozen pudding;45
+frozen dessert;40
+frozen foods;40
+frozen metaphor;25
+frozen pudding;25
 frozen yogurt;45
-fruit bar;45
+fruit bar;40
 fruit bat;45
 fruit compote;25
-fruit crush;45
+fruit crush;30
 fruit custard;38
-fruit drink;45
-fruit-eating;45
+fruit drink;40
+fruit-eating;30
 fruit grower;38
 fruit juice;45
-fruit machine;45
-fruit sugar;45
+fruit machine;20
+fruit sugar;30
 fudge sauce;38
 full gainer;32
-fusion cooking;45
-futures contract;45
+fusion cooking;40
+futures contract;35
 galanty show;25
 gallinaceous bird;25
 gallop rhythm;38
-gambling casino;45
-gambling game;45
-gambling hell;45
-gambling house;45
-game equipment;45
-game license;45
+gambling casino;35
+gambling game;30
+gambling hell;20
+gambling house;35
+game equipment;25
+game license;35
 game of chance;45
-games-mistress;45
-gaming card;45
-gaming house;45
+games-mistress;20
+gaming card;30
+gaming house;30
 gapped scale;25
 garambulla cactus;25
-garbage down;45
+garbage down;15
 garden angelica;38
 garden balm;38
-garden cart;45
+garden cart;35
 garden centipede;32
-garden chair;45
+garden chair;30
 garden cress;25
-garden current;45
-garden egg;45
-garden forget-me-not;45
+garden current;15
+garden egg;15
+garden forget-me-not;20
 garden heliotrope;25
 garden huckleberry;32
-garden lettuce;45
+garden lettuce;25
 garden loosestrife;25
 garden nasturtium;25
 garden orache;25
-garden pea;45
-garden pea plant;45
+garden pea;35
+garden pea plant;20
 garden pepper cress;25
-garden pink;45
-garden plant;45
+garden pink;25
+garden plant;30
 garden rhubarb;32
-garden rocket;45
-garden roller;45
-garden snail;45
+garden rocket;25
+garden roller;25
+garden snail;40
 garden sorrel;32
-garden spider;45
-garden strawberry;45
+garden spider;35
+garden strawberry;15
 garden symphilid;25
 garden trowel;25
-garden truck;45
-garden violet;45
+garden truck;25
+garden violet;25
 garden webworm;25
 garland crab;38
-garlic mustard;45
+garlic mustard;35
 garlic sauce;45
 garter stitch;32
-gas chamber;45
+gas chamber;15
 gas cooker;38
-gasoline bomb;45
+gasoline bomb;35
 gastric mill;38
 gate-crash;45
-gee-gee;45
+gee-gee;25
 geisha girl;32
 gelatin dessert;38
-gender role;45
-gene expression;45
-generic wine;45
+gender role;40
+gene expression;40
+generic wine;20
 genipap fruit;25
-genre painting;45
-geological horizon;45
+genre painting;35
+geological horizon;25
 german pancake;38
-get a line;45
-get a load;45
+get a line;35
+get a load;40
 get along with;45
 get a look;45
 get a noseful;25
@@ -177060,177 +177060,177 @@ get hold of;45
 get in touch;45
 get laid;45
 get on with;45
-get the best;45
-get the goods;45
-get the hang;45
-get the jump;45
+get the best;35
+get the goods;35
+get the hang;30
+get the jump;30
 get to grips;38
-ghost dance;45
+ghost dance;35
 giant granadilla;25
 giant hives;38
-gin and it;45
+gin and it;20
 ginger beer;45
-ginger up;45
-give a hang;45
-give full measure;45
-give it the deep six;45
+ginger up;25
+give a hang;25
+give full measure;35
+give it the deep six;35
 give the axe;45
-give the bounce;45
-give the eye;45
-give the gate;45
-give the glad eye;45
-give the sack;45
-give tongue to;45
-give vent;45
-give voice;45
+give the bounce;30
+give the eye;35
+give the gate;25
+give the glad eye;35
+give the sack;40
+give tongue to;20
+give vent;30
+give voice;40
 glaze over;38
-gluten bread;45
+gluten bread;20
 goal-kick;45
 go a long way;45
 gobble up;32
-go board;45
+go board;35
 god knows how;45
 go down on;45
-go game;45
+go game;30
 goggle box;25
 golf caddie;32
-golf cap;45
-golf-club head;45
-golf equipment;45
-golf game;45
-golf glove;45
-golf hole;45
-golf lesson;45
+golf cap;35
+golf-club head;35
+golf equipment;35
+golf game;40
+golf glove;40
+golf hole;35
+golf lesson;40
 golf links;45
-golf player;45
-golf range;45
-golf shot;45
+golf player;30
+golf range;35
+golf shot;35
 gomuti palm;25
 gooseberry family;32
-goose plum;45
-gospel singing;45
-governing board;45
-graham bread;45
-grain merchant;45
+goose plum;15
+gospel singing;40
+governing board;40
+graham bread;25
+grain merchant;30
 granadilla wood;25
-grass finch;45
-grass pea;45
+grass finch;25
+grass pea;20
 grated cheese;43
-gravity meter;45
+gravity meter;30
 gravy holder;38
 gray mullet;32
-gray skate;45
+gray skate;15
 greaseproof paper;25
 great barracuda;32
-great gray owl;45
-great grey owl;45
+great gray owl;40
+great grey owl;30
 great hall;45
 great millet;32
-green corn;45
-green goods;45
-green groceries;45
+green corn;30
+green goods;25
+green groceries;30
 green mayonnaise;38
-green pea;45
+green pea;35
 green pea soup;45
-green soap;45
-green turtle;45
-green turtle soup;45
+green soap;25
+green turtle;40
+green turtle soup;25
 greyhound racing;38
 grey mullet;32
-grey skate;45
-grind organ;45
+grey skate;15
+grind organ;20
 grind to a halt;45
 grocery store;45
-ground-berry;45
-ground-effect machine;45
+ground-berry;15
+ground-effect machine;15
 groundnut oil;25
 groundnut vine;25
 groundsel bush;25
 groundsel tree;25
 guava bush;32
 guerrilla theater;38
-guide fossil;45
+guide fossil;20
 guinea fowl;38
-guitar player;45
-guitar-shaped;45
+guitar player;40
+guitar-shaped;25
 gutta balata;25
 gymnastic apparatus;32
 gymnastic exercise;32
 gypsum board;32
 gyro horizon;32
-hair seal;45
-half-and-half dressing;45
+hair seal;20
+half-and-half dressing;15
 half gainer;32
-half-seas-over;45
+half-seas-over;25
 half volley;38
-hand and glove;45
-hand cheese;45
+hand and glove;35
+hand cheese;15
 hand-hewn;32
 handle with kid gloves;45
-hand organ;45
+hand organ;20
 hand to mouth;45
-hang by a hair;45
-hard drink;45
-hard sauce;45
-hard wheat;45
+hang by a hair;35
+hard drink;35
+hard sauce;40
+hard wheat;30
 hare and hounds;38
 harpy bat;32
-harvest fly;45
+harvest fly;20
 have a bun in the oven;45
 have a go at it;45
 have a good time;45
 have a look;45
 have in mind;45
-have intercourse;45
-have it away;45
+have intercourse;35
+have it away;25
 have it coming;45
-have it off;45
+have it off;25
 have sex;45
-have the best;45
+have the best;30
 hawksbill turtle;25
 head and shoulders above;45
-heart rhythm;45
-heath pea;45
-heavier-than-air craft;45
+heart rhythm;40
+heath pea;15
+heavier-than-air craft;25
 heavy metal music;45
-hedge garlic;45
+hedge garlic;15
 hedge thorn;38
 hedge trimmer;32
-heels over head;45
+heels over head;25
 hem and haw;38
 hemming-stitch;32
 herbaceous plant;32
 hermit thrush;32
 herring salad;38
 high dudgeon;25
-high-low-jack;45
+high-low-jack;20
 high mallow;25
 hillbilly music;32
-hip boot;45
-hip pad;45
+hip boot;35
+hip pad;30
 hither and thither;32
-hit it up;45
-hitting average;45
-hockey clinic;45
-hockey coach;45
-hockey game;45
-hockey league;45
+hit it up;30
+hitting average;25
+hockey clinic;30
+hockey coach;35
+hockey game;40
+hockey league;35
 hockey player;45
-hockey season;45
-hockey skate;45
-hockey team;45
-hog plum;45
-hog plum bush;45
+hockey season;40
+hockey skate;35
+hockey team;40
+hog plum;15
+hog plum bush;15
 hoisin sauce;42
-hold still for;45
+hold still for;30
 holy of holies;25
-home theatre;45
-honey berry;45
+home theatre;30
+honey berry;30
 honeycomb tripe;32
 hook up with;45
-hop garden;45
-horse grain;45
-horse gram;45
+hop garden;20
+horse grain;15
+horse gram;15
 horse mackerel;38
 horseradish sauce;32
 horsey set;25
@@ -177238,105 +177238,105 @@ horsy set;25
 hot and bothered;45
 hot-fudge sauce;38
 hot jazz;45
-hot pad;45
+hot pad;40
 hot-rock penstemon;25
-hot up;45
-house painting;45
+hot up;25
+house painting;35
 hubbard squash;38
 hula-hula;38
-human right;45
-hunt club;45
-hunting licence;45
+human right;40
+hunt club;35
+hunting licence;25
 hunting license;45
-hunting permit;45
+hunting permit;40
 husk tomato;32
 hyacinth bean;32
 hydroplane racing;25
 ice-cream float;45
-ice-hockey player;45
+ice-hockey player;35
 ice-hockey rink;38
 ice-skating rink;38
 icing the puck;38
 idiomatic expression;25
-idle talk;45
-idle words;45
+idle talk;40
+idle words;35
 ilama tree;25
-ill-chosen;45
-ill-fed;45
+ill-chosen;40
+ill-fed;40
 image orthicon;25
 in a beastly manner;32
-in a broad way;45
+in a broad way;25
 in a heartfelt way;38
-in a higher place;45
+in a higher place;15
 in all probability;45
-in a low voice;45
+in a low voice;35
 in and of itself;45
-in an elaborate way;45
-in a similar way;45
-in both ears;45
-index fossil;45
-indian cherry;45
-indirect expression;45
-indirect request;45
-indoor garden;45
-in due season;45
-industrial union;45
-infectious hepatitis;45
-in fiscal matters;45
-in full action;45
-in great confusion;45
+in an elaborate way;15
+in a similar way;30
+in both ears;25
+index fossil;30
+indian cherry;15
+indirect expression;25
+indirect request;25
+indoor garden;40
+in due season;40
+industrial union;35
+infectious hepatitis;30
+in fiscal matters;15
+in full action;20
+in great confusion;25
 in her own right;45
 in his own right;45
 in its own right;45
-in large quantities;45
-in low spirits;45
-in one case;45
-in one ear;45
-in point of fact;45
-in some manner;45
-in some way;45
-in spite of appearance;45
+in large quantities;40
+in low spirits;40
+in one case;30
+in one ear;35
+in point of fact;40
+in some manner;25
+in some way;35
+in spite of appearance;20
 instrumental music;45
-instrumental role;45
-instrument flying;45
-instrument landing;45
-instrument of execution;45
-instrument of torture;45
+instrumental role;40
+instrument flying;35
+instrument landing;30
+instrument of execution;20
+instrument of torture;25
 interpretative dance;25
 interpretative dancing;25
 interpretive dance;38
 interpretive dancing;38
-in that location;45
-in that respect;45
-in the adjacent house;45
-in the bargain;45
+in that location;20
+in that respect;40
+in the adjacent house;15
+in the bargain;40
 in the beginning;45
 in the lurch;45
 in the meantime;45
-in the midst;45
-in the south;45
-into the bargain;45
+in the midst;40
+in the south;35
+into the bargain;35
 into the wind;45
-in two ways;45
-investment letter;45
+in two ways;35
+investment letter;30
 ionization tube;38
-iron boot;45
-iron collar;45
-iron heel;45
+iron boot;25
+iron collar;25
+iron heel;30
 ironing board;38
-ivory nut;45
+ivory nut;15
 jaboticaba tree;25
-jack-by-the-hedge;45
+jack-by-the-hedge;15
 jackfruit tree;25
 jacking off;32
 jack mackerel;38
 jaggery palm;25
-jazz around;45
+jazz around;25
 jazz festival;45
-jazz group;45
+jazz group;35
 jazz musician;45
-jockey cap;45
-jockey club;45
+jockey cap;35
+jockey club;40
 jook house;25
 jook joint;25
 jug wine;38
@@ -177349,100 +177349,100 @@ just in time;45
 kaffir bread;25
 kaffir corn;25
 kafir corn;25
-kai apple;45
-kangaroo apple;45
+kai apple;15
+kangaroo apple;15
 keep to oneself;45
 kelp greenling;25
 kerosene heater;38
 kerosine heater;25
 ketembilla tree;25
 kettle of fish;45
-keyboard instrument;45
-key fruit;45
+keyboard instrument;35
+key fruit;15
 kilogram calorie;38
-king orange;45
+king orange;15
 king salmon;45
-kiss of peace;45
+kiss of peace;35
 kitchen appliance;38
 kitchen garden;45
-kitchen range;45
-kitchen stove;45
+kitchen range;35
+kitchen stove;40
 kitchen utensil;32
 kitul tree;25
 kiwi-sized;38
 kiwi vine;38
-knife thrust;45
-knit stitch;45
+knife thrust;35
+knit stitch;40
 knitting machine;38
 knitting stitch;38
 knock rummy;25
 know the score;45
 lady-slipper;38
 lake herring;38
-lamp house;45
-lamp housing;45
-lamp shell;45
-landing craft;45
+lamp house;25
+lamp housing;20
+lamp shell;20
+landing craft;40
 landscape architect;45
 landscape gardener;38
-landscape gardening;45
-landscape painting;45
+landscape gardening;40
+landscape painting;40
 lardizabala family;25
-large calorie;45
+large calorie;15
 lark about;38
-last not least;45
+last not least;25
 lateral epicondylitis;25
-launch area;45
+launch area;35
 launching pad;45
-lawn cart;45
+lawn cart;30
 lawn furniture;45
-lawn tool;45
+lawn tool;30
 law of the land;45
 lay hands on;45
 lay on the line;45
 lay waste to;45
-leading tone;45
-lead sheet;45
+leading tone;35
+lead sheet;40
 leaf beet;38
 leafy vegetable;38
 least of all;45
 ledger board;38
-left-handed pitcher;45
-left stage;45
-legal document;45
-legal instrument;45
+left-handed pitcher;40
+left stage;25
+legal document;40
+legal instrument;35
 lemon balm;38
-lemon cheese;45
+lemon cheese;20
 lemon curd;41
 lemon geranium;32
 lemongrass oil;25
-leopard lily;45
+leopard lily;15
 let the cat out of the bag;45
 lexical ambiguity;32
-light bread;45
-lighter-than-air craft;45
+light bread;25
+lighter-than-air craft;25
 light-fingered;38
-light microscope;45
-like an expert;45
-like blue murder;45
+light microscope;35
+like an expert;35
+like blue murder;30
 like the devil;45
 lindy hop;32
 linebacker blitzing;25
-line coach;45
-ling ko;45
-links course;45
+line coach;35
+ling ko;10
+links course;35
 litchi nut;25
 litchi tree;25
-literary argument;45
-little black ant;45
+literary argument;25
+little black ant;35
 littleneck clam;25
-little theater;45
-little theatre;45
+little theater;35
+little theatre;35
 livery company;38
-living granite;45
-living rock;45
+living granite;15
+living rock;30
 loaf of bread;38
-loan translation;45
+loan translation;25
 lobster tart;38
 lobster thermidor;25
 locative role;25
@@ -177450,310 +177450,310 @@ longar palm;25
 longways dance;25
 long whist;25
 look down on;45
-look out on;45
-look out over;45
+look out on;30
+look out over;35
 looseness of the bowels;25
 loquat tree;25
 lose sight of;45
-loud pedal;45
+loud pedal;25
 loufah sponge;25
-love-in-a-mist;45
+love-in-a-mist;25
 love-in-idleness;25
-love lyric;45
+love lyric;35
 love-philter;25
 love-philtre;25
-lucky dip;45
+lucky dip;25
 lygaeid bug;25
 lyre-flower;32
 macaroni and cheese;38
 macaroni wheat;38
-machine stitch;45
-mad apple;45
+machine stitch;35
+mad apple;15
 magic realism;45
 magna cum laude;32
-magnetic bubble memory;45
+magnetic bubble memory;15
 maidenhair spleenwort;25
-maiden over;45
+maiden over;20
 make a clean breast of;45
-make a motion;45
+make a motion;40
 make a point;45
-make as if;45
+make as if;30
 make love;45
 make no bones about;45
-make vibrant sounds;45
+make vibrant sounds;15
 maleic acid;25
 maltese cross;38
 mammee apple;25
 mammee tree;25
-mandarin orange tree;45
+mandarin orange tree;20
 mangosteen tree;25
 manna lichen;32
 marang tree;25
 marasca cherry;25
 marchand de vin;32
 marching band;45
-marching music;45
-market garden;45
-market gardening;45
-market square;45
+marching music;35
+market garden;30
+market gardening;25
+market square;40
 marmalade box;32
 marmalade orange;32
 marmalade plum;32
 marmalade tree;32
-marrow squash;45
-martial music;45
-matched game;45
+marrow squash;30
+martial music;35
+matched game;20
 matzah ball;25
 matzoh ball;25
-measuring device;45
-measuring instrument;45
-measuring rod;45
+measuring device;35
+measuring instrument;35
+measuring rod;35
 measuring stick;45
-measuring system;45
-mechanical drawing;45
-mechanical piano;45
-medical instrument;45
-medium-dry;45
+measuring system;30
+mechanical drawing;40
+mechanical piano;20
+medical instrument;30
+medium-dry;35
 medlar tree;25
 melodic line;38
 melodic phrase;38
 melodic theme;38
 melon tree;38
 melon vine;38
-metal wood;45
+metal wood;25
 metamorphic rock;32
 meter reading;45
 methylated spirit;25
 metrical foot;25
 metrical unit;25
 metronome marking;32
-micro-cook;45
-microphone boom;45
-microwave radar;45
-mid-off;45
-mid-on;45
+micro-cook;15
+microphone boom;35
+microwave radar;25
+mid-off;20
+mid-on;20
 miles gloriosus;25
-military greeting;45
-military issue;45
-military march;45
-military music;45
+military greeting;25
+military issue;40
+military march;35
+military music;35
 milk whey;38
 mincing machine;25
 mind game;45
-mineral vein;45
-mineral wool;45
+mineral vein;35
+mineral wool;30
 minstrel show;32
 mint geranium;32
 mint sauce;45
 miraculous food;38
 misplaced modifier;32
 modern jazz;45
-mole cricket;45
+mole cricket;20
 mombin tree;25
-monitoring device;45
+monitoring device;35
 monkey bread;46
-monkey-bread tree;45
-monkey puzzle;45
+monkey-bread tree;15
+monkey puzzle;35
 monocarpic plant;25
 monocarpous plant;25
 monohybrid cross;25
 monophonic music;25
 monopoly board;45
 monosodium glutamate;25
-month by month;45
+month by month;40
 more often than not;45
-mormon cricket;45
-morris dance;45
-morris dancer;45
-morris dancing;45
-mosquito boat;45
-mosquito craft;45
-mosquito hawk;45
-most-valuable;45
+mormon cricket;15
+morris dance;35
+morris dancer;30
+morris dancing;35
+mosquito boat;20
+mosquito craft;15
+mosquito hawk;25
+most-valuable;40
 most valuable player;45
-moth bean;45
-motion-picture camera;45
-motion-picture fan;45
-motion-picture film;45
-motion-picture show;45
+moth bean;15
+motion-picture camera;35
+motion-picture fan;25
+motion-picture film;35
+motion-picture show;30
 mot juste;25
 motor aphasia;32
 motor torpedo boat;38
 mountain spinach;38
-mountain tea;45
-mouse hare;45
+mountain tea;20
+mouse hare;15
 moustache cup;38
-mouth bow;45
-move back and forth;45
-move in on;45
+mouth bow;20
+move back and forth;40
+move in on;40
 movie camera;45
-movie film;45
+movie film;25
 movie industry;45
 movie projector;38
-movie theatre;45
-moving-picture show;45
+movie theatre;35
+moving-picture show;25
 mucous secretion;32
 mulberry tree;38
 mulled cider;32
 mulled wine;32
 mullein pink;25
-multiple fruit;45
+multiple fruit;20
 mumble-the-peg;32
-municipal note;45
+municipal note;20
 muscat grape;32
-mushroom sauce;45
-mushroom wine sauce;45
+mushroom sauce;40
+mushroom wine sauce;25
 musical accompaniment;38
-musical arrangement;45
-musical box;45
-musical composition;45
-musical drama;45
-musical genre;45
-musical group;45
-musical harmony;45
+musical arrangement;40
+musical box;35
+musical composition;40
+musical drama;35
+musical genre;40
+musical group;35
+musical harmony;35
 musical instrument;45
-musical interval;45
-musical mode;45
+musical interval;35
+musical mode;30
 musical octave;38
-musical organisation;45
-musical organization;45
-musical passage;45
-musical perception;45
-musical performance;45
-musical phrase;45
-musical rhythm;45
+musical organisation;20
+musical organization;30
+musical passage;35
+musical perception;25
+musical performance;40
+musical phrase;35
+musical rhythm;35
 musical scale;45
 musical soiree;25
-musical style;45
+musical style;35
 musical theater;45
-musical theme;45
-musical time;45
-musical time signature;45
-music department;45
+musical theme;35
+musical time;25
+musical time signature;20
+music department;35
 music director;45
 music lover;45
 music of the spheres;38
 musicogenic epilepsy;25
-music paper;45
-music rack;45
-music school;45
-music stool;45
+music paper;30
+music rack;30
+music school;40
+music stool;30
 mustache cup;38
 mustard sauce;45
-mutant gene;45
-mutual savings bank;45
+mutant gene;40
+mutual savings bank;30
 myristic acid;25
 myrobalan plum;25
 mystery novel;45
-mystery story;45
+mystery story;40
 natal plum;38
 native cranberry;38
-native orange;45
-native peach;45
+native orange;15
+native peach;15
 native pear;38
 native pomegranate;32
 nautch dance;25
 nectarine tree;25
 negotiable instrument;38
-neo jazz;45
+neo jazz;30
 net melon;38
 netted melon;38
 nettle rash;32
 nevus flammeus;25
-new jazz;45
-news photography;45
+new jazz;30
+news photography;35
 night game;45
 nihil obstat;25
 nimble-fingered;38
-nine-spot;45
+nine-spot;25
 nipa palm;25
 nodal rhythm;32
 no matter what happens;45
 nonfluent aphasia;25
 nonrestrictive clause;25
 northern bobwhite;25
-northern cricket frog;45
-not by a blame sight;45
-not by a long sight;45
-note value;45
-notice board;45
+northern cricket frog;15
+not by a blame sight;25
+not by a long sight;40
+note value;35
+notice board;40
 noughts and crosses;25
-nude painting;45
-number one wood;45
-numbers pool;45
+nude painting;40
+number one wood;20
+numbers pool;30
 nutmeg melon;38
 nutmeg-yew;38
 oblong woodsia;25
 octadecanoic acid;25
 of all time;45
 of a sudden;45
-of each person;45
-official document;45
-oil cake;45
-oil heater;45
-oil nut;45
+of each person;20
+official document;35
+oil cake;20
+oil heater;35
+oil nut;15
 old boy network;45
 old sledge;38
 omelette pan;32
-on a higher floor;45
-on a lower floor;45
-on an individual basis;45
-on an irregular basis;45
-on that point;45
-on the average;45
+on a higher floor;25
+on a lower floor;25
+on an individual basis;30
+on an irregular basis;30
+on that point;40
+on the average;40
 on the coattails;25
 on the fly;45
 on the one hand;45
-on the wing;45
+on the wing;40
 open-air market;45
-open-air marketplace;45
+open-air marketplace;20
 open-face sandwich;45
-open sandwich;45
+open sandwich;35
 opera bouffe;25
 opera comique;25
-opera company;45
-opera hood;45
+opera company;40
+opera hood;15
 operatic star;32
 operating room;45
 operating theater;45
-operating theatre;45
-optical instrument;45
-oral cavity;45
+operating theatre;35
+optical instrument;25
+oral cavity;40
 oral fissure;32
 orchestral bells;38
 organic fertiliser;32
 organic fertilizer;38
 oriental bittersweet;38
-oriental bush cherry;45
+oriental bush cherry;15
 orthoboric acid;25
 orthochromatic film;25
 osage orange;32
-out and away;45
-outdoor game;45
-outdoor sport;45
+out and away;35
+outdoor game;35
+outdoor sport;35
 out of doors;45
-out of nothing;45
+out of nothing;35
 out of place;45
-out of view;45
+out of view;40
 out of wedlock;32
 oval-fruited;25
 oven broil;25
 over and over again;45
 overhand pitch;25
-overtime period;45
-oyster plant;45
-package holiday;45
+overtime period;30
+oyster plant;20
+package holiday;30
 pack of cards;45
 paint a picture;45
 paintball gun;38
-painted daisy;45
-paint the lily;45
+painted daisy;30
+paint the lily;30
 palmyra palm;32
 palsy-walsy;25
 pan-broil;25
 panchromatic film;25
 pandean pipe;25
-panel light;45
+panel light;30
 papaw tree;25
 papoose root;25
 paprika sauce;32
@@ -177764,37 +177764,37 @@ parlour game;38
 parlour grand;38
 parlour grand piano;38
 particle accelerator;38
-part music;45
+part music;25
 party game;45
 pas de quatre;25
 pas de trois;32
-pass catcher;45
-pass completion;45
+pass catcher;40
+pass completion;35
 pas seul;25
-passing play;45
+passing play;35
 passionflower vine;25
-pass receiver;45
+pass receiver;30
 pass with flying colors;45
-paste-up;45
-pastry cart;45
-pastry cook;45
+paste-up;40
+pastry cart;40
+pastry cook;40
 pastry dough;45
-patty-pan;45
+patty-pan;35
 pattypan squash;25
-peach sauce;45
+peach sauce;35
 pearl millet;32
 pectic acid;25
-penalty free throw;45
-pepper bush;45
+penalty free throw;25
+pepper bush;20
 peppered steak;32
-pepper grass;45
-pepper sauce;45
+pepper grass;20
+pepper sauce;35
 percussion instrument;38
 percussive instrument;32
-performing artist;45
+performing artist;40
 periodic edema;32
-period of play;45
-personal care;45
+period of play;25
+personal care;40
 petite marmite;32
 pe-tsai;32
 phatic communication;25
@@ -177802,135 +177802,135 @@ phatic speech;25
 pheasant under glass;38
 phonograph record;32
 phonograph recording;32
-photographic camera;45
+photographic camera;25
 photographic emulsion;32
-photographic film;45
+photographic film;35
 phrasal idiom;25
-phrase structure;45
+phrase structure;30
 pianissimo assai;25
 piano accordion;38
-piano action;45
+piano action;35
 piano damper;32
 piano keyboard;45
-piano maker;45
-piano music;45
+piano maker;35
+piano music;40
 piano teacher;45
 pick up the gauntlet;38
-picture card;45
-picture palace;45
-picture plane;45
-picture taking;45
-piece of ass;45
+picture card;35
+picture palace;25
+picture plane;35
+picture taking;30
+piece of ass;40
 piece of music;45
-piece of tail;45
-pie plant;45
+piece of tail;35
+pie plant;25
 pie shell;45
 pilot biscuit;38
-pilot bread;45
-pilot film;45
+pilot bread;30
+pilot film;25
 pilot program;45
 pinball machine;38
-pin cherry;45
+pin cherry;20
 pineapple guava;32
-pineapple plant;45
-pine-tar rag;45
+pineapple plant;35
+pine-tar rag;20
 pingpong paddle;25
 pink fivecorner;25
-pink wine;45
+pink wine;35
 pinniped mammal;25
-pin table;45
+pin table;15
 pinwheel roll;25
 pisha paysha;25
-piss-up;45
+piss-up;25
 pitahaya cactus;25
 pitching wedge;45
-pitch shot;45
-pivot shot;45
+pitch shot;35
+pivot shot;30
 place-kick;45
-place-kicking;45
+place-kicking;35
 plagal cadence;25
-plain stitch;45
-plain turkey;45
-plane table;45
-planning board;45
-plastic film;45
-play-actor;45
+plain stitch;30
+plain turkey;15
+plane table;25
+planning board;40
+plastic film;35
+play-actor;35
 play a joke on;45
 play a trick on;45
-playing area;45
-playing period;45
+playing area;35
+playing period;30
 playoff game;45
 pleasure boat;45
-pleasure craft;45
+pleasure craft;40
 plumb rule;32
 plum sauce;45
 plutonic rock;25
 pocketbook issue;32
 pocket bread;46
-poetic rhythm;45
-poet-singer;45
+poetic rhythm;35
+poet-singer;25
 poinsettia strain;25
 point after touchdown;45
-poke check;45
+poke check;40
 polyphemus moth;25
 polyphonic music;25
 pomace fly;25
 pomegranate tree;32
-pond apple;45
-pond-apple tree;45
+pond apple;15
+pond-apple tree;15
 pony-trekking;38
-pool stick;45
-poor white trash;45
+pool stick;35
+poor white trash;15
 popularity contest;45
 popular music;45
-popular music genre;45
+popular music genre;25
 porcupine ball;32
 pork and beans;45
 porphyritic rock;25
 port wine;45
-position effect;45
-post horn;45
+position effect;25
+post horn;25
 potassium-argon dating;32
 potassium bicarbonate;32
 potassium bitartrate;25
 potassium bromide;32
 potassium cyanide;38
 potassium dichromate;25
-potato bean;45
+potato bean;20
 potato fern;38
-pot cheese;45
-pot metal;45
-pour down;45
+pot cheese;35
+pot metal;35
+pour down;40
 pousse-cafe;25
-powder method;45
-powder monkey;45
-powder photography;45
-powder technique;45
-practice game;45
-practice range;45
+powder method;15
+powder monkey;30
+powder photography;15
+powder technique;15
+practice game;35
+practice range;35
 prairie gourd;32
 prairie gourd vine;32
 prepositional phrase;25
-press down on;45
+press down on;35
 pressure-cook;45
 pressure-wash;45
 prickly custard apple;38
 prickly pear cactus;38
 prickly poppy;38
-princess feather;45
-printed circuit;45
+princess feather;15
+printed circuit;40
 prism spectroscope;25
-prize ring;45
+prize ring;30
 probate will;38
-process cheese;45
-professional baseball;45
-professional boxing;45
-professional football;45
-professional golf;45
+process cheese;30
+professional baseball;40
+professional boxing;40
+professional football;40
+professional golf;40
 professional golfer;38
-professional tennis;45
-programme music;45
-program music;45
+professional tennis;40
+programme music;15
+program music;30
 progressive rock;45
 pronominal phrase;25
 pro re nata;25
@@ -177938,24 +177938,24 @@ proscenium wall;25
 prune whip;32
 ptomaine poisoning;25
 pub crawl;45
-public presentation;45
-pudding stone;45
+public presentation;30
+pudding stone;20
 pulasan tree;25
 pull a fast one on;45
-pull the leg of;45
+pull the leg of;30
 pull up short;45
 pulse height analyzer;38
-pumpkin vine;45
-punching ball;45
+pumpkin vine;35
+punching ball;20
 purl stitch;25
 purple apricot;32
 purple granadillo;25
-purple ground cherry;45
-purple pea;45
-purple rock brake;45
+purple ground cherry;15
+purple pea;15
+purple rock brake;15
 purple strawberry guava;32
 put behind bars;45
-put one across;45
+put one across;30
 put one over;45
 put on the line;45
 put out feelers;25
@@ -177967,167 +177967,167 @@ quandong nut;25
 quandong tree;25
 quark cheese;38
 quassia family;25
-queen it over;45
-question master;45
+queen it over;30
+question master;40
 quince bush;32
 quinnat salmon;25
-race driver;45
-racing boat;45
-racing circuit;45
-racing gig;45
-racing skate;45
+race driver;40
+racing boat;35
+racing circuit;35
+racing gig;20
+racing skate;30
 racing skiff;32
-racing start;45
-racing yacht;45
+racing start;30
+racing yacht;40
 racket club;38
-radio spectrum;45
+radio spectrum;35
 rag gourd;32
-rainbow runner;45
+rainbow runner;20
 rainbow smelt;32
 rain gage;38
 raised doughnut;38
 rambutan tree;25
 rampion bellflower;25
-range pole;45
-ranging pole;45
+range pole;20
+ranging pole;25
 rangpur lime;25
-rat cheese;45
-raw vegetable;45
-real stuff;45
-real tennis;45
+rat cheese;20
+raw vegetable;35
+real stuff;25
+real tennis;20
 real thing;45
 rechewed food;25
 reciprocal pronoun;38
 record company;45
-recording label;45
-recreation room;45
+recording label;40
+recreation room;40
 redbrick university;25
 red-fruited;25
 red mulberry;38
 red porgy;25
-red raspberry;45
+red raspberry;40
 red rockfish;25
-reducing agent;45
-reed instrument;45
-reed section;45
-reed stop;45
+reducing agent;35
+reed instrument;40
+reed section;35
+reed stop;25
 regular recurrence;38
 regulation time;45
 reindeer lichen;32
 relational adjective;38
-religious music;45
-religious offering;45
-religious song;45
-remain down;45
+religious music;35
+religious offering;30
+religious song;30
+remain down;15
 remoulade sauce;25
-research rocket;45
-restrictive clause;45
+research rocket;20
+restrictive clause;30
 resultant role;38
 rhythmic pattern;38
-right-handed pitcher;45
-right stage;45
+right-handed pitcher;40
+right stage;25
 rima oris;25
 ring-a-rosy;38
 ring-around-a-rosy;38
 ring-around-the-rosy;38
-ring girl;45
-ritual dancing;45
+ring girl;35
+ritual dancing;30
 river pear;38
 road game;45
-road metal;45
+road metal;15
 rock barnacle;32
-rock bass;45
-rock beauty;45
-rock bit;45
-rock brake;45
-rock cake;45
-rock crab;45
+rock bass;35
+rock beauty;20
+rock bit;25
+rock brake;20
+rock cake;25
+rock crab;35
 rock cress;25
-rock crystal;45
-rock dove;45
-rock drill;45
+rock crystal;40
+rock dove;35
+rock drill;35
 rock elm;38
-rocket salad;45
+rocket salad;25
 rock geranium;32
-rock group;45
+rock group;40
 rock gunnel;25
 rock harlequin;32
-rock hind;45
+rock hind;15
 rock hyrax;25
 rock-inhabiting;32
-rock kangaroo;45
-rock-loving;45
-rock maple;45
-rock oil;45
+rock kangaroo;15
+rock-loving;20
+rock maple;30
+rock oil;15
 rock outcrop;32
 rock partridge;38
 rock penstemon;25
-rock pigeon;45
-rock pink;45
-rock plant;45
+rock pigeon;30
+rock pink;20
+rock plant;25
 rock polypody;25
 rock purslane;25
-rock python;45
-rock rabbit;45
+rock python;30
+rock rabbit;20
 rock rattlesnake;32
 rock-ribbed;32
-rock rose;45
-rock salmon;45
+rock rose;30
+rock salmon;20
 rock sandwort;25
-rock sea bass;45
-rock snake;45
+rock sea bass;25
+rock snake;20
 rock spikemoss;25
-rock squirrel;45
+rock squirrel;20
 rock sunfish;25
 rock wallaby;32
 rock wren;38
-roller bit;45
+roller bit;15
 roller-skater;38
-roll film;45
+roll film;30
 roly-poly pudding;25
-rope down;45
-rose apple;45
-rose-apple tree;45
+rope down;20
+rose apple;25
+rose-apple tree;15
 rose campion;32
 rose mallow;25
 rouge et noir;38
-rough fish;45
-round-arm;45
-round dance;45
-round dancing;45
+rough fish;30
+round-arm;20
+round dance;25
+round dancing;25
 round-fruited;25
-royal casino;45
-royal tennis;45
+royal casino;20
+royal tennis;20
 ruby-crowned kinglet;25
 ruby-crowned wren;38
 rudaceous rock;25
 ruffed grouse;25
-rugby ball;45
-rugby football;45
-rum cherry;45
-rum cocktail;45
-run a risk;45
-run bases;45
+rugby ball;40
+rugby football;30
+rum cherry;20
+rum cocktail;40
+run a risk;40
+run bases;25
 running board;45
-running play;45
+running play;40
 running start;45
 running time;45
 rust mite;38
 rusty woodsia;25
 sacramental wine;32
-sad-faced;45
-safety curtain;45
+sad-faced;40
+safety curtain;35
 safflower oil;25
 saffron crocus;25
 salad burnet;32
-salad cream;45
+salad cream;30
 salad dressing;45
 salad nicoise;25
-salad plate;45
-salt-rising bread;45
+salad plate;40
+salt-rising bread;25
 sandalwood family;32
-sand cherry;45
-sand cricket;45
+sand cherry;20
+sand cricket;20
 sanwa millet;25
 sapiential book;25
 sapodilla family;25
@@ -178135,149 +178135,149 @@ sapodilla plum;25
 sapodilla tree;25
 sapphire berry;38
 sassafras laurel;25
-satellite television;45
+satellite television;40
 satin leaf;38
-sauce-alone;45
+sauce-alone;15
 sauce chausseur;25
 sauce verte;25
 sauce vinaigrette;32
 sausage hound;38
 sausage pizza;45
 scarlet lychnis;25
-scarlet runner bean;45
-scarlet strawberry;45
+scarlet runner bean;15
+scarlet strawberry;15
 scarlet wisteria tree;32
 scat singing;32
-scene of action;45
-school of music;45
-scientific instrument;45
+scene of action;25
+school of music;35
+scientific instrument;35
 scombroid fish;25
-scoop shot;45
-score paper;45
-scratch line;45
-scratch sheet;45
+scoop shot;35
+score paper;20
+scratch line;25
+scratch sheet;25
 scurvy grass;32
 sea catfish;38
 sea chantey;25
 sea crawfish;32
-seafood sauce;45
+seafood sauce;35
 sea lamprey;25
-seal bomb;45
-sealed instrument;45
+seal bomb;15
+sealed instrument;20
 seasoned salt;45
-second-hand speech;45
-second period;45
+second-hand speech;15
+second period;35
 second sacker;25
-secret plan;45
-secular games;45
-seize with teeth;45
+secret plan;35
+secular games;15
+seize with teeth;15
 self-expression;45
 semi-abstraction;38
 send a message;45
-sentence structure;45
+sentence structure;40
 sentential function;25
-serial music;45
-serious music;45
+serial music;25
+serious music;30
 serranid fish;25
-service tree;45
-serving cart;45
-serving dish;45
-set decoration;45
+service tree;20
+serving cart;40
+serving dish;40
+set decoration;35
 set on fire;45
-set phrase;45
-seven-spot;45
+set phrase;35
+seven-spot;25
 severable contract;25
-sewing basket;45
+sewing basket;40
 sewing machine;45
-sewing-machine operator;45
-sewing-machine stitch;45
-sewing room;45
-sewing stitch;45
+sewing-machine operator;25
+sewing-machine stitch;20
+sewing room;40
+sewing stitch;30
 sew together;38
-shadow show;45
+shadow show;25
 shasta daisy;32
-sheep plant;45
-sheet-metal work;45
-shell bean;45
+sheep plant;15
+sheet-metal work;30
+shell bean;30
 shipboard system;25
-shoot a line;45
+shoot a line;20
 shortfin mako;25
 short whist;25
-shoulder board;45
-shoulder mark;45
-shove along;45
+shoulder board;30
+shoulder mark;25
+shove along;25
 shove-halfpenny;32
-shovel board;45
-shovel in;45
+shovel board;20
+shovel in;35
 show the door;45
 shrimp cocktail;45
-shrimp sauce;45
+shrimp sauce;35
 shun giku;25
 shy away from;45
-side judge;45
-side of meat;45
-silent picture;45
-silk cotton;45
+side judge;30
+side of meat;40
+silent picture;35
+silk cotton;30
 silky cornel;25
 silky dogwood;32
 silver iodide;32
 silver perch;38
 silver quandong tree;25
-silver vine;45
-simple fruit;45
-since a long time ago;45
-singing voice;45
-single-reed instrument;45
+silver vine;15
+simple fruit;20
+since a long time ago;15
+singing voice;40
+single-reed instrument;20
 single-reed woodwind;25
-single shell;45
+single shell;25
 siren call;38
 siskiyou lewisia;25
 sixteenth note;38
-sixty-fourth note;45
+sixty-fourth note;30
 skeeter hawk;32
 skeet shooting;32
 ski conditions;45
-skiing race;45
+skiing race;30
 skillet bread;38
 skillet cake;38
 skillet corn bread;38
-skin-dive;45
+skin-dive;40
 ski parka;32
 skirting board;32
 skittle alley;25
 skittle pin;25
-slang expression;45
-slang term;45
+slang expression;35
+slang term;40
 slant-eye;38
 sleep together;45
 sleep with;45
-sliding board;45
+sliding board;25
 slipper orchid;38
 small-fruited;25
 smooth woodsia;25
-snake doctor;45
+snake doctor;15
 snake feeder;38
 snooker table;38
 snot-nosed;32
 snowy tree cricket;38
 soapberry tree;25
-soap film;45
-soap-rock;45
+soap film;30
+soap-rock;20
 sob stuff;38
 sodium benzoate;25
 sodium nitrite;32
-softball game;45
-soft diet;45
-soft ice cream;45
-soft wheat;45
-soil profile;45
+softball game;40
+soft diet;35
+soft ice cream;40
+soft wheat;30
+soil profile;30
 soiree musicale;25
 soja bean;25
 solanaceous vegetable;25
-solar collector;45
-solar dish;45
-solar furnace;45
-solar trap;45
+solar collector;35
+solar dish;30
+solar furnace;35
+solar trap;20
 solfa syllable;25
 sonata form;38
 song sparrow;38
@@ -178286,407 +178286,407 @@ sorb apple;25
 sorb apple tree;25
 souari nut;25
 souari tree;25
-sound camera;45
-sound film;45
+sound camera;20
+sound film;30
 soup bowl;45
-soup-fin;45
+soup-fin;15
 soupfin shark;25
 soup kitchen;45
 soup ladle;32
-soup plate;45
+soup plate;35
 soup-strainer;32
-sour bread;45
+sour bread;30
 sour cherry;45
-sour cherry tree;45
-sour dock;45
+sour cherry tree;20
+sour dock;15
 sourdough bread;46
-sour fig;45
+sour fig;20
 sour gourd;32
 soursop tree;25
 southern buckthorn;25
 soybean plant;38
-spacecraft clock time;45
-spacecraft event time;45
-space vehicle;45
+spacecraft clock time;10
+spacecraft event time;10
+space vehicle;35
 spaghetti squash;45
-spare-time activity;45
+spare-time activity;30
 sparid fish;25
-spark chamber;45
-spark counter;45
+spark chamber;25
+spark counter;20
 sparring match;38
 speak in tongues;38
-spear carrier;45
+spear carrier;35
 spear thrower;32
-special contract;45
+special contract;25
 special effect;45
-speech rhythm;45
-speed skate;45
-spend a penny;45
-spice cookie;45
+speech rhythm;35
+speed skate;40
+spend a penny;35
+spice cookie;40
 spice-scented;38
-spice tree;45
+spice tree;25
 spider mite;38
 spinach beet;38
-spinning rod;45
-spin the plate;45
+spinning rod;35
+spin the plate;15
 spin the platter;38
 spiny lobster;32
-spirits of wine;45
+spirits of wine;25
 sponge gourd;32
-spoon bread;45
-spoon food;45
-sport car;45
-sporting life;45
-sport jacket;45
-sport kite;45
+spoon bread;40
+spoon food;15
+sport car;30
+sporting life;40
+sport jacket;40
+sport kite;30
 sports arena;45
-sports coat;45
+sports coat;30
 sports commentator;45
 sports editor;45
-sports implement;45
-sports meeting;45
-sports section;45
-sports stadium;45
-sport utility;45
+sports implement;15
+sports meeting;25
+sports section;40
+sports stadium;40
+sport utility;30
 sport utility vehicle;45
 spring to mind;45
 spruce beer;38
 sprung rhythm;38
-square-dance music;45
+square-dance music;30
 square dancing;45
 squash racquets;25
 squirting cucumber;32
-stage business;45
-stage setting;45
+stage business;35
+stage setting;40
 stage-struck;45
-stage technician;45
+stage technician;35
 star aniseed;25
-star drill;45
+star drill;20
 starting line;45
 starvation acidosis;25
-static tube;45
-stay in place;45
-steady-going;45
-steak and kidney pie;45
+static tube;25
+stay in place;40
+steady-going;25
+steak and kidney pie;40
 stearic acid;25
-steel oneself against;45
+steel oneself against;35
 steel onself for;25
-step to the fore;45
+step to the fore;35
 stickball game;25
 stiff upper lip;45
-still hunt;45
+still hunt;20
 stirrup cup;25
 stockinette stitch;25
-stone drill;45
+stone drill;25
 stone fruit;45
 stone mimicry plant;32
-store cheese;45
-straight flute;45
+store cheese;25
+straight flute;20
 straight-fluted drill;32
-straight poker;45
+straight poker;35
 strainer vine;32
 strawberry blite;25
 strawberry guava;32
 strawberry pigweed;25
-straw wine;45
+straw wine;25
 street clothes;45
-street organ;45
-street theater;45
+street organ;20
+street theater;40
 strike a blow;45
 strike a chord;45
-strike a note;45
+strike a note;40
 string cheese;45
 stringed instrument;32
-string line;45
+string line;25
 striped marlin;38
 striptease artist;32
-stroke play;45
-stuffed tomato;45
-stuff shot;45
-stunt kite;45
+stroke play;35
+stuffed tomato;40
+stuff shot;30
+stunt kite;35
 submarine sandwich;45
-sugar apple;45
-sugar palm;45
+sugar apple;25
+sugar palm;30
 summer haw;38
 summer squash;45
-summer squash vine;45
-summer sweet;45
+summer squash vine;20
+summer sweet;25
 sunflower seed;38
 suppresser gene;25
 suppressor gene;32
 sure as shooting;45
 surface assimilation;38
-surf casting;45
-surf fishing;45
-surgical instrument;45
+surf casting;35
+surf fishing;40
+surgical instrument;40
 surinam cherry;25
-surveillance system;45
+surveillance system;40
 surveying instrument;38
-sustaining pedal;45
+sustaining pedal;25
 swedish turnip;32
 sweet balm;38
 sweet calabash;25
 sweet cassava;32
-sweet cherry;45
-sweet cup;45
-sweet elder;45
+sweet cherry;40
+sweet cup;15
+sweet elder;20
 sweet granadilla;25
-sweet gum tree;45
-sweet lemon;45
-sweet lime;45
+sweet gum tree;30
+sweet lemon;30
+sweet lime;30
 sweet melon;38
 sweet melon vine;38
-sweet oil;45
+sweet oil;25
 sweet pepperbush;25
-sweet pepper plant;45
+sweet pepper plant;20
 sweetsop tree;25
-sweet violet;45
+sweet violet;35
 sweet woodruff;32
 swill down;25
-swimming bath;45
+swimming bath;25
 swimming cap;45
-swimming costume;45
-swimming crab;45
-swimming event;45
+swimming costume;30
+swimming crab;30
+swimming event;35
 swimming hole;45
-swimming kick;45
-swimming meet;45
-swimming stroke;45
-sword bean;45
-sword dance;45
-sword dancing;45
+swimming kick;30
+swimming meet;40
+swimming stroke;40
+sword bean;20
+sword dance;25
+sword dancing;30
 symphonic music;32
 symphony orchestra;45
 systema alimentarium;25
 systema digestorium;25
 tabasco plant;32
-table game;45
-table mat;45
-table-tennis bat;45
+table game;40
+table mat;35
+table-tennis bat;30
 table-tennis racquet;32
-table-tennis table;45
+table-tennis table;40
 taco sauce;45
 take a breath;45
 take a breather;38
-take a crap;45
-take a dare;45
+take a crap;25
+take a dare;40
 take a firm stand;45
-take a hop;45
+take a hop;30
 take a joke;45
-take in charge;45
+take in charge;30
 take in vain;45
-take in water;45
+take in water;35
 take kindly to;45
 take lying down;45
-take the air;45
+take the air;40
 take the bull by the horns;45
-take the count;45
+take the count;30
 take the fifth;45
-take the fifth amendment;45
-take the road;45
+take the fifth amendment;40
+take the road;35
 take the stage;45
-take the veil;45
+take the veil;30
 take time by the forelock;25
-take to be;45
-take to the woods;45
+take to be;30
+take to the woods;35
 take up arms;45
-talking picture;45
+talking picture;40
 tall mallow;25
 tamale pie;25
 tangelo tree;25
 tapioca plant;32
-tap-off;45
-tara vine;45
+tap-off;30
+tara vine;20
 tarnished plant bug;32
 tartare sauce;25
-tea bread;45
-teaching certificate;45
-tea-like drink;45
+tea bread;35
+teaching certificate;40
+tea-like drink;20
 tea towel;45
 teeing ground;25
-telephone conversation;45
-television announcer;45
-television antenna;45
-television camera;45
-television-camera tube;45
-television channel;45
-television equipment;45
-television monitor;45
+telephone conversation;40
+television announcer;40
+television antenna;40
+television camera;40
+television-camera tube;20
+television channel;40
+television equipment;25
+television monitor;35
 television news;45
 television newscaster;32
-television pickup tube;45
-television program;45
-television receiver;45
-television reporter;45
-television room;45
-television star;45
-television station;45
-television system;45
-television transmitter;45
-television tube;45
-temple orange;45
-temple orange tree;45
-tennis camp;45
+television pickup tube;15
+television program;40
+television receiver;30
+television reporter;35
+television room;30
+television star;40
+television station;40
+television system;30
+television transmitter;25
+television tube;30
+temple orange;25
+temple orange tree;15
+tennis camp;40
 tennis club;45
-tennis coach;45
-tennis lesson;45
+tennis coach;40
+tennis lesson;40
 tennis player;45
 tennis racquet;32
-tennis stroke;45
-test instrument vehicle;45
-test match;45
-test rocket;45
+tennis stroke;35
+test instrument vehicle;10
+test match;35
+test rocket;20
 tetradecanoic acid;25
-thank offering;45
-theater company;45
-theater curtain;45
-theater director;45
+thank offering;30
+theater company;40
+theater curtain;40
+theater director;40
 theater in the round;45
-theater light;45
+theater light;35
 theater of operations;45
 theater of the absurd;45
 theater prompter;25
-theater stage;45
+theater stage;35
 theater ticket;45
-theatre curtain;45
-theatre director;45
-theatre of operations;45
-theatre of war;45
-theatre stage;45
-theatre ticket;45
-theatrical agent;45
-theatrical production;45
-theatrical role;45
+theatre curtain;30
+theatre director;35
+theatre of operations;35
+theatre of war;35
+theatre stage;30
+theatre ticket;35
+theatrical agent;40
+theatrical production;40
+theatrical role;35
 the boot;45
 the least bit;45
-theory of games;45
+theory of games;30
 the other way around;45
 the right way;45
 the skinny;45
 theta rhythm;38
 theta wave;38
 the whole way;45
-thigh boot;45
-thigh pad;45
+thigh boot;35
+thigh pad;30
 third sacker;25
-thirty-second note;45
+thirty-second note;40
 thoroughbred racing;32
 three-decker;38
-three-hitter;45
+three-hitter;35
 three-way calling;45
-throat protector;45
-through an experiment;45
+throat protector;35
+through an experiment;15
 throw cold water on;45
-throwing board;45
-throwing stick;45
+throwing board;25
+throwing stick;30
 throw out of kilter;25
-thrust stage;45
+thrust stage;35
 thump out;32
 tick-tack-toe;38
 tilting board;38
 timbale case;25
 time and time again;45
 time signature;45
-time value;45
+time value;40
 tincture of opium;32
 tinned goods;32
 tipsy cake;32
 tit-tat-toe;38
-to a greater extent;45
+to a greater extent;40
 to a great extent;45
-to a higher place;45
-to a lower place;45
+to a higher place;15
+to a lower place;15
 toasting fork;32
-to both ears;45
+to both ears;15
 toddy palm;32
-to each one;45
-toe dancing;45
+to each one;25
+toe dancing;35
 tonal pattern;38
-tone-beginning;45
-tone ending;45
+tone-beginning;15
+tone ending;15
 tong ho;38
-tongue and groove joint;45
+tongue and groove joint;30
 tonic key;38
-to no degree;45
-tool-and-die work;45
-to one ear;45
-top onion;45
+to no degree;15
+tool-and-die work;25
+to one ear;20
+top onion;15
 torsion balance;32
 tortoise plant;38
 tortoiseshell turtle;25
 toss off;45
-to that degree;45
+to that degree;35
 to that effect;45
 to that extent;45
 to the contrary;45
-to the full;45
-to the highest degree;45
+to the full;35
+to the highest degree;30
 to the limit;45
-to the lowest degree;45
-to the south;45
+to the lowest degree;25
+to the south;40
 touch a chord;45
 touch-me-not;45
-trade rat;45
+trade rat;20
 trammel net;25
 trans fatty acid;45
 transit declinometer;25
-transit instrument;45
+transit instrument;20
 transmitting aerial;38
-transparent quartz;45
-trap block;45
-trap play;45
+transparent quartz;25
+trap block;35
+trap play;40
 trawl line;32
-tree cricket;45
+tree cricket;25
 tree of knowledge;45
-tree onion;45
-tree tomato;45
+tree onion;20
+tree tomato;25
 trente-et-quarante;25
 tricolor tube;25
 tricolour tube;25
 trifoliate orange;25
-triple cream;45
+triple cream;40
 triple creme;38
-triple-crown season;45
+triple-crown season;35
 triple-decker;38
-triple-tongue;45
+triple-tongue;20
 trip the light fantastic;45
 trotting horse;32
-truck farm;45
-truck garden;45
+truck farm;35
+truck garden;30
 true guava;32
-true laurel;45
+true laurel;20
 true sago palm;25
-true seal;45
-trumpet section;45
-trust deed;45
-t-scope;45
+true seal;25
+trumpet section;40
+trust deed;35
+t-scope;10
 tube-nosed bat;38
 tube-nosed fruit bat;38
 tuberous vetch;25
-tucker-bag;45
+tucker-bag;25
 tulip poplar;38
 tuna fish salad;45
 turban squash;32
-turn a nice dime;45
-turn a nice dollar;45
-turn a nice penny;45
+turn a nice dime;15
+turn a nice dollar;20
+turn a nice penny;20
 turn a profit;45
 turn a trick;45
-turn of expression;45
-turn thumbs down;45
+turn of expression;30
+turn thumbs down;35
 turn up the pressure;45
-tv announcer;45
-tv monitor;45
-twelve-tone music;45
-twelve-tone system;45
-two-hitter;45
+tv announcer;40
+tv monitor;40
+twelve-tone music;35
+twelve-tone system;25
+two-hitter;35
 ugli fruit;25
-unable to help;45
+unable to help;35
 under the circumstances;45
 undulant fever;25
 unleavened bread;25
 upholstery needle;32
-up the stairs;45
+up the stairs;40
 valance board;25
 vanilla orchid;38
 varietal wine;25
@@ -178696,135 +178696,135 @@ vaudeville theatre;32
 veal cordon bleu;32
 veal parmesan;42
 vegetable hummingbird;32
-vegetable ivory;45
-vegetable marrow;45
-vegetable matter;45
-vegetable oyster;45
+vegetable ivory;15
+vegetable marrow;25
+vegetable matter;35
+vegetable oyster;15
 vegetable patch;45
-vegetable sheep;45
-vegetable silk;45
+vegetable sheep;15
+vegetable silk;15
 vegetable soup;45
-vegetable sponge;45
+vegetable sponge;20
 vegetable tallow;25
-vegetable wax;45
-verbal expression;45
-vertical flute;45
-vertical union;45
-very loudly;45
-very much like;45
-very softly;45
+vegetable wax;25
+verbal expression;30
+vertical flute;25
+vertical union;25
+very loudly;35
+very much like;35
+very softly;30
 vesper sparrow;25
-victory celebration;45
+victory celebration;40
 victory garden;45
-video equipment;45
-viewing audience;45
+video equipment;35
+viewing audience;40
 vingt-et-un;25
 vinifera grape;25
 vin ordinaire;25
-violin family;45
-violin section;45
-visiting card;45
-visual joke;45
-vocal music;45
-vol-au-vent;45
-volcanic rock;45
+violin family;30
+violin section;40
+visiting card;35
+visual joke;35
+vocal music;40
+vol-au-vent;40
+volcanic rock;40
 volleyball game;45
 volleyball net;45
-volleyball player;45
+volleyball player;40
 vote of confidence;45
-walk out of;45
-wall painting;45
-wall rock;45
+walk out of;40
+wall painting;35
+wall rock;15
 waltz around;38
 warm the bench;45
 warm-toned;38
-wash-hand basin;45
-watch glass;45
+wash-hand basin;35
+watch glass;30
 water biscuit;38
 water elm;38
 water flea;38
-water ice;45
-water lemon;45
-weapon system;45
+water ice;35
+water lemon;15
+weapon system;35
 web-toed salamander;32
 week after week;45
 week by week;45
-weighing machine;45
-weigh the anchor;45
-western blackberry;45
+weighing machine;30
+weigh the anchor;30
+western blackberry;15
 western dewberry;25
 whaling ship;38
-whatever may come;45
+whatever may come;40
 what is more;45
-when first seen;45
+when first seen;20
 when the time comes;45
 whisky neat;45
 white alder;32
-white beer;45
+white beer;40
 white croaker;25
 white currant;32
 white elm;38
 white maire;25
 white matsutake;25
 white mulberry;38
-white onion sauce;45
-white potato;45
-white potato vine;45
+white onion sauce;20
+white potato;35
+white potato vine;15
 white sturgeon;38
-whole meal bread;45
-whole rest;45
-whole tone;45
+whole meal bread;35
+whole rest;40
+whole tone;40
 whomp up;25
-wild apple;45
-wild bean;45
-wild fig;45
+wild apple;35
+wild bean;20
+wild fig;25
 wild mandrake;32
-wild mango;45
-wild mango tree;45
+wild mango;35
+wild mango tree;15
 wild medlar;25
 wild medlar tree;25
-wild orange;45
+wild orange;25
 wild pansy;32
-wild plum;45
-wild pumpkin;45
-wild raspberry;45
-wild service tree;45
-wine bucket;45
-wine-colored;45
-wine-coloured;45
+wild plum;30
+wild pumpkin;20
+wild raspberry;35
+wild service tree;15
+wine bucket;40
+wine-colored;40
+wine-coloured;30
 wine maker;45
-wine merchant;45
-wine palm;45
-wine-red;45
-wine sauce;45
-wine waiter;45
-wing shooting;45
-winter cherry;45
+wine merchant;40
+wine palm;20
+wine-red;40
+wine sauce;35
+wine waiter;30
+wing shooting;25
+winter cherry;25
 winter cress;25
 winter flounder;32
 winter melon vine;38
 winter purslane;25
-wisdom book;45
-wisdom literature;45
-wish-wash;45
-wolf fish;45
-won-lost record;45
+wisdom book;20
+wisdom literature;30
+wish-wash;20
+wolf fish;30
+won-lost record;35
 woodcock snipe;32
 wood thrush;32
 wood warbler;32
 woodwind family;25
 woodwind instrument;25
 woody pear;38
-word of farewell;45
-word-painting;45
-word picture;45
-working agreement;45
-work song;45
+word of farewell;30
+word-painting;30
+word picture;35
+working agreement;35
+work song;40
 world premiere;45
-wrist pad;45
-write in code;45
-writing board;45
-yellow berry;45
+wrist pad;30
+write in code;35
+writing board;30
+yellow berry;15
 yellow-breasted chat;38
 yellow cattley guava;25
 yellow granadilla;25
@@ -178834,7 +178834,7 @@ yellow mombin tree;25
 yellowtail snapper;25
 yellow turnip;32
 youth subculture;32
-zone of interior;45
+zone of interior;20
 zoological garden;38
 ABADMOMSCHRISTMAS;35
 ABARSONGTIPSY;47
