@@ -62,14 +62,11 @@ HIST
 HOSP
 HSI
 IBE
-ICS
 IES
-IGN
 ILED
 ILKA
 INEED
 INTHE
-IPS
 ISI
 IVAS
 JAS
@@ -151,6 +148,10 @@ WISC
 YARS
 
 [Specialist terms and crosswordese = 30]
+ATC   # air traffic control: usable, not widely known
+ICS
+IGN
+IPS
 AAU
 ABM
 ACRED
@@ -465,7 +466,6 @@ GUV
 GYN
 HCL
 HEB
-HWY
 IKON
 ILIUM
 INDRI
@@ -481,7 +481,6 @@ OLOGY
 PABA
 PCB
 PENTA
-PLS
 POLI
 PRES
 PROTO
@@ -491,7 +490,6 @@ ROPY
 SHUI
 SSI
 THURS
-THX
 TWOD
 UNLV
 USGA

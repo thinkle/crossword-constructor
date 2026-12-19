@@ -86,3 +86,6 @@ walk on
 wave at
 went in
 went up
+
+[phrasal, weak = 30]
+use it

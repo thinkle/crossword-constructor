@@ -30,8 +30,10 @@ def override_rows():
             line = line.split('#', 1)[0].strip()
             if not line:
                 continue
-            header = re.fullmatch(r'\[\s*([\w -]+?)\s*=\s*(\d+)\s*\]', line)
-            if header:
+            if line.startswith('['):
+                header = re.fullmatch(r'\[\s*([^\]=]+?)\s*=\s*(\d+)\s*\]', line)
+                if not header:
+                    sys.exit(f'{path.name}:{n}: tier header must look like [name = 40], got {line!r}')
                 tier = int(header.group(2))
                 continue
             raw, sep, score = line.rpartition(';')
