@@ -66,3 +66,26 @@ ABFAB;35   # Absolutely Fabulous
 # Current culture: names and slang too new for any rule to know
 Jay-Z;42
 try hard;50   # "Overeager sort"
+
+# Stacks reviewed while filling GRANDE CHAI LATTE
+NCAAS;24   # “the NCAAs” in sports coverage, awkward outside that context
+CIAS;24    # forced plural of an agency initialism
+FBIS;24    # same
+DIEMS;24   # usually needs PER
+UPTAKES;30 # technical plural, unlike “slow on the uptake”
+SNEERER;30 # strained agent noun
+UNRIP;25   # rare reversal
+ORACH;28   # obscure salad green
+DOETH;32   # archaic verb form
+TUTTE;32   # usually a Mozart title blank
+EMB;26     # abbreviation for embassy
+CONT;29    # continuation abbreviation
+
+# Café vocabulary
+CHAI;43       # common on its own as well as in CHAI LATTE
+DECAF;42      # everyday coffee order
+MATCHA;43     # tea powder, already in MATCHA LATTE
+FROTHER;39    # tool for foaming milk
+CROSTINI;39   # toasted appetizers
+CAPPUCCINO;42 # espresso and steamed milk
+MACCHIATO;40  # espresso marked with milk
