@@ -72,7 +72,7 @@ NCAAS;24   # “the NCAAs” in sports coverage, awkward outside that context
 CIAS;24    # forced plural of an agency initialism
 FBIS;24    # same
 DIEMS;24   # usually needs PER
-UPTAKES;30 # technical plural, unlike “slow on the uptake”
+UPTAKES;36 # technical plural, unlike “slow on the uptake”
 SNEERER;30 # strained agent noun
 UNRIP;25   # rare reversal
 ORACH;28   # obscure salad green
@@ -82,10 +82,19 @@ EMB;26     # abbreviation for embassy
 CONT;29    # continuation abbreviation
 
 # Café vocabulary
-CHAI;43       # common on its own as well as in CHAI LATTE
+CHAI;46       # common on its own as well as in CHAI LATTE
 DECAF;42      # everyday coffee order
-MATCHA;43     # tea powder, already in MATCHA LATTE
+MATCHA;46     # tea powder, already in MATCHA LATTE
 FROTHER;39    # tool for foaming milk
 CROSTINI;39   # toasted appetizers
 CAPPUCCINO;42 # espresso and steamed milk
 MACCHIATO;40  # espresso marked with milk
+
+# Familiar brands and titles with direct clues
+PEPSI;42   # COKE peer
+SPRITE;42  # lemon-lime soda
+FANTA;40   # orange soda
+OREO;41    # sandwich cookie
+NCIS;39    # long-running CBS series
+TikTok;44  # short video app
+Venmo;43   # payment app and verb
