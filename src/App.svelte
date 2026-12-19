@@ -65,7 +65,7 @@
       </div>
     {/if}
   </header>
-  <Puzzle xsize={x} ysize={y} {mode} bind:initialLetters={letters} />
+  <Puzzle bind:xsize={x} bind:ysize={y} {mode} bind:initialLetters={letters} />
   {#if mode == Mode.CONSTRUCT}
     <FilterMaker />
     <hr />

@@ -2,7 +2,9 @@
   import JsonUrl from "json-url";
   import { Mode } from "./types";
   export let mode = Mode.CONSTRUCT;
-  import { tick, setContext, getContext } from "svelte";
+  import { draftKey, gridName, libraryKey, readLibrary, validGrid } from "./puzzleLibrary";
+  import type { Draft } from "./puzzleLibrary";
+  import { tick, setContext, getContext, onMount } from "svelte";
   import { writable } from "svelte/store";
   import { makePuzzleStore } from "./puzzleStore";
   import type { PuzzleContext } from "./puzzleStore";
@@ -391,15 +393,58 @@
   let originalClientWidth = 0;
 
   let compressed;
-  $: makeCompressed({
-    letters: $letters,
-    title,
-    author,
-    circles: $circles,
-    x: $x,
-    y: $y,
-    clues: $clues,
-  });
+  let ready = false;
+  let warning = "";
+  const draft = draftKey(location.search);
+  $: snapshot = {letters: $letters, title, author, circles: $circles, x: $x, y: $y, clues: $clues};
+  $: makeCompressed(snapshot);
+  $: if (ready && validGrid(snapshot)) {
+    // An untitled shared puzzle must not give away an answer in Play mode.
+    const name = playMode ? title.trim() || "Untitled" : gridName(snapshot);
+    document.title = name + " · " + snapshot.x + "×" + snapshot.y + " · Crossword";
+    try {
+      sessionStorage.setItem(draft, JSON.stringify({...snapshot, scoreCutoff: $scoreCutoff, answers: $answers}));
+    } catch {
+      warning = "Tab recovery unavailable. Save manually before reloading.";
+    }
+  }
+
+  function restore(grid: Draft) {
+    if (!validGrid(grid)) throw new Error("Invalid puzzle");
+    xsize = $x = grid.x;
+    ysize = $y = grid.y;
+    $letters = grid.letters.slice();
+    $clues = {across: grid.clues?.across?.slice() ?? [], down: grid.clues?.down?.slice() ?? []};
+    $circles = grid.circles?.slice() ?? [];
+    title = grid.title || "";
+    author = grid.author || "";
+    $answers = grid.answers?.slice() ?? [];
+    if (Number.isFinite(grid.scoreCutoff)) $scoreCutoff = grid.scoreCutoff;
+    $currentCell = null;
+    activeWord = null;
+  }
+
+  async function initialize() {
+    let previous: Draft;
+    try {
+      previous = JSON.parse(sessionStorage.getItem(draft) || "null");
+    } catch {
+      warning = "Could not read this tab’s draft.";
+    }
+    try {
+      if (validGrid(previous)) restore(previous);
+      else if (location.search) {
+        restore(await JsonUrl("lzw").decompress(location.search.slice(1)));
+      } else if (!$letters.some(l => l !== "?")) {
+        const saved = readLibrary(localStorage.getItem(libraryKey));
+        if (saved.length) restore(saved[saved.length - 1]);
+      }
+      ready = true;
+    } catch {
+      warning = "Could not restore the puzzle. Existing saves have been preserved.";
+    }
+  }
+  onMount(() => { void initialize(); });
 
   function makeCompressed(puzzle) {
     let codec = JsonUrl("lzw");
@@ -454,7 +499,8 @@
         Theme bonus +<input class="score-setting" bind:value={$fillScoring.themeBonus} type="number" min="0" />
       </span>
     {/if}
-    <Saver bind:title bind:author />
+    <Saver grid={snapshot} {restore} />
+    {#if warning}<small role="alert">{warning}</small>{/if}
     {#if compressed}
       <a target="_blank" href={`?${compressed}`}>Share</a>
     {/if}

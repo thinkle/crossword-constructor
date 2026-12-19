@@ -287,15 +287,8 @@ export function makePuzzleStore(
         }
         lastWord = word;
       }
-      if ($clues[lastWord.type].length > lastWord.index + 1) {
-        console.log(
-          "CLUES Slicing off end of array",
-          lastWord.type,
-          $clues[lastWord.type]
-        );
-        console.log("CLUES Had", [...$clues[lastWord.type]]);
-        $clues[lastWord.type] = $clues[lastWord.type].slice(0, lastWord.index);
-        console.log("CLUES Now we have:", $clues[lastWord.type]);
+      if (lastWord && $clues[lastWord.type].length > lastWord.index + 1) {
+        $clues[lastWord.type] = $clues[lastWord.type].slice(0, lastWord.index + 1);
       }
       return $clues;
     });
