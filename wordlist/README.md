@@ -45,10 +45,11 @@ starts with a comment describing the rule that produced it.
 | `50-demote-junk-short.txt` | Rare non-dictionary short fill, repeated letters, bare Roman numerals |
 | `60-phrases.txt` | Every phrase, in tiers: standout 50, familiar 46, solid 43, fair 37 |
 | `70-crosswordese.txt` | Puzzle-only fill (ESNE, ETUI, ABACI) held at 30, below every real word |
+| `75-short-fill.txt` | Reviewed 3–5 letter fragments, abbreviations and specialist fill at 25, 30 or 35 |
 | `90-hand-scores.txt` | Hand scores; applied last, so they beat every rule |
 
-Phrases outrank single words by design: plain common words top out at 42, and
-the `familiar` phrase tier sits at 46. To move a phrase, move its line to
+The common-word pass raises words to at most 42. Older scores can still be
+higher. The `familiar` phrase tier sits at 46. To move a phrase, move its line to
 another tier in `60-phrases.txt`.
 
 Removing a line from an override file does not restore the entry's old score;
@@ -59,3 +60,24 @@ To keep an entry a rule demoted, or to rescore anything by hand, add it to
 
 Bundled scores stay at 50 or below; the tests reserve higher scores for
 custom lists.
+
+## Review short fill
+
+Run these from the repository root after applying overrides.
+
+```
+python3 tools/audit_fill.py IBOS MINS MGMT "bet on"
+python3 tools/audit_fill.py --short > /tmp/short-fill.tsv
+python3 tools/audit_fill.py --compare /path/to/inspector.txt
+```
+
+The columns show the grid key, current bundled score and matching overrides
+in application order. The final override wins. “Bundled only” means no
+override currently matches. The original score before an override requires
+Git history.
+
+`--short` lists 3–5 letter entries scored 40–49, highest first.
+`--compare` accepts one ENTRY;score per line with optional trailing
+backslashes. It lists only local reductions, largest first, so theme boosts
+and already adopted scores stay out of the review. Use `-` for standard
+input. The audit only reads files and never imports personal scores.

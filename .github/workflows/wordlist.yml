@@ -7,6 +7,8 @@ on:
     paths:
       - "wordlist/**"
       - "tools/apply_overrides.py"
+      - "tools/audit_fill.py"
+      - "tests/audit_fill.py"
   workflow_dispatch:
 
 permissions:
@@ -35,6 +37,8 @@ jobs:
 
       - name: Word list tests
         run: |
+          python3 tools/apply_overrides.py --check
+          python3 tests/audit_fill.py
           npm install --no-audit --no-fund
           node tests/custom-wordlist.cjs
 

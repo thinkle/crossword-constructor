@@ -23,8 +23,7 @@ OVERRIDES = ROOT / 'wordlist' / 'overrides'
 def key(raw):
     return re.sub('[^A-Za-z]', '', raw).upper()
 
-def load_overrides():
-    scores = {}
+def override_rows():
     for path in sorted(OVERRIDES.glob('*.txt')):
         tier = None
         for n, line in enumerate(path.read_text(encoding='utf8').splitlines(), 1):
@@ -42,8 +41,11 @@ def load_overrides():
                     sys.exit(f'{path.name}:{n}: {line!r} has no score and no tier header above it')
             elif not raw or not score.strip().isdigit():
                 sys.exit(f'{path.name}:{n}: expected ENTRY;score, got {line!r}')
-            scores[key(raw)] = (raw, int(score))
-    return scores
+            yield path, n, raw, int(score)
+
+
+def load_overrides():
+    return {key(raw): (raw, score) for _, _, raw, score in override_rows()}
 
 def apply(text, scores):
     out, seen = [], set()
