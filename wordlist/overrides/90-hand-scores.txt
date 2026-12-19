@@ -62,3 +62,38 @@ ACHOO;38   # sneeze, fine fill
 AFROS;38   # hairstyles
 AFLAC;38   # insurer with the duck
 ABFAB;35   # Absolutely Fabulous
+
+# Short-fill calls from reviewing the demoted list
+HWY;38
+PLS;38
+THX;38
+IBS;38     # everyone has seen the ads
+ATC;30     # usable, but most solvers won't know it
+IGN;30
+IPS;30
+ICS;30
+CIA;40
+FBI;40
+ATF;40
+DOC;38     # file extensions are fair game
+DOCX;38
+XLS;38
+JPG;38
+GIF;38
+PNG;38
+HEIC;38
+MPG;38
+MPH;38
+FPS;38
+PPM;38
+CFC;38
+CFCs;38
+PhD;40
+MD/PhD;38
+Jay-Z;42
+JDate;38
+B plus;40
+oil up;40
+zip up;40
+use it;30
+try hard;50   # modern: "Overeager sort"

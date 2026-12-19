@@ -1,0 +1,46 @@
+# Foreign words nearly every American solver knows from menus, school or
+# TV. The source list scored these at random (HOLA 25, PERRO 16, DANKE 48),
+# and some were caught by the rare-short rule in 50-demote-junk-short.txt.
+# Listed entries go to 40; ones already higher (DANKE, LECHE, VIDA) are
+# left out so they keep their score.
+
+[foreign basics = 40]
+abuela
+adios
+agua
+amiga
+amigo
+amigos
+bonjour
+bonne
+chez
+ciao
+diez
+gato
+gracias
+hola
+huevo
+huevos
+madre
+merci
+mucho
+muchas
+nein
+nino
+nonna
+ocho
+oeuf
+oui
+perro
+prego
+rojo
+seis
+senor
+senora
+siesta
+tia
+tio
+tres
+uno
+vino
+vinos
