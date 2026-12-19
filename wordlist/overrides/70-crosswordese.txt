@@ -83,3 +83,17 @@ STOAS
 TOPE
 TRET
 UTILE
+
+# Short fill the solver kept reaching for in GRANDE CHAI LATTE stacks
+BANNS   # wedding announcement, archaic
+CIN     # abbreviation for Cincinnati
+CIR     # abbreviation for circle/circuit
+EADS    # Eads Bridge
+ELLO    # "'ello, guv'nor"
+HEA
+INGLE   # fireplace, archaic
+PUL     # Afghan coin
+RATEL   # honey badger
+SERI    # Mexican people/language
+SOA
+STOL    # short takeoff and landing
