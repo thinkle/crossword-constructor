@@ -1,0 +1,91 @@
+# Short phrasal verbs and complete two-word phrases. These are rich English
+# that clue in clever ways (GO OFF = throw a tantrum, ON ME = "My treat!",
+# UP TO = "≤"), not partials like IT UP or USE TO. Several had been sunk to
+# 25 by 10-demote-partials-abbreviations.txt or never scored well in the
+# source list; this file comes later and wins.
+
+[phrasal = 44]
+act out
+act up
+acts out
+amp up
+chop up
+cue in
+cut it
+cut out
+cut up
+did in
+dry up
+dries up
+eat up
+fed on
+fit in
+fuel up
+go far
+go down
+go now
+go off
+go out
+go see
+got by
+got in
+got me
+grab on
+had it
+hang up
+hip to
+hit on
+hung up
+I'll go
+I'm off
+in on
+it's on
+lay off
+let off
+met up
+mop up
+no-win
+no use
+not OK
+oil up
+on me
+pay for
+run it
+sue me
+up for
+up to
+wait up
+who's in
+you in
+zip up
+
+[phrasal, plain = 40]
+age out
+bind off
+cage in
+caged in
+coil up
+cuts up
+drag in
+goes in
+goes up
+haul up
+hauls up
+head in
+left in
+mops up
+nail up
+raked in
+ran by
+sat by
+sit by
+sped by
+try for
+walk in
+walk on
+wave at
+went in
+went up
+
+[phrasal, weak = 30]
+use it

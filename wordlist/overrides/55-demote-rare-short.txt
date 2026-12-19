@@ -2,9 +2,9 @@
 # zipf below 2.0) but were scored 40 or more, mostly because they turn up in
 # crossword grids. Reviewed by hand: about 80 real or lively ones (AD LIB,
 # KNISH, SMUSH, BOFFO, HOAGY, NO WAY, ZOWIE...) were left out of this file
-# and keep their scores. Move a line out (or give it its own score) to rescue it.
+# and keep their scores. Held at 28, below the 30 "last resort" line. Move a line out (or give it its own score) to rescue it.
 
-[rare short = 33]
+[rare short = 28]
 ABYSM
 ACRED
 ADDAS

@@ -62,3 +62,7 @@ ACHOO;38   # sneeze, fine fill
 AFROS;38   # hairstyles
 AFLAC;38   # insurer with the duck
 ABFAB;35   # Absolutely Fabulous
+
+# Current culture: names and slang too new for any rule to know
+Jay-Z;42
+try hard;50   # "Overeager sort"
