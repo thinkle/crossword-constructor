@@ -56,9 +56,6 @@ starts with a comment describing the rule that produced it.
 The common-word pass raises words to at most 42. Older scores can still be
 higher. The `familiar` phrase tier sits at 46. To move a phrase, move its line to
 another tier in `60-phrases.txt`.
-| `62-phrasal-verbs.txt` | Short phrasal verbs and two-word phrases (GO OFF, ON ME, UP TO) at 44, plainer ones at 40 |
-| `65-glue.txt` | Boring-but-fair short glue (APE, DNA, PTA, ESTA) at 38 |
-| `66-foreign-basics.txt` | Foreign words every solver knows (HOLA, OUI, UNO, OEUF) at 40 |
 
 Removing a line from an override file does not restore the entry's old score;
 give it the score you want instead.
