@@ -98,3 +98,11 @@ OREO;41    # sandwich cookie
 NCIS;39    # long-running CBS series
 TikTok;44  # short video app
 Venmo;43   # payment app and verb
+
+# Second pass over stacks and their inflected forms
+SNEERERS;28 # plural was still at 41 after reviewing SNEERER
+OGLERS;30   # match OGLER
+UNHAT;26    # rare verb meaning to remove a hat
+UNHATS;26   # same
+UNRIGS;28   # match UNRIG
+ETALII;29   # expanded Latin form of et al.
