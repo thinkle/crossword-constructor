@@ -5,8 +5,9 @@ export type Region = { cells: number[]; slots: number[]; linked: boolean; varian
 type Scores = Record<string, number>;
 type Choice = { key: string; score: number; words: string[] };
 
-// Fixed letters separate visual patches, even if an answer spans several.
-// The search itself still treats such patches as a single constraint system.
+// Start with contiguous empty cells. Three parallel answers bridging the
+// same two patches form a stack. Count bridges before merging so unrelated
+// single crossings don't snowball into one region. Search constraints stay intact.
 export function patches(words: number[][], board: string[]): Region[] {
   const edges = board.map(() => new Set<number>());
   for (const word of words) {
@@ -18,13 +19,43 @@ export function patches(words: number[][], board: string[]): Region[] {
       }
     }
   }
-  const visited = new Set<number>();
-  const result: Region[] = [];
+  const owner = new Map<number, number>();
   board.forEach((letter, start) => {
-    if (letter !== "?" || visited.has(start)) return;
+    if (letter !== "?" || owner.has(start)) return;
     const cells = new Set([start]);
     for (const i of cells) {
-      visited.add(i);
+      owner.set(i, start);
+      for (const j of edges[i]) cells.add(j);
+    }
+  });
+
+  const bridges = new Map<string, Set<number>>();
+  words.forEach((word, slot) => {
+    let previous: number | undefined;
+    for (const cell of word) {
+      const patch = owner.get(cell);
+      if (patch === undefined) continue;
+      if (previous !== undefined && patch !== previous) {
+        const a = Math.min(previous, patch), b = Math.max(previous, patch);
+        const key = [a, b, word[1] - word[0]].join("/");
+        if (!bridges.has(key)) bridges.set(key, new Set());
+        const shared = bridges.get(key);
+        shared.add(slot);
+        if (shared.size === 3) {
+          edges[a].add(b);
+          edges[b].add(a);
+        }
+      }
+      previous = patch;
+    }
+  });
+
+  const result: Region[] = [];
+  for (const start of new Set(owner.values())) {
+    if (!owner.has(start)) continue;
+    const cells = new Set([start]);
+    for (const i of cells) {
+      owner.delete(i);
       for (const j of edges[i]) cells.add(j);
     }
     const slots: number[] = [];
@@ -35,7 +66,7 @@ export function patches(words: number[][], board: string[]): Region[] {
       if (indices.some(i => board[i] === "?" && !cells.has(i))) linked = true;
     });
     if (slots.length) result.push({ cells: [...cells], slots, linked, variants: [], witnesses: new Map() });
-  });
+  }
   return result;
 }
 

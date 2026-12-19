@@ -320,6 +320,31 @@ for (const key of ["ScrollWords", "BulkWordlist", "CustomWordList", "WordScore",
   assert.match(document.body.textContent,/Regional mix \(65 pts\)/);
   await click("Reset regions");
   assert.equal(get(puzzle.autofill).join(""),"CAT.BAT");
+  // The three Downs at the right of the BOSTON grid run through LATTE.
+  const board = ["BOSTON.????.???","??????.????.???","??????.????.???",
+    "GRANDECHAILATTE","???.??????.????","???.??????.????","???.??????.????"].join("").split("");
+  const stacks = [];
+  for (const step of [1,15]) {
+    const lines = step === 1 ? 7 : 15;
+    for (let line=0; line<lines; line++) {
+      let indices = [];
+      for (let p=0; p<=105/lines; p++) {
+        const i = line * (step === 1 ? 15 : 1) + p * step;
+        if (p === 105/lines || board[i] === ".") {
+          if (indices.length) stacks.push(indices);
+          indices = [];
+        } else indices.push(i);
+      }
+    }
+  }
+  const regions = picker.patches(stacks, board);
+  assert.equal(regions.length,3);
+  const right = regions.find(r => r.cells.includes(12));
+  assert.equal(right.cells.length,21);
+  assert(right.cells.includes(104) && right.cells.includes(71));
+  assert(!right.linked);
+  assert(regions.every(r => r.cells.every(i => board[i] === "?")));
+  assert.equal(picker.patches([[0,1],[4,5],[0,2,4],[1,3,5]], [..."??AB??"]).length,2);
   const linked = picker.patches([[0,1,2]], [..."?A?"]);
   assert.equal(linked.length,2);
   assert(linked.every(r => r.linked));
