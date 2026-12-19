@@ -106,3 +106,20 @@ UNHAT;26    # rare verb meaning to remove a hat
 UNHATS;26   # same
 UNRIGS;28   # match UNRIG
 ETALII;29   # expanded Latin form of et al.
+
+# Long stack review. Prefer direct clues to forced name plurals.
+REECE;36    # Gabrielle Reece or Reece James
+REESE;43    # Witherspoon or the candy brand
+JENS;35     # real given name, but 47 favored it over everyday fill
+ESTELLES;26 # multiple Estelles
+ETHANS;26   # multiple Ethans
+ERINS;26    # multiple Erins
+ETTAS;26    # multiple Ettas
+AGEES;26    # multiple Agees
+ERIES;25    # strained plural of Erie
+ENISLES;27  # archaic verb
+SILAGES;28  # specialist plural of a mass noun
+ONAT;27     # usually a fragment of a broadcast time
+ANERA;28    # article plus noun fragment
+STANG;30    # old past tense or a clipped Mustang
+NBAERS;30   # awkward shorthand for players
