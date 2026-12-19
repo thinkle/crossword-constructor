@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ScrollWords from "./ScrollWords.svelte";
   import WordScore from "./WordScore.svelte";
   export let candidates: string[] = [];
   export let word: {type: string; indices: number[]; word: string};
@@ -6,14 +7,6 @@
   export let entries: Map<string, {count: number; best: number}>;
   export let offset: number;
   export let constrain: (indices: number[], answer: string) => void;
-  let page = 0;
-  const size = 8;
-  let viewport: HTMLDivElement;
-  function showPage(next: number) {
-    page = next;
-    if (viewport) viewport.scrollTop = 0;
-  }
-  let query = "";
   // Keep discovery order so a live update never moves a button under the pointer.
   let previous: typeof entries;
   let previousCandidates: string[];
@@ -29,8 +22,6 @@
     return [...order];
   }
   $: all = ordered(entries, candidates);
-  $: answers = all.filter(answer => answer.includes(query.trim().toUpperCase()));
-  $: if (page * size >= answers.length && page) showPage(0);
   $: frequencies = lettersAt(entries, offset);
 
   function lettersAt(data: typeof entries, position: number) {
@@ -46,28 +37,17 @@
 </script>
 
 <div class="answers">
-  <div class="toolbar">
-    <strong>{number} {word.type} · {entries.size.toLocaleString()} in fills</strong>
-    {#if all.length > size || query}
-      <input aria-label="Filter {word.type} answers" placeholder="Filter answers" bind:value={query} on:input={() => showPage(0)} />
-    {/if}
-    {#if answers.length > size}
-      <nav aria-label="{number} {word.type} answer pages">
-        <button disabled={!page} on:click={() => showPage(page - 1)}>Previous</button>
-        <span aria-live="polite">{page + 1} / {Math.ceil(answers.length / size)}</span>
-        <button disabled={(page + 1) * size >= answers.length} on:click={() => showPage(page + 1)}>Next</button>
-      </nav>
-    {/if}
-  </div>
+  <strong>{number} {word.type} · {entries.size.toLocaleString()} in fills</strong>
   {#if offset >= 0}
     <p>Square letters {#each frequencies as [letter, count]}<b>{letter}</b> {count.toLocaleString()} {/each}</p>
   {/if}
-  <div class="viewport" class:paged={answers.length > size} bind:this={viewport}>
+  <ScrollWords items={all} stats={entries} label="{word.type} answers" let:visible let:before let:after>
     <table>
       <thead><tr><th>Answer</th><th>Word score</th><th>Fills</th><th>Best grid</th><th></th></tr></thead>
       <tbody>
-        {#each answers.slice(page * size, (page + 1) * size) as answer (answer)}
-          <tr>
+        {#if before}<tr aria-hidden="true" style="height:{before}px"><td colspan="5"></td></tr>{/if}
+        {#each visible as answer (answer)}
+          <tr class="word-row">
             <td class:found={entries.has(answer)}>{answer}</td>
             <td><WordScore word={answer} /></td>
             <td>{entries.get(answer)?.count.toLocaleString() ?? "—"}</td>
@@ -76,26 +56,18 @@
               <button on:click={() => constrain(word.indices, answer)}>Fix &amp; solve</button>
             {/if}</td>
           </tr>
-        {:else}
-          <tr><td colspan="5">No matching answers</td></tr>
         {/each}
+        {#if after}<tr aria-hidden="true" style="height:{after}px"><td colspan="5"></td></tr>{/if}
       </tbody>
     </table>
-  </div>
+  </ScrollWords>
 </div>
 
 <style>
   .found { font-weight: bold; }
   .answers { min-width: 0; flex: 1 1 26em; font-size: .9em; }
-  .toolbar, nav { display: flex; align-items: center; gap: .4em; }
-  .toolbar { flex-wrap: wrap; }
-  nav { margin-left: auto; }
-  nav span { min-width: 4em; text-align: center; }
-  input { width: 8em; }
-  .viewport { max-height: max(9em, 24vh); overflow: auto; overflow-anchor: none; }
-  .paged { height: max(9em, 24vh); }
   th { position: sticky; top: 0; background: #f4effb; }
   p { margin: .25em 0; white-space: nowrap; overflow-x: auto; }
-  table { width: 100%; text-align: left; }
-  button, input { margin: 0; padding: .2em .4em; }
+  table { border-spacing: 0; width: 100%; text-align: left; }
+  button { margin: 0; padding: .2em .4em; }
 </style>

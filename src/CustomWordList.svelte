@@ -10,15 +10,21 @@
     saveFailed,
     saveList,
   } from "./customWordlistStore";
+  import ScrollWords from "./ScrollWords.svelte";
   import BulkWordlist from "./BulkWordlist.svelte";
 
   $: $nextWord[0] = $nextWord[0].toUpperCase().replace(/[^A-Za-z]/g, "");
   let showList: boolean = false;
   let bulkList: ScoredWord[] = [];
   let bulkWLText = "";
-  let pageOffset = 1; // human counting
-  let pageSize = 10;
-  $: pageOffset = Math.max(1, Math.min(pageOffset || 1, Math.ceil($scoredList.length / (pageSize || 10)) || 1));
+  $: keys = $scoredList.map(([word]) => word);
+  $: positions = new Map(keys.map((word,i) => [word, i]));
+  function edit(word: string, column: number, value: string) {
+    const entry = $scoredList[positions.get(word)];
+    if (column === 0 && /[a-z]/i.test(value)) entry[0] = value;
+    if (column === 1 && value.trim() && Number.isFinite(+value)) entry[1] = +value;
+    saveList();
+  }
 </script>
 
 <div class="head">
@@ -51,28 +57,18 @@
     </button>
   {/if}
   {#if showList}
-  <div class="pageBar">
-    <label>Page: 
-      <input 
-        bind:value={pageOffset} 
-        type="number" 
-        min="1"
-        max={Math.ceil($scoredList.length/pageSize)}
-        ></label>
-    <label>Per Page: <input bind:value={pageSize} type="number" min="5" max="200"></label>
-  </div>
-    {#each $scoredList.slice((pageOffset-1)*pageSize,pageOffset*pageSize) as item, i}
-      <li>
-        <label>Word: <input bind:value={item[0]} on:change={saveList} /></label>
-        <label
-          >Score: <input bind:value={item[1]} on:change={saveList} type="number" min="0" />
-          {#if scores[item[0]] !== undefined}
-            (Current: {scores[item[0]]})
-          {/if}
-        </label>
-        <button on:click={() => removeWord((pageOffset - 1) * pageSize + i)}>-</button>
-      </li>
-    {/each}
+    <ScrollWords items={keys} label="custom words" custom let:visible let:before let:after>
+      <ul style="padding:{before}px 0 {after}px">
+        {#each visible as word (word)}
+          <li class="word-row">
+            <label>Word <input value={word} on:change={e => edit(word, 0, e.currentTarget.value)} /></label>
+            <label>Score <input class="score" type="number" min="0" value={$scoredList[positions.get(word)][1]}
+              on:change={e => edit(word, 1, e.currentTarget.value)} /></label>
+            <button aria-label="Remove {word}" on:click={() => removeWord(positions.get(word))}>−</button>
+          </li>
+        {/each}
+      </ul>
+    </ScrollWords>
   {/if}
   <li>
     <form on:submit|preventDefault={addNextWord}>

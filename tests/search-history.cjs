@@ -49,7 +49,21 @@ mocks["./customWordlistStore"].addWord = (word, score) => {
   mocks["./customWordlistStore"].scoredList.set([[word, score]]);
 };
 mocks["./findMatches"] = {words: ["CAT", "BAT", "MAT"], scores: mocks["./wordlist"].scores};
-for (const key of ["WordScore", "Word", "AnswerStats", "Solutions"]) {
+const custom = mocks["./customWordlistStore"];
+custom.nextWord = writable(["", 60]);
+custom.saveList = () => custom.scoredList.update(entries => entries.slice());
+custom.removeWord = index => custom.scoredList.update(entries => entries.filter((_, i) => i !== index));
+mocks["./wordlist"].parseWordList = () => [];
+const keep = {
+  Solutions: "void AnswerStats; void filters; void scoredList; void fillScoring;",
+  AnswerStats: "void WordScore; void ScrollWords;",
+  Word: "void WordScore; void ScrollWords;",
+  ScrollWords: "void scoredList;",
+  WordScore: "void scoredList; void saveFailed;",
+  CustomWordList: "void scores; void removeWord; void addWords; void addNextWord; void ScrollWords; void BulkWordlist; void scoredList; void nextWord; void saveFailed;",
+  BulkWordlist: "void scoredList;",
+};
+for (const key of ["ScrollWords", "BulkWordlist", "CustomWordList", "WordScore", "Word", "AnswerStats", "Solutions"]) {
   let source = require("fs")
     .readFileSync("src/" + key + ".svelte", "utf8")
     .replace(
@@ -57,10 +71,7 @@ for (const key of ["WordScore", "Word", "AnswerStats", "Solutions"]) {
       (_, s) =>
         "<script>" +
         ts.transpile(
-          s +
-            (key === "Solutions"
-              ? " void AnswerStats; void filters; void scoredList; void fillScoring;"
-              : key === "AnswerStats" || key === "Word" ? " void WordScore;" : " void scoredList; void saveFailed;"),
+          s + keep[key],
           { target: 7, module: 99, verbatimModuleSyntax: true },
         ) +
         "</script>",
@@ -228,13 +239,44 @@ for (const key of ["WordScore", "Word", "AnswerStats", "Solutions"]) {
     },
   });
   const viewport = document.querySelector("table").parentElement;
-  assert(!viewport.contains(document.querySelector("nav")));
-  viewport.scrollTop = 120;
-  await click("Next");
-  assert.equal(viewport.scrollTop, 0);
-  assert.equal(rows()[0].cells[0].textContent, "IAT");
-  await click("Previous");
-  assert.equal(rows()[0].cells[0].textContent, "AAT");
+  const sort = document.querySelector('[aria-label="Sort across answers"]');
+  async function choose(field) {
+    sort.value = field;
+    sort.dispatchEvent(new window.Event("change"));
+    await tick();
+  }
+  const rendered = () => [...viewport.querySelectorAll("tr.word-row")].map(tr => tr.cells[0].textContent);
+  assert.equal(rendered().length, 9);
+  assert(!document.querySelector("nav"));
+  const list = Array.from({length:5000}, (_,i) => String.fromCharCode(
+    65+Math.floor(i/676),65+Math.floor(i/26)%26,65+i%26));
+  const large = new Map(list.map((w,i) => [w, {count:i+1,best:5000-i}]));
+  panel.$set({entries:new Map([...large].slice(0,30))});
+  await tick();
+  assert.equal(rendered().length,30);
+  panel.$set({entries:large});
+  await tick();
+  assert(rendered().length < 40);
+  viewport.scrollTop = 4999 * 44;
+  viewport.dispatchEvent(new window.Event("scroll"));
+  await tick();
+  assert.equal(rendered().at(-1),list.at(-1));
+  await choose("fills");
+  assert.equal(viewport.scrollTop,0);
+  assert.equal(rendered()[0],list.at(-1));
+  await choose("best");
+  assert.equal(rendered()[0],"AAA");
+  await choose("alpha");
+  document.querySelector('[aria-label="Reverse sort for across answers"]').click();
+  await tick();
+  assert.equal(rendered()[0],list.at(-1));
+  await choose("score");
+  assert.equal(rendered()[0],"BAT");
+  const filter = document.querySelector('[aria-label="Filter across answers"]');
+  filter.value = "cat";
+  filter.dispatchEvent(new window.Event("input"));
+  await tick();
+  assert.deepEqual(rendered(),["CAT"]);
   panel.$destroy();
   puzzle.letters.set([..."??T.??T"]);
   puzzle.x.set(7);
@@ -291,10 +333,31 @@ for (const key of ["WordScore", "Word", "AnswerStats", "Solutions"]) {
   await tick();
   assert.match(sidebar.textContent, /7 answers in fills/);
   assert.match(sidebar.textContent, /1,234 fills · Best grid 1500/);
-  assert.equal(sidebar.querySelectorAll("li").length,6);
-  sidebar.querySelector('[aria-label="Next answers"]').click();
-  await tick();
+  assert.equal(sidebar.querySelectorAll("li").length,7);
   assert.match(sidebar.textContent, /CUPS/);
   down.$destroy();
-  console.log("Search history, sidebar and regional preview checks passed");
+  const target = document.createElement("div");
+  custom.scoredList.set([["CAT",20], ["MAT",30], ["BAT",35]]);
+  const editor = new mocks["./CustomWordList.svelte"].default({target});
+  [...target.querySelectorAll("button")].find(b => b.textContent.includes("Show")).click();
+  await tick();
+  const customSort = target.querySelector('[aria-label="Sort custom words"]');
+  customSort.value = "alpha";
+  customSort.dispatchEvent(new window.Event("change"));
+  await tick();
+  const firstScore = target.querySelector(".word-row .score");
+  assert.equal(firstScore.value,"35");
+  firstScore.value = "24";
+  firstScore.dispatchEvent(new window.Event("change"));
+  await tick();
+  assert.deepEqual(get(custom.scoredList)[2],["BAT",24]);
+  const customFilter = target.querySelector('[aria-label="Filter custom words"]');
+  customFilter.value = "mat";
+  customFilter.dispatchEvent(new window.Event("input"));
+  await tick();
+  target.querySelector(".word-row button").click();
+  await tick();
+  assert.deepEqual(get(custom.scoredList),[["CAT",20],["BAT",24]]);
+  editor.$destroy();
+  console.log("Search history, scrolling, sorting, custom edits and regional preview checks passed");
 })();

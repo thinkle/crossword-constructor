@@ -32,6 +32,9 @@ Default score: <input type="number" bind:value={score} />
 <div>
   <textarea bind:value={text} />
   <ul class="echo">
+    {#if newScoredList.length > 60}
+      <li>{newScoredList.length.toLocaleString()} entries ready to import</li>
+    {:else}
     {#each newScoredList as item}
       {#if item[0]}
         <li>{item[0]} ({item[0].length})
@@ -39,6 +42,7 @@ Default score: <input type="number" bind:value={score} />
         </li>
       {/if}
     {/each}
+    {/if}
   </ul>
 </div>
 

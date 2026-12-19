@@ -1,4 +1,5 @@
 <script type="ts">
+  import ScrollWords from "./ScrollWords.svelte";
   import WordScore from "./WordScore.svelte";
 
   import type { PuzzleContext, Word } from "./puzzleStore";
@@ -9,14 +10,9 @@
   const { matches, clues, currentCell, wordMatches, answerStats, acrosses, autofill, updateMatches } =
     getContext<PuzzleContext>("puzzleContext");
 
-  const size = 6;
   let mode: "auto" | "fills" | "matches" | "closed" = "auto";
-  let page = 0;
-  let query = "";
   function show(next: typeof mode) {
     mode = next;
-    page = 0;
-    query = "";
   }
   let previous = "";
   $: identity = [word.type, word.index, word.word].join("/");
@@ -43,9 +39,6 @@
   }
   $: answers = visible === "fills" ? inFills(found, current)
     : visible === "matches" ? myMatches ?? [] : [];
-  $: if (answers.length <= size && query) query = "";
-  $: filtered = query ? answers.filter(answer => answer.includes(query.trim().toUpperCase())) : answers;
-  $: if (page && page * size >= filtered.length) page = 0;
 </script>
 
 <span
@@ -82,27 +75,21 @@
         </button>
       {/if}
       {#if answers.length}
-        {#if answers.length > size}
-          <span class="controls">
-            <input aria-label="Filter {word.type} {word.word}" placeholder="Filter" bind:value={query} on:input={() => page = 0} />
-            <button aria-label="Previous answers" disabled={!page} on:click={() => page--}>‹</button>
-            {filtered.length ? page + 1 : 0}/{Math.ceil(filtered.length / size)}
-            <button aria-label="Next answers" disabled={(page+1)*size >= filtered.length} on:click={() => page++}>›</button>
-          </span>
-        {/if}
-        <ul>
-          {#each filtered.slice(page * size, (page+1) * size) as match (match)}
-            <li class:preview={match === current}>
-              {#if found?.has(match)}<strong>{match}</strong>{:else}{match}{/if}
-              <WordScore word={match} />
-              {#if found?.has(match)}
-                <small>{found.get(match).count.toLocaleString()} {found.get(match).count === 1 ? "fill" : "fills"} · Best grid {found.get(match).best}</small>
-              {/if}
-            </li>
-          {:else}
-            <li>No matching answers</li>
-          {/each}
-        </ul>
+        {#key identity + visible}
+          <ScrollWords items={answers} stats={found} label="{word.type} {word.word}" let:visible={rows} let:before let:after>
+            <ul style="padding-top:{before}px; padding-bottom:{after}px">
+              {#each rows as match (match)}
+                <li class="word-row" class:preview={match === current}>
+                  {#if found?.has(match)}<strong>{match}</strong>{:else}{match}{/if}
+                  <WordScore word={match} />
+                  {#if found?.has(match)}
+                    <small>{found.get(match).count.toLocaleString()} {found.get(match).count === 1 ? "fill" : "fills"} · Best grid {found.get(match).best}</small>
+                  {/if}
+                </li>
+              {/each}
+            </ul>
+          </ScrollWords>
+        {/key}
       {/if}
     {:else}
       <p
@@ -119,8 +106,6 @@
   li { padding: .12em .3em; }
   li.preview { background: #eee7fc; box-shadow: inset 3px 0 #684399; }
   small { color: #514160; font: .9em sans-serif; }
-  .controls { display: flex; align-items: center; gap: .2em; margin-left: 1em; }
-  input { min-width: 0; width: 7em; margin: 0; }
   button[aria-expanded="true"] { text-decoration: underline; }
   .neighborhood {
     background-color: #ffc;
