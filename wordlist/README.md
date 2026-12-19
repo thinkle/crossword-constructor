@@ -43,14 +43,18 @@ starts with a comment describing the rule that produced it.
 | `40-raise-common-words.txt` | Common English words raised to 38–42 by word frequency |
 | `45-raise-uncommon-dictionary-words.txt` | Real but uncommon words raised from 28–34 to 35 |
 | `50-demote-junk-short.txt` | Rare non-dictionary short fill, repeated letters, bare Roman numerals |
+| `55-demote-rare-short.txt` | Hand-reviewed rare short words (ABYSM, AGIOS, BEFOG) held at 33 |
 | `60-phrases.txt` | Every phrase, in tiers: standout 50, familiar 46, solid 43, fair 37 |
+| `65-glue.txt` | Boring-but-fair short glue (APE, DNA, PTA, ESTA) at 38 |
 | `70-crosswordese.txt` | Puzzle-only fill (ESNE, ETUI, ABACI) held at 30, below every real word |
 | `75-short-fill.txt` | Reviewed 3–5 letter fragments, abbreviations and specialist fill at 25, 30 or 35 |
+| `80-offensive.txt` | Slurs, held at 10 below the default solver floor |
 | `90-hand-scores.txt` | Hand scores; applied last, so they beat every rule |
 
 The common-word pass raises words to at most 42. Older scores can still be
 higher. The `familiar` phrase tier sits at 46. To move a phrase, move its line to
 another tier in `60-phrases.txt`.
+| `65-glue.txt` | Boring-but-fair short glue (APE, DNA, PTA, ESTA) at 38 |
 
 Removing a line from an override file does not restore the entry's old score;
 give it the score you want instead.
