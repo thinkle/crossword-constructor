@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { wordSort } from "./wordSort";
   import { scores } from "./wordlist";
   import { scoredList } from "./customWordlistStore";
 
@@ -8,8 +9,10 @@
   export let custom = false;
 
   let query = "";
-  let sort = "";
-  let reverse = false;
+  // Custom words have no grid stats, so use insertion order for those fields.
+  $: sort = custom && ["fills", "best"].includes($wordSort.field) ? "" : $wordSort.field;
+  $: reverse = $wordSort.reverse;
+  $: if ($wordSort) reset();
   let viewport: HTMLDivElement;
   let scroll = 0;
   let height = 0;
@@ -55,10 +58,10 @@
   $: visible = ordered.slice(start, end);
 </script>
 
-{#if items.length > 1 || query || sort}
+{#if items.length > 1 || query}
   <div class="controls">
     <input type="search" aria-label="Filter {label}" placeholder="Filter" bind:value={query} on:input={reset} />
-    <select aria-label="Sort {label}" bind:value={sort} on:change={() => { reverse = false; reset(); }}>
+    <select aria-label="Sort {label}" value={sort} on:change={event => $wordSort = { field: event.currentTarget.value, reverse: false }}>
       <option value="">Default</option>
       <option value="alpha">Alphabetical</option>
       <option value="score">Word score</option>
@@ -68,7 +71,7 @@
       {/if}
     </select>
     {#if sort}
-      <button aria-label="Reverse sort for {label}" title="Reverse sort" on:click={() => { reverse = !reverse; reset(); }}>
+      <button aria-label="Reverse sort for {label}" title="Reverse sort" on:click={() => $wordSort = { field: sort, reverse: !reverse }}>
         {sort === "alpha" ? reverse ? "Z–A" : "A–Z" : reverse ? "↑" : "↓"}
       </button>
     {/if}

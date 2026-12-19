@@ -19,6 +19,7 @@ function moduleFromSource(name, imports = {}) {
 const fillScore = moduleFromSource("fillScore");
 const picker = moduleFromSource("regionPicker", {"./fillScore": fillScore});
 const mocks = {
+  "./wordSort": {wordSort: writable({field: "", reverse: false})},
   "./solver/regionPicker": picker,
   "./solver/fillScore": fillScore,
   "./solver": {
@@ -58,7 +59,7 @@ const keep = {
   Solutions: "void AnswerStats; void filters; void scoredList; void fillScoring;",
   AnswerStats: "void WordScore; void ScrollWords;",
   Word: "void WordScore; void ScrollWords;",
-  ScrollWords: "void scoredList;",
+  ScrollWords: "void scoredList; void wordSort;",
   WordScore: "void scoredList; void saveFailed;",
   CustomWordList: "void scores; void removeWord; void addWords; void addNextWord; void ScrollWords; void BulkWordlist; void scoredList; void nextWord; void saveFailed;",
   BulkWordlist: "void scoredList;",
@@ -261,13 +262,24 @@ for (const key of ["ScrollWords", "BulkWordlist", "CustomWordList", "WordScore",
   viewport.dispatchEvent(new window.Event("scroll"));
   await tick();
   assert.equal(rendered().at(-1),list.at(-1));
+  const other = document.createElement("div");
+  const otherPanel = new mocks["./AnswerStats.svelte"].default({
+    target: other,
+    props: {word: {type:"down", word:"?AT", indices:[0,1,2]}, number:2, offset:-1,
+      constrain() {}, entries:new Map([["BAT",{count:1,best:70}],["CAT",{count:5,best:40}]])},
+  });
+  const otherSort = other.querySelector("select");
+  const firstOther = () => other.querySelector("tbody td").textContent;
   await choose("fills");
+  assert.equal(otherSort.value, "fills");
+  assert.equal(firstOther(), "CAT");
   assert.equal(viewport.scrollTop,0);
   assert.equal(rendered()[0],list.at(-1));
   await choose("best");
+  assert.equal(firstOther(), "BAT");
   assert.equal(rendered()[0],"AAA");
   await choose("alpha");
-  document.querySelector('[aria-label="Reverse sort for across answers"]').click();
+  other.querySelector('[aria-label="Reverse sort for down answers"]').click();
   await tick();
   assert.equal(rendered()[0],list.at(-1));
   await choose("score");
@@ -277,6 +289,10 @@ for (const key of ["ScrollWords", "BulkWordlist", "CustomWordList", "WordScore",
   filter.dispatchEvent(new window.Event("input"));
   await tick();
   assert.deepEqual(rendered(),["CAT"]);
+  assert.equal(otherSort.value, "score");
+  assert.equal(firstOther(), "BAT");
+  assert.equal(other.querySelector("input").value, "");
+  otherPanel.$destroy();
   panel.$destroy();
   puzzle.letters.set([..."??T.??T"]);
   puzzle.x.set(7);
