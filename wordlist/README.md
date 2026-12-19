@@ -46,6 +46,7 @@ starts with a comment describing the rule that produced it.
 | `55-demote-rare-short.txt` | Hand-reviewed rare short words (ABYSM, AGIOS, BEFOG) held at 33 |
 | `60-phrases.txt` | Every phrase, in tiers: standout 50, familiar 46, solid 43, fair 37 |
 | `70-crosswordese.txt` | Puzzle-only fill (ESNE, ETUI, ABACI) held at 30, below every real word |
+| `80-offensive.txt` | Slurs, held at 10 so the solver never uses them |
 | `90-hand-scores.txt` | Hand scores; applied last, so they beat every rule |
 
 Phrases outrank single words by design: plain common words top out at 42, and

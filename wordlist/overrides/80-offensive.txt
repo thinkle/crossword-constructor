@@ -1,0 +1,36 @@
+# Slurs and other entries no published grid would run. Held at 10, below the
+# solver's hard floor (20), so they are never offered as fill. Words that
+# also have an everyday innocent meaning (CRACKER, NIP, SPADE, PADDY, MICK)
+# are left alone; give one a line here if it keeps showing up badly.
+
+[offensive = 10]
+COON
+COONS
+DAGO
+DYKE
+DYKES
+GOOK
+GOOKS
+GYP     # NYT and most venues retired it
+GYPS
+GYPPED
+HEEB
+HONKY
+JAP
+JAPS
+KIKE
+KRAUT
+KRAUTS
+NEGRO
+POLACK
+REDSKIN
+REDSKINS
+RETARD
+RETARDS
+SPIC
+SPICS
+SQUAW
+TRANNY
+WOP
+WOPS
+YID
